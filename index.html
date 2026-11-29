@@ -324,6 +324,10 @@ body.vcall #chat{display:none}body.vcall.trans #chat{display:flex}
 body.vcall #stage{display:block}
 body.vcall .chathead .av{display:none}
 @media (prefers-reduced-motion:reduce){.stg *{animation:none!important}}
+
+.recap{position:relative;margin-bottom:14px}.recap .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:20px;color:var(--mute);min-height:0;padding:4px 8px}
+.recap .rk{font-family:var(--serif);font-size:22px;line-height:1.1}.recap .rl{margin:6px 0 0;font-size:14.5px;color:var(--mute)}.recap .rl b{color:var(--ink)}
+.recap .rt{margin:6px 0 0;font-size:14px}
 </style>
 </head>
 <body data-tab="home">
@@ -356,6 +360,7 @@ body.vcall .chathead .av{display:none}
 <section id="v-home" class="view on">
  <div id="ptr" aria-hidden="true">Pull to refresh</div>
  <div id="home">
+  <div id="recap"></div>
   <div id="lastNight"></div>
   <small id="misDate" hidden></small>
   <div class="card miscard" id="misCard" hidden><span class="badge">Today's mission</span><p class="mis" id="misText"></p><button id="misDone" class="pri">Done it</button></div>
@@ -445,7 +450,7 @@ body.vcall .chathead .av{display:none}
 
 <section id="v-me" class="view">
  
- <div class="statrow"><div class="stile"><b id="stStreak">0</b><span>day streak</span></div><div class="stile"><b id="stShows">0</b><span>shows</span></div><div class="stile"><b id="stPhr">0</b><span>phrases</span></div></div>
+ <div class="statrow"><div class="stile"><b id="stStreak">0</b><span>weeks in a row</span></div><div class="stile"><b id="stShows">0</b><span>episodes</span></div><div class="stile"><b id="stPhr">0</b><span>phrases</span></div></div>
  <div class="card"><h3>Last 14 days</h3><div class="days" id="days"></div><p class="hint" id="meTxt" style="margin-bottom:0"></p></div>
  <details class="card" id="setCard">
   <summary>Settings</summary>
@@ -544,6 +549,23 @@ let st=LS.get('lne',{days:[],saved:[],missions:{},shows:0});
 let dbRef=null,DB=null;
 function save(){LS.set('lne',st);if(dbRef)dbRef.set(st).catch(()=>{})}
 function mark(){const d=today();if(!st.days.includes(d))st.days.push(d);save();renderStats()}
+/* ---- shows as episodes + a forgiving weekly goal (instead of a daily streak) ---- */
+const WEEK_GOAL=3;
+function weekKey(ds){const d=ds?new Date(ds+'T12:00:00'):new Date();const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toLocaleDateString('sv-SE')}   /* Monday of that week */
+function wkData(k){st.wk=st.wk||{};return st.wk[k]=st.wk[k]||{shows:0,words:0,used:0,tips:[]}}
+function weekStreak(){st.wk=st.wk||{};const now=weekKey();const keys=Object.keys(st.wk).sort();if(!keys.length)return {n:0,pause:0};
+ let n=0,pause=0;const d=new Date(keys[0]+'T12:00:00');
+ while(d.toLocaleDateString('sv-SE')<now){const k=d.toLocaleDateString('sv-SE');const met=(st.wk[k]||{}).shows>=WEEK_GOAL;
+  if(met){n++;if(n%4===0)pause=1}else if(pause&&n){pause=0}else n=0;d.setDate(d.getDate()+7)}
+ if(((st.wk[now]||{}).shows||0)>=WEEK_GOAL)n++;
+ return {n,pause}}
+function recapCard(){const el=$('#recap');if(!el)return;const d=new Date(weekKey()+'T12:00:00');d.setDate(d.getDate()-7);const k=d.toLocaleDateString('sv-SE');const w=(st.wk||{})[k];
+ if(!w||!w.shows||st.recapSeen===k){el.innerHTML='';return}
+ const tip=(w.tips||[]).slice(-1)[0];
+ el.innerHTML=`<div class="card recap"><button class="x" id="recapX" aria-label="Close">×</button><div class="rk">Last week on the show</div>
+ <p class="rl"><b>${w.shows}</b> ${w.shows===1?'episode':'episodes'} · <b>${w.words}</b> words of English${w.used?` · <b>${w.used}</b> ${w.used===1?'phrase':'phrases'} used`:''}</p>
+ ${tip?`<p class="rt">You worked on <i>“${esc(tip)}”</i> – Jimmy will check if it stuck.</p>`:''}</div>`;
+ $('#recapX').onclick=()=>{st.recapSeen=k;save();el.innerHTML=''}}
 function streak(){let n=0;const d=new Date();if(!st.days.includes(today()))d.setDate(d.getDate()-1);while(st.days.includes(d.toLocaleDateString('sv-SE'))){n++;d.setDate(d.getDate()-1)}return n}
 
 /* ---------- backends: Claude test mode or OpenAI ---------- */
@@ -861,6 +883,7 @@ ${(cfg.goals||[]).length?`He needs English at work for: ${cfg.goals.join(', ')}.
 Keep it light and fair to all political sides. But if the topic involves war, terror, disasters, victims or deaths, drop the jokes completely: be warm, respectful and serious, and still help with his English. Use a useful idiom now and then.
 YOU ARE ALSO HIS ENGLISH COACH. Check the guest's LAST answer: grammar, word choice, German-sounding phrasing (false friends, word order, tenses, missing articles, "I am here since..." type errors).
 The guest's text comes from speech recognition: ignore punctuation and capitals. But if a word looks like a mispronounced word that got misheard (e.g. "sink" for "think", "wery" for "very", "vine" for "wine"), treat it as a pronunciation slip and tease him about the sound.
+Corrections he got recently (give him a natural chance to use one of them correctly; if he does, celebrate it in one quick line): ${Object.values(st.wk||{}).flatMap(w=>w.tips||[]).slice(-4).map(x=>'"'+x+'"').join(', ')||'none'}.
 Phrases the guest is practising: ${targets().map(p=>'"'+p[0]+'"').join(', ')||'none'}. Now and then steer the chat so one of them would fit naturally, but never say them yourself and never ask him to use them. If he uses one, cheer for it in one quick in-character line.
 Always talk directly TO him as "you". Never call him "tonight's guest", "our guest" or "my guest", and never talk about him in the third person.
 Only correct when it really matters: a clear grammar or word mistake, or a phrase that sounds clearly un-English to a native speaker. Small stuff, minor style choices and speech-recognition glitches: let it go, no tip. Most answers should get NO correction; let the guest talk.
@@ -879,7 +902,7 @@ function pendingMe(){if($('#chat .me.pending'))return;
  d.innerHTML='<span class="vm">'+out.map(v=>'<i style="height:'+Math.max(3,Math.round(v*22))+'px"></i>').join('')+'</span><span class="vmt">'+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'</span>';
  $('#chat').append(d);toBottom(true)}
 function dropPending(){const p=$('#chat .me.pending');if(p)p.remove()}
-function addTip(t){if(!t||!t.better)return;VC.tip(t);const d=document.createElement('div');d.className='tip';d.innerHTML=`<s>${esc(t.said)}</s> → <b>${esc(t.better)}</b><br><span class="hint">${esc(t.why)}</span><div class="row" style="margin-top:8px"><button class="ib" aria-label="Listen">${IC.spk}</button><button style="min-height:40px;padding:6px 14px">Save</button></div>`;const [p,k]=d.querySelectorAll('button');p.onclick=()=>speak(t.better);k.onclick=()=>{keep(t.better,t.why);k.textContent='Saved';k.disabled=true};$('#chat').append(d)}
+function addTip(t){if(!t||!t.better)return;VC.tip(t);{const w=wkData(weekKey());w.tips=(w.tips||[]).concat(t.better).slice(-5);save()}const d=document.createElement('div');d.className='tip';d.innerHTML=`<s>${esc(t.said)}</s> → <b>${esc(t.better)}</b><br><span class="hint">${esc(t.why)}</span><div class="row" style="margin-top:8px"><button class="ib" aria-label="Listen">${IC.spk}</button><button style="min-height:40px;padding:6px 14px">Save</button></div>`;const [p,k]=d.querySelectorAll('button');p.onclick=()=>speak(t.better);k.onclick=()=>{keep(t.better,t.why);k.textContent='Saved';k.disabled=true};$('#chat').append(d)}
 function keep(en,de){if(!st.saved.some(p=>p.en===en)){st.saved.unshift({en,de:de||''});save();renderMine();renderStats()}}
 function errLine(e){const c=e&&e.code;return c==='no_key'?'Jimmy needs an OpenAI key to answer. Add it under Profile.':c==='bad_key'?'That key doesn\'t work. Please check it under Profile.':c==='no_credit'?'Your OpenAI credit is used up or not topped up yet.':c==='rate_limited'?'Quick commercial break – please try again in a moment.':'Connection failed. Send again?'}
 const firstChunk=s=>{const m=s.match(/^[\s\S]*?[.!?…]["')\]]*(?=\s)/);if(m)return m[0];const c=s.indexOf(', ',28);return c>0&&c<110?s.slice(0,c+1):null};
@@ -983,17 +1006,20 @@ $('#ccBtn').onclick=()=>{cfg.cc=!cfg.cc;LS.set('lne_cfg2',cfg);VC.lastText='';VC
 $('#trBtn').onclick=()=>{const on=!document.body.classList.contains('trans');document.body.classList.toggle('trans',on);$('#trBtn').setAttribute('aria-pressed',on);if(on)toBottom(true)};
 function startShow(t,g,opener,mode){
  topic=t;gist=g;hist=[];$('#chat').innerHTML='';VC.lastText='';$('#subs').textContent='';$('#lower').hidden=true;document.body.classList.remove('trans');$('#trBtn').setAttribute('aria-pressed',false);setTimeout(()=>VC.apply(),0);
- document.body.classList.add('talking');$('#home').hidden=true;$('#summary').hidden=true;$('#talk').hidden=false;$('#talkTopic').textContent=t;scrollTo(0,0);
- if(opener){const G=['Goooood evening!!!','Goooood evening, everybody!','Hey hey hey, look who\'s here!','Look who\'s back!','Welcome back to the show!','Oh, there you are!'];const hr=new Date().getHours(),g0=hr<12?'Goooood morning!!!':hr<17?'Goooood afternoon!!!':G[Math.floor(Math.random()*G.length)];const o=`${Math.random()<.5?g0:G[Math.floor(Math.random()*G.length)].replace('Goooood evening',hr<17?(hr<12?'Goooood morning':'Goooood afternoon'):'Goooood evening')} ${opener}`;hist.push({r:'host',t:o});hostBubble(o);speak(o)}
+ document.body.classList.add('talking');$('#home').hidden=true;$('#summary').hidden=true;$('#talk').hidden=false;$('#talkTopic').textContent='Episode '+((st.shows||0)+1)+' · '+t;scrollTo(0,0);
+ const lastDay=st.days.slice().sort().pop(),away=lastDay&&lastDay!==today()&&(new Date(today())-new Date(lastDay))/864e5>=7;
+ if(opener&&away){const o='Welcome back! I saved your seat. '+opener;hist.push({r:'host',t:o});hostBubble(o);speak(o)}
+ else if(opener){const G=['Goooood evening!!!','Goooood evening, everybody!','Hey hey hey, look who\'s here!','Look who\'s back!','Welcome back to the show!','Oh, there you are!'];const hr=new Date().getHours(),g0=hr<12?'Goooood morning!!!':hr<17?'Goooood afternoon!!!':G[Math.floor(Math.random()*G.length)];const o=`${Math.random()<.5?g0:G[Math.floor(Math.random()*G.length)].replace('Goooood evening',hr<17?(hr<12?'Goooood morning':'Goooood afternoon'):'Goooood evening')} ${opener}`;hist.push({r:'host',t:o});hostBubble(o);speak(o)}
  else if(mode==='watch')hostTurn('Open the show: big, fun late-night greeting that fits the time of day (vary it; do NOT say "my friend from Austria"), one quick quip that the guest just watched the other guy\'s monologue (friendly rivalry), then ask your FIRST easy listening question about it. No tip yet: write ###TIP### null.');
- else hostTurn('Open the show: greet the guest with a big, fun late-night style greeting that fits the time of day (vary it, e.g. "Goooood evening!!!"; do NOT say "my friend from Austria"), make a quick original quip about the topic, then ask how he feels about it. No tip yet: write ###TIP### null.');
+ else hostTurn((away?'He has been away for a while: welcome him back warmly, e.g. "Welcome back! I saved your seat." – never guilt-trip. ':'')+'Open the show: greet the guest with a big, fun late-night style greeting that fits the time of day (vary it, e.g. "Goooood evening!!!"; do NOT say "my friend from Austria"), make a quick original quip about the topic, then ask how he feels about it. No tip yet: write ###TIP### null.');
 }
 async function send(){
  const t=$('#answer').value.trim();if(!t||busy)return;
  if(Mic.on)Mic.stop();
+ wkData(weekKey()).words+=(t.match(/[A-Za-z']+/g)||[]).length;
  $('#answer').value='';grow();$('#live').textContent=convo?'Jimmy is thinking …':'';hist.push({r:'me',t});addMe(t);mark();
  {const hit=[...st.saved.map(p=>p.en),...PHRASES.map(p=>p[1])].filter((p,i,a)=>a.indexOf(p)===i).find(p=>{const W=words(p.replace(/\.\.\.|…/g,''));return W.length>=3&&compare(p.replace(/\.\.\.|…/g,''),t).p>=85});
-  if(hit){st.used=st.used||{};st.used[hit]=(st.used[hit]||0)+1;save();const c=document.createElement('div');c.className='tip usedcard';c.innerHTML=`<b>✓ Phrase used</b> · “${esc(hit)}”${st.used[hit]===2?' <span class="hint">– that one\'s yours now!</span>':''}`;$('#chat').append(c);try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}renderMine()}}
+  if(hit){st.used=st.used||{};st.used[hit]=(st.used[hit]||0)+1;wkData(weekKey()).used++;save();const c=document.createElement('div');c.className='tip usedcard';c.innerHTML=`<b>✓ Phrase used</b> · “${esc(hit)}”${st.used[hit]===2?' <span class="hint">– that one\'s yours now!</span>':''}`;$('#chat').append(c);try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}renderMine()}}
  await hostTurn(nextMove()+"\nWrite your next line. Then ###TIP### and the tip for the guest's last answer.");
  afterJimmy();
 }
@@ -1023,7 +1049,7 @@ $('#end').onclick=async()=>{
  if(!hist.some(h=>h.r==='me')){document.body.classList.remove('talking');$('#talk').hidden=true;$('#home').hidden=false;return}
  busy=true;$('#end').textContent='One sec …';
  let r=null;try{r=await ai(`An Austrian learner finished a spoken English practice chat with a late-night host about "${topic}".\nTranscript:\n${transcript()}\n\nFormat: {"praise":"one encouraging, specific sentence in simple English","phrases":[{"en":"natural phrase for this kind of chat, ideally an improved version of something they tried to say","de":"German meaning"}],"next":"one concrete speaking task for outside the app, simple English, max 25 words"} with exactly 3 phrases.`)}catch(e){}
- busy=false;$('#end').textContent='End show';st.shows++;mark();unlocks(true);
+ busy=false;$('#end').textContent='End show';st.shows++;wkData(weekKey()).shows++;mark();unlocks(true);
  document.body.classList.remove('talking');$('#talk').hidden=true;const s=$('#summary');s.hidden=false;
  const ps=(r&&r.phrases)||[];ps.forEach(p=>keep(p.en,p.de));
  s.innerHTML=`<div class="sec"><h2>That's a wrap!</h2></div><div class="card"><p style="margin-top:0">${esc((r&&r.praise)||'Nice work – every show counts.')}</p>${ps.length?'<h3>Your 3 phrases from today</h3>':''}${ps.map(p=>`<div class="ph"><div class="en">${esc(p.en)}</div><div class="de">${esc(p.de)}</div><div class="acts"><button class="ib" data-say="${esc(p.en)}" aria-label="Listen">${IC.spk}</button></div></div>`).join('')}${r&&r.next?`<p><span class="badge">Bonus mission</span> ${esc(r.next)}</p>`:''}</div><button class="pri big" id="again">Next story</button>`;
@@ -1112,15 +1138,17 @@ $('#misDone').onclick=()=>{const d=today();if(st.missions[d])delete st.missions[
 
 /* ---------- stats & settings ---------- */
 function renderStats(){
- const s=streak();
- {const S=$('#stStreak');if(S){S.textContent=s;$('#stShows').textContent=st.shows;$('#stPhr').textContent=st.saved.length}}
- $('#stats').innerHTML=`<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 5.5 6 11a6 6 0 0 1-12 0c0-3 2-4.5 2-7 2 1 3 2.5 3 4 1-2.5 1-5.5 1-8z" fill="#fad243"/></svg><span>${s}</span>`;$('#stats').setAttribute('aria-label',`Streak: ${s} ${s===1?'day':'days'}`);
- let h='';for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);h+=`<i class="${st.days.includes(d.toLocaleDateString('sv-SE'))?'d':''}" title="${d.toLocaleDateString('en-GB')}"></i>`}
- $('#days').innerHTML=h;
- const last=st.days.slice().sort().pop();const gap=last?Math.round((new Date(today())-new Date(last))/864e5):null;
- $('#meTxt').textContent=(gap===null?'No practice yet – today is a great day for your first show.':gap===0?'Practised today. Nice!':gap===1?'Practised yesterday – keep your streak alive today.':`No practice for ${gap} days. One short show is enough.`)+` ${st.days.length} practice days, ${Object.keys(st.missions).length} missions in total.`;
+ const w=((st.wk||{})[weekKey()]||{}).shows||0,ws=weekStreak(),p=Math.min(1,w/WEEK_GOAL);
+ {const S=$('#stStreak');if(S){S.textContent=ws.n;$('#stShows').textContent=st.shows;$('#stPhr').textContent=st.saved.length}}
+ const R=7,C=2*Math.PI*R;
+ $('#stats').innerHTML=`<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="${R}" fill="none" stroke="var(--line)" stroke-width="2.5"/><circle cx="9" cy="9" r="${R}" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 9 9)"/></svg><span>${Math.min(w,WEEK_GOAL)}/${WEEK_GOAL}</span>`;
+ $('#stats').setAttribute('aria-label',`${w} of ${WEEK_GOAL} shows this week`);$('#stats').title=`${w} of ${WEEK_GOAL} shows this week`;
+ let hh='';for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);hh+=`<i class="${st.days.includes(d.toLocaleDateString('sv-SE'))?'d':''}" title="${d.toLocaleDateString('en-GB')}"></i>`}
+ $('#days').innerHTML=hh;
+ $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
+ recapCard();
 }
-const BUILD='76';
+const BUILD='77';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
