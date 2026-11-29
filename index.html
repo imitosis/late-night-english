@@ -289,6 +289,40 @@ svg.studio{display:none!important}
 #news .upnext::before{content:none}
 .tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .tabs [hidden]{display:none}
+
+/* ===== video call view (beta) ===== */
+#stage{margin:4px 0 0}
+.stg{position:relative;aspect-ratio:400/420;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#e4dfd3}
+.stg img,.stg .face{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stg .jim{position:absolute;inset:0;transform-origin:50% 72%}
+@keyframes vbA{0%,49.9%{opacity:1}50%,100%{opacity:0}}@keyframes vbB{0%,49.9%{opacity:0}50%,100%{opacity:1}}
+.stg .ba,.stg .ja{animation:vbA .25s infinite}.stg .bb,.stg .jb{animation:vbB .25s infinite}
+@keyframes vBob{0%{transform:rotate(-1.6deg) translateY(0)}50%{transform:rotate(1.2deg) translateY(-1%)}100%{transform:rotate(-1.6deg)}}
+@keyframes vNod{0%,100%{transform:rotate(0)}25%{transform:rotate(3deg) translateY(1%)}50%{transform:rotate(0)}75%{transform:rotate(2deg) translateY(.8%)}}
+@keyframes vBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-.5%)}}
+@keyframes vLid{0%,93.9%{opacity:0}94%,97%{opacity:1}97.1%,100%{opacity:0}}
+.st-speak .jim{animation:vBob .5s steps(2) infinite}
+.st-listen .jim{animation:vNod 1.2s steps(4) infinite}
+.st-idle .jim{animation:vBreath 2s steps(2) infinite}
+.st-think .jim{transform:rotate(-4deg)}
+.st-think .eyes{transform:translate(9px,-5px)}
+.st-think .brows{transform:translateY(-5px)}
+.stg .lids{animation:vLid 3.4s infinite}
+.stg .mo{display:none}.stg .mo.on{display:inline}
+.ststat{position:absolute;left:12px;top:12px;background:rgba(246,241,231,.93);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--gold)}.st-speak .sdot{background:#b5462f}
+.lower{position:absolute;left:12px;right:12px;bottom:14px;display:flex;align-items:stretch;border-radius:10px;overflow:hidden;box-shadow:0 2px 0 rgba(43,40,37,.25);animation:ltIn .3s steps(3)}
+@keyframes ltIn{from{transform:translateY(120%)}to{transform:none}}
+.lower b{background:var(--ink);color:#e0bd78;font-size:10.5px;letter-spacing:.14em;padding:10px;display:flex;align-items:center}
+.lower>div{background:var(--bg);padding:8px 12px;flex:1}.lower .lt{font-family:var(--serif);font-size:21px;line-height:1.05}.lower small{font-size:11.5px;color:var(--mute)}
+.subs{min-height:0;margin:12px 6px 0;text-align:center;font-size:15px;line-height:1.4;color:var(--ink)}.subs:empty{display:none}
+.stbar{display:flex;justify-content:center;gap:10px;margin:12px 0 0}
+.sbtn{border:1px solid var(--line);background:none;border-radius:999px;min-height:34px;padding:0 14px;font-size:13px;font-weight:600;color:var(--mute)}
+.sbtn[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+body.vcall #chat{display:none}body.vcall.trans #chat{display:flex}
+body.vcall #stage{display:block}
+body.vcall .chathead .av{display:none}
+@media (prefers-reduced-motion:reduce){.stg *{animation:none!important}}
 </style>
 </head>
 <body data-tab="home">
@@ -354,7 +388,27 @@ svg.studio{display:none!important}
   <p class="hint" id="watchPrep" style="text-align:center">Jimmy will ask you a quick question about it, then you tell him your favourite joke in your own words.</p>
  </div>
  <div id="talk" hidden>
-  <div class="sec chathead"><div class="ch"><span class="av" id="chAv"></span><div class="cht"><b>Jimmy</b><small id="talkTopic"></small></div></div><button id="end" class="tbtn">End show</button></div>
+  <div class="sec chathead"><div class="ch"><span class="av" id="chAv"></span><div class="cht"><b>Jimmy</b><small id="talkTopic"></small></div></div><button id="viewBtn" class="tbtn" aria-label="Switch between video call and chat">Video</button><button id="end" class="tbtn">End show</button></div>
+  <div id="stage" hidden>
+   <div class="stg st-idle" id="stg">
+    <img class="bg ba" src="vc/bg-a.webp" alt=""><img class="bg bb" src="vc/bg-b.webp" alt="">
+    <div class="jim"><img class="ja" src="vc/jim-a.webp" alt=""><img class="jb" src="vc/jim-b.webp" alt=""><svg class="face" viewBox="0 0 400 420" aria-hidden="true">
+<g class="eyes"><ellipse cx="177" cy="192" rx="7" ry="9" fill="#2b2825"/><ellipse cx="223" cy="192" rx="7" ry="9" fill="#2b2825"/><circle class="gl" cx="179" cy="189" r="2.2" fill="#f4f1ea"/><circle class="gl" cx="225" cy="189" r="2.2" fill="#f4f1ea"/></g>
+<g class="lids"><rect x="166" y="183" width="22" height="18" rx="9" fill="#e6d6c1"/><rect x="212" y="183" width="22" height="18" rx="9" fill="#e6d6c1"/><path d="M168 193 h18 M214 193 h18" stroke="#3c3833" stroke-width="3" stroke-linecap="round"/></g>
+<g class="brows"><path d="M163 170 q14 -10 28 -2" fill="none" stroke="#3c3833" stroke-width="6" stroke-linecap="round"/><path d="M209 168 q14 -8 28 2" fill="none" stroke="#3c3833" stroke-width="6" stroke-linecap="round"/></g>
+<g class="mo m0"><path d="M184 230 Q200 244 216 230" fill="none" stroke="#3c3833" stroke-width="4" stroke-linecap="round"/></g>
+<g class="mo m1"><path d="M180 228 Q200 250 220 228 Q200 236 180 228Z" fill="#4a2a22"/></g>
+<g class="mo m2"><ellipse cx="200" cy="234" rx="13" ry="11" fill="#4a2a22"/><ellipse cx="200" cy="240" rx="8" ry="4" fill="#b0625a"/></g>
+<g class="mo m3"><path d="M178 226 Q200 262 222 226 Q200 232 178 226Z" fill="#4a2a22"/><path d="M186 229 h28 v5 h-28z" fill="#f4f1ea"/></g>
+<g class="mo m4"><path d="M186 233 Q200 238 214 233" fill="none" stroke="#3c3833" stroke-width="4" stroke-linecap="round"/></g>
+</svg></div>
+    <img class="desk" src="vc/desk-a.webp" alt="">
+    <div class="ststat"><span class="sdot"></span><span id="stStatus">Jimmy</span></div>
+    <div class="lower" id="lower" hidden><b>BETTER</b><div><div class="lt" id="ltBetter"></div><small id="ltSaid"></small></div></div>
+   </div>
+   <p class="subs" id="subs" aria-live="polite"></p>
+   <div class="stbar"><button class="sbtn" id="ccBtn" aria-pressed="false">CC</button><button class="sbtn" id="trBtn" aria-pressed="false">Transcript</button></div>
+  </div>
   <div class="chat" id="chat" aria-live="polite"></div>
   <div class="dock" id="dock">
    <div class="live" id="live">Tap the mic, or start conversation mode.</div>
@@ -596,24 +650,31 @@ const Cloud={rec:null,stream:null,ctx:null,timer:null,
    this.stream=stream;const chunks=[];let mr;try{mr=new MediaRecorder(stream,{audioBitsPerSecond:32000})}catch(e){mr=new MediaRecorder(stream)}this.rec=mr;
    mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
    mr.onstop=async()=>{
-    stream.getTracks().forEach(t=>t.stop());clearInterval(this.timer);Wave.stop();try{src.disconnect()}catch(e){}
+    stream.getTracks().forEach(t=>t.stop());clearInterval(this.timer);Wave.stop();try{src.disconnect()}catch(e){}try{this.ctx2&&this.ctx2.close();this.ctx2=null}catch(e){}
     M.state(false);
     if(!spoke){M.partial&&M.partial('I didn\'t hear you – check the mic and tap again.');M.end=null;M.unsent&&M.unsent();return}
     M.partial&&M.partial('Got it …');M.sending&&M.sending();
     try{const t=await transcribe(new Blob(chunks,{type:mr.mimeType||'audio/mp4'}));if(t){M.cb&&M.cb(t)}else{M.unsent&&M.unsent()}}catch(e){M.unsent&&M.unsent();M.partial&&M.partial(errLine(e))}
     const f=M.end;M.end=null;f&&f();
    };
-   const src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=1024;src.connect(an);
-   const buf=new Float32Array(an.fftSize);let spoke=false,quiet=0,t0=Date.now(),floor=0,n=0;
+   /* level meter. With Bluetooth headphones iOS switches the audio route and an existing AudioContext can deliver pure silence –
+      then we re-attach once with a fresh context, and if it is still silent we stop trusting the meter (manual mode: tap ■ or wait). */
+   let actx=ctx,src=actx.createMediaStreamSource(stream),an=actx.createAnalyser();an.fftSize=1024;src.connect(an);
+   const buf=new Float32Array(an.fftSize);let spoke=false,quiet=0,t0=Date.now(),floor=null,dead=0,blind=false,retried=false;
    this.spoke=()=>spoke;Wave.start();
    this.timer=setInterval(()=>{
-    an.getFloatTimeDomainData(buf);let s=0;for(const x of buf)s+=x*x;const rms=Math.sqrt(s/buf.length);
-    if(n<4){floor=(floor*n+rms)/(n+1);n++}
-    const thr=Math.max(0.008,floor*2.6);
-    Wave.push(Math.min(1,rms/Math.max(thr*4,0.05)));
+    an.getFloatTimeDomainData(buf);let s=0,mx=0;for(const x of buf){s+=x*x;const a=Math.abs(x);if(a>mx)mx=a}const rms=Math.sqrt(s/buf.length);
+    if(mx<1e-6&&!blind){dead+=100;
+     if(dead>=800&&!retried){retried=true;try{src.disconnect()}catch(e){}try{actx=new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume();src=actx.createMediaStreamSource(stream);an=actx.createAnalyser();an.fftSize=1024;src.connect(an);this.ctx2=actx}catch(e){}dead=0}
+     else if(dead>=800&&retried){blind=true;spoke=true}}
+    else dead=0;
+    if(blind){Wave.push(.25+Math.random()*.35);M.partial&&M.partial('Listening … tap ■ when you’re done.');if(Date.now()-t0>30000)this.stop();return}
+    floor=floor==null?rms:Math.min(floor*1.02+1e-5,Math.max(rms,floor*0.9));   /* slowly tracks the quietest level */
+    const thr=Math.max(0.005,floor*2.2);
+    Wave.push(Math.min(1,rms/Math.max(thr*4,0.04)));
     if(rms>thr){spoke=true;quiet=0}else quiet+=100;
     M.partial&&M.partial(spoke?'Listening … pause when you’re done.':'Listening … just start talking.');
-    if((spoke&&quiet>(convo?2000:2800))||Date.now()-t0>45000||(!spoke&&Date.now()-t0>9000))this.stop();
+    if((spoke&&quiet>(convo?1800:2600))||Date.now()-t0>45000||(!spoke&&Date.now()-t0>12000))this.stop();
    },100);
    mr.start();M.state(true);
   }).catch(()=>{M.state(false);M.end=null;document.dispatchEvent(new Event('micfail'))});
@@ -817,7 +878,7 @@ function pendingMe(){if($('#chat .me.pending'))return;
  d.innerHTML='<span class="vm">'+out.map(v=>'<i style="height:'+Math.max(3,Math.round(v*22))+'px"></i>').join('')+'</span><span class="vmt">'+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'</span>';
  $('#chat').append(d);toBottom(true)}
 function dropPending(){const p=$('#chat .me.pending');if(p)p.remove()}
-function addTip(t){if(!t||!t.better)return;const d=document.createElement('div');d.className='tip';d.innerHTML=`<s>${esc(t.said)}</s> → <b>${esc(t.better)}</b><br><span class="hint">${esc(t.why)}</span><div class="row" style="margin-top:8px"><button class="ib" aria-label="Listen">${IC.spk}</button><button style="min-height:40px;padding:6px 14px">Save</button></div>`;const [p,k]=d.querySelectorAll('button');p.onclick=()=>speak(t.better);k.onclick=()=>{keep(t.better,t.why);k.textContent='Saved';k.disabled=true};$('#chat').append(d)}
+function addTip(t){if(!t||!t.better)return;VC.tip(t);const d=document.createElement('div');d.className='tip';d.innerHTML=`<s>${esc(t.said)}</s> → <b>${esc(t.better)}</b><br><span class="hint">${esc(t.why)}</span><div class="row" style="margin-top:8px"><button class="ib" aria-label="Listen">${IC.spk}</button><button style="min-height:40px;padding:6px 14px">Save</button></div>`;const [p,k]=d.querySelectorAll('button');p.onclick=()=>speak(t.better);k.onclick=()=>{keep(t.better,t.why);k.textContent='Saved';k.disabled=true};$('#chat').append(d)}
 function keep(en,de){if(!st.saved.some(p=>p.en===en)){st.saved.unshift({en,de:de||''});save();renderMine();renderStats()}}
 function errLine(e){const c=e&&e.code;return c==='no_key'?'Jimmy needs an OpenAI key to answer. Add it under Profile.':c==='bad_key'?'That key doesn\'t work. Please check it under Profile.':c==='no_credit'?'Your OpenAI credit is used up or not topped up yet.':c==='rate_limited'?'Quick commercial break – please try again in a moment.':'Connection failed. Send again?'}
 const firstChunk=s=>{const m=s.match(/^[\s\S]*?[.!?…]["')\]]*(?=\s)/);if(m)return m[0];const c=s.indexOf(', ',28);return c>0&&c<110?s.slice(0,c+1):null};
@@ -897,8 +958,30 @@ What it covered (from recaps – may be incomplete): topics: ${(r.topics||[]).jo
 Listening questions you can use: ${(r.questions||[]).join(' | ')}.
 SHOW PLAN: 1) Ask ONE easy listening question (one at a time; if he's unsure, give a small hint, never lecture). 2) After 1-2 questions, ask him to retell his favourite joke from the monologue in his own words. 3) Then chat about the topics. Never claim details you are not sure were in the clip; if he says something you can't confirm, play along curiously.`;
  startShow(v.host+': '+v.title,g,null,'watch')};
+
+/* ===== video call view (beta): Jimmy on stage, states from voice/mic/busy ===== */
+const VC={timer:null,mouthT:0,lastText:'',
+ on(){return cfg.view==='call'},
+ apply(){document.body.classList.toggle('vcall',this.on());$('#stage').hidden=!this.on();$('#viewBtn').textContent=this.on()?'Chat':'Video';
+  $('#ccBtn').setAttribute('aria-pressed',!!cfg.cc);$('#subs').hidden=!cfg.cc;
+  clearInterval(this.timer);if(this.on())this.timer=setInterval(()=>this.tick(),120);this.tick()},
+ tick(){const s=$('#stg');if(!s)return;
+  const speak=!!(Voice.playing),listen=!!Mic.on,think=!speak&&!listen&&busy;
+  const st=speak?'speak':listen?'listen':think?'think':'idle';
+  s.className='stg st-'+st;
+  $('#stStatus').textContent=speak?'Jimmy is talking':listen?'Listening …':think?'Jimmy is thinking …':'Jimmy';
+  const ms=s.querySelectorAll('.mo');let k=0;
+  if(speak){const opts=[1,2,3,4,1,2];k=opts[Math.floor(Math.random()*opts.length)]}
+  ms.forEach((m,i)=>m.classList.toggle('on',i===k));
+  const last=[...document.querySelectorAll('#chat .msg.host .tx')].pop();const t=last?last.textContent.trim():'';
+  if(t&&t!=='…'&&t!==this.lastText){this.lastText=t;$('#subs').textContent=cfg.cc?t:''}},
+ tip(t){if(!this.on()||!t||!t.better)return;$('#ltBetter').textContent=t.better;$('#ltSaid').textContent=t.said?('not “'+t.said+'”'):'';const l=$('#lower');l.hidden=false;l.style.animation='none';l.offsetHeight;l.style.animation='';clearTimeout(this.lt);this.lt=setTimeout(()=>l.hidden=true,8000)}
+};
+$('#viewBtn').onclick=()=>{cfg.view=VC.on()?'chat':'call';LS.set('lne_cfg2',cfg);VC.apply();if(!VC.on())toBottom(true)};
+$('#ccBtn').onclick=()=>{cfg.cc=!cfg.cc;LS.set('lne_cfg2',cfg);VC.lastText='';VC.apply()};
+$('#trBtn').onclick=()=>{const on=!document.body.classList.contains('trans');document.body.classList.toggle('trans',on);$('#trBtn').setAttribute('aria-pressed',on);if(on)toBottom(true)};
 function startShow(t,g,opener,mode){
- topic=t;gist=g;hist=[];$('#chat').innerHTML='';
+ topic=t;gist=g;hist=[];$('#chat').innerHTML='';VC.lastText='';$('#subs').textContent='';$('#lower').hidden=true;document.body.classList.remove('trans');$('#trBtn').setAttribute('aria-pressed',false);setTimeout(()=>VC.apply(),0);
  document.body.classList.add('talking');$('#home').hidden=true;$('#summary').hidden=true;$('#talk').hidden=false;$('#talkTopic').textContent=t;scrollTo(0,0);
  if(opener){const G=['Goooood evening!!!','Goooood evening, everybody!','Hey hey hey, look who\'s here!','Look who\'s back!','Welcome back to the show!','Oh, there you are!'];const hr=new Date().getHours(),g0=hr<12?'Goooood morning!!!':hr<17?'Goooood afternoon!!!':G[Math.floor(Math.random()*G.length)];const o=`${Math.random()<.5?g0:G[Math.floor(Math.random()*G.length)].replace('Goooood evening',hr<17?(hr<12?'Goooood morning':'Goooood afternoon'):'Goooood evening')} ${opener}`;hist.push({r:'host',t:o});hostBubble(o);speak(o)}
  else if(mode==='watch')hostTurn('Open the show: big, fun late-night greeting that fits the time of day (vary it; do NOT say "my friend from Austria"), one quick quip that the guest just watched the other guy\'s monologue (friendly rivalry), then ask your FIRST easy listening question about it. No tip yet: write ###TIP### null.');
@@ -1036,7 +1119,7 @@ function renderStats(){
  const last=st.days.slice().sort().pop();const gap=last?Math.round((new Date(today())-new Date(last))/864e5):null;
  $('#meTxt').textContent=(gap===null?'No practice yet – today is a great day for your first show.':gap===0?'Practised today. Nice!':gap===1?'Practised yesterday – keep your streak alive today.':`No practice for ${gap} days. One short show is enough.`)+` ${st.days.length} practice days, ${Object.keys(st.missions).length} missions in total.`;
 }
-const BUILD='73';
+const BUILD='75';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
