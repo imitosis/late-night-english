@@ -1,167 +1,80 @@
 {
- "date": "2026-11-28",
+ "date": "2026-11-29",
  "items": [
   {
-   "title": "Austria weighs military service reform",
-   "gist": "Talks on changing military service have made some progress. But the government has not yet reached a deal.",
-   "summary": "Austria’s governing parties held talks on reforming military service. The Ö1 evening news reported some optimism after the negotiations. The parties have not announced a final agreement. The debate concerns how Austria should organise its armed forces and service system. The latest report did not give details of a settled plan.",
+   "title": "Winter weather lifts Austrian shopping",
+   "gist": "A cold, snowy Saturday brought shoppers into Austrian town centres and malls. Retailers call the first big Christmas-shopping day a positive start, but say it is too early to celebrate.",
+   "summary": "Austria’s shops reported good visitor numbers on the first Advent shopping Saturday. Christmas markets, shopping streets and malls were busy. Retail groups said Black Friday offers and the winter weather helped. Demand rose for coats, boots and winter sports goods. Retailers also cautioned that more visitors do not always mean higher sales. The Christmas season is important to shops facing high costs and careful spending.",
    "words": [
     {
-     "en": "military service",
-     "de": "Wehrdienst"
+     "en": "shopper numbers",
+     "de": "Besucherzahlen"
     },
     {
-     "en": "reform",
-     "de": "Reform"
+     "en": "winter clothing",
+     "de": "Winterbekleidung"
     },
     {
-     "en": "to reach an agreement",
-     "de": "eine Einigung erzielen"
-    }
-   ],
-   "shows": [],
-   "category": "politics",
-   "wiki": "Austrian Armed Forces",
-   "source": {
-    "name": "ORF",
-    "url": "https://oe1.orf.at/journalbeitraege"
-   },
-   "host_open": "Austria is still working out what service should look like. How do you feel about the debate?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Austria plans higher truck tolls",
-   "gist": "Using Austrian motorways will cost freight firms more next year. The increase is linked partly to road costs and emissions.",
-   "summary": "Austria has published its truck toll rules for 2027. The increase will range from three to 3.6 percent, depending on the vehicle. Infrastructure and CO2 charges will rise by 3.6 percent. Charges for noise and air pollution will stay unchanged. Transport groups say Austria already has the EU’s highest tolls, while the Chamber of Labour has argued for higher charges to limit transit traffic.",
-   "words": [
-    {
-     "en": "truck toll",
-     "de": "Lkw-Maut"
-    },
-    {
-     "en": "freight company",
-     "de": "Frächterunternehmen"
-    },
-    {
-     "en": "emissions",
-     "de": "Emissionen"
+     "en": "retail trade",
+     "de": "Einzelhandel"
     }
    ],
    "shows": [],
    "category": "economy",
-   "wiki": "Austria",
+   "wiki": "Mariahilfer Straße",
    "source": {
     "name": "ORF",
-    "url": "https://orf.at/"
+    "url": "https://orf.at/stories/3449550/"
    },
-   "host_open": "The motorway bill for trucks is heading up. How does that look from Austria?",
-   "img": "",
-   "img_from": ""
+   "host_open": "Snow seems to have brought Christmas shopping forward a little. Do you think Austrian shoppers are feeling optimistic this year?",
+   "img": "news_img/20261129-0.png",
+   "img_from": "article"
   },
   {
-   "title": "Austria pension costs keep rising",
-   "gist": "State support for Austria’s pension system is forecast to grow in coming years. The increase is expected to be slower than before.",
-   "summary": "Austria’s Pension Commission released a medium-term forecast. Federal support for the statutory pension system is expected to rise through 2031. The forecast says spending will reach about 27 billion euros by then. The increase is expected to be slower than in earlier years. The figures matter for future budget planning and debate over pensions.",
+   "title": "Austria beats WAC despite red card",
+   "gist": "Austria Wien finished strongly to win 4–1 against Wolfsberger AC. The home side played with ten men for most of the match, making the late goals especially striking.",
+   "summary": "Austria Wien beat Wolfsberger AC 4–1 in the Austrian Bundesliga on Saturday. Austria took the lead before defender Aleksandar Dragović was sent off in the 38th minute. The home team then scored three times late in the game. WAC scored once, but could not change the result. Austria said the win was its second in a row. The result gives the Vienna team an eight-point lead over the league’s bottom side.",
    "words": [
     {
-     "en": "pension system",
-     "de": "Pensionssystem"
+     "en": "sent off",
+     "de": "vom Platz gestellt"
     },
     {
-     "en": "forecast",
-     "de": "Prognose"
+     "en": "in a row",
+     "de": "in Folge"
     },
     {
-     "en": "state support",
-     "de": "staatlicher Zuschuss"
+     "en": "league table",
+     "de": "Ligatabelle"
     }
    ],
    "shows": [],
-   "category": "economy",
-   "wiki": "Austria",
+   "category": "fun",
+   "wiki": "Generali Arena",
    "source": {
-    "name": "ORF",
-    "url": "https://oe1.orf.at/journalbeitraege"
+    "name": "ORF Sport",
+    "url": "https://sport.orf.at/stories/3165574/"
    },
-   "host_open": "Pension forecasts are a reminder that budgets have long memories. What did you make of the figures?",
-   "img": "",
-   "img_from": ""
+   "host_open": "Austria Wien found time for three late goals, even with ten players. Did that comeback surprise you?",
+   "img": "news_img/20261129-1.jpg",
+   "img_from": "article"
   },
   {
-   "title": "Germany passes its 2027 budget",
-   "gist": "The Bundestag has approved the federal spending plan for next year. Opposition parties criticised both the budget and how it was prepared.",
-   "summary": "Germany’s Bundestag approved the 2027 federal budget on Friday. The governing coalition of the CDU, CSU and SPD backed it. The vote was 317 in favour and 260 against. Finance Minister Lars Klingbeil described the budget as challenging and said further savings would be needed in 2028. Opposition members criticised the plan and the late changes made during its preparation.",
+   "title": "Russian strikes kill civilians in Ukraine",
+   "gist": "A major wave of Russian drones hit Ukraine as winter approaches. Ukrainian officials reported civilian deaths and damage to vital infrastructure.",
+   "summary": "Russia launched a large number of drones at Ukraine over the weekend. Ukrainian officials said at least ten people were killed, though reports differed on the exact toll. Kyiv’s mayor said a critical infrastructure site was hit. He warned that some residents could face problems with power and water. Ukraine says Russia is targeting its energy system as winter nears. Russia has not publicly accepted that account of its aims.",
    "words": [
     {
-     "en": "federal budget",
-     "de": "Bundeshaushalt"
+     "en": "critical infrastructure",
+     "de": "kritische Infrastruktur"
     },
     {
-     "en": "to approve",
-     "de": "verabschieden"
+     "en": "power grid",
+     "de": "Stromnetz"
     },
     {
-     "en": "savings",
-     "de": "Einsparungen"
-    }
-   ],
-   "shows": [],
-   "category": "europe",
-   "wiki": "Bundestag",
-   "source": {
-    "name": "ORF",
-    "url": "https://orf.at/"
-   },
-   "host_open": "Germany’s budget cleared parliament after a difficult debate. Did that surprise you?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "EU budget talks end without a deal",
-   "gist": "A summit on the next EU budget ended early without agreement. Leaders now face more negotiations over how the bloc should spend its money.",
-   "summary": "An EU summit on the bloc’s budget ended early without a deal. The talks concerned the EU’s long-term spending plans. Austria’s Chancellor Christian Stocker called for careful spending. The budget debate involves competing demands from member states and different policy priorities. The summit’s early end means negotiations will have to continue.",
-   "words": [
-    {
-     "en": "budget talks",
-     "de": "Budgetverhandlungen"
-    },
-    {
-     "en": "member state",
-     "de": "Mitgliedstaat"
-    },
-    {
-     "en": "to end without a deal",
-     "de": "ohne Einigung enden"
-    }
-   ],
-   "shows": [],
-   "category": "europe",
-   "wiki": "European Union",
-   "source": {
-    "name": "ORF",
-    "url": "https://orf.at/"
-   },
-   "host_open": "The EU budget meeting ended before the numbers did. How does that look from Austria?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Zelenskyy urges US pressure on Russia",
-   "gist": "Ukraine’s president called for stronger US pressure on Moscow. He also questioned Donald Trump’s description of Vladimir Putin as a friend.",
-   "summary": "Ukrainian President Volodymyr Zelenskyy urged the United States to put pressure on Russia. In a BBC interview, he questioned Trump’s description of Putin as a friend. The remarks come as Russia continues attacks on Ukraine. Kyiv says stronger pressure is needed to help end the war on acceptable terms. Moscow has not agreed to Ukraine’s demands for ending the conflict.",
-   "words": [
-    {
-     "en": "to put pressure on",
-     "de": "Druck ausüben auf"
-    },
-    {
-     "en": "to question a claim",
-     "de": "eine Aussage infrage stellen"
-    },
-    {
-     "en": "to end the war",
-     "de": "den Krieg beenden"
+     "en": "toll",
+     "de": "Opferzahl"
     }
    ],
    "shows": [],
@@ -169,184 +82,213 @@
    "wiki": "Kyiv",
    "source": {
     "name": "Associated Press",
-    "url": "https://apnews.com/article/d891149b4cbd6521b83096a32bd5e53d"
+    "url": "https://apnews.com/article/russia-ukraine-war-drones-kyiv-moscow-strike-attack-7b90073462b64e1936285ec6bcf62cd2"
    },
-   "host_open": "Diplomacy is hard to separate from trust in wartime. How did Zelenskyy’s message strike you?",
-   "img": "news_img/20261128-5.jpg",
+   "host_open": "Another winter is approaching under the sound of air-raid alerts. How are you feeling about the civilian toll?",
+   "img": "news_img/20261129-2.jpg",
    "img_from": "wikipedia"
   },
   {
-   "title": "Israeli strikes kill people in Gaza",
-   "gist": "Reports say Israeli attacks killed people in Gaza this week. The violence continues despite a ceasefire agreement reached last year.",
-   "summary": "Israeli strikes killed people in Gaza, according to reports published this week. The attacks took place despite a ceasefire between Israel and Hamas that began in October 2025. Gaza’s Health Ministry reported the deaths. Israel has said it targets Hamas and has accused the group of operating within civilian areas. The continued violence raises concern about the durability of the ceasefire and the safety of civilians.",
+   "title": "Gaza strike kills two clinic guards",
+   "gist": "Doctors Without Borders says two of its guards died in a strike near its Gaza City clinic. Israel says it killed two Hamas militants, while the charity says the men worked at its facility.",
+   "summary": "Two security guards employed by Doctors Without Borders were killed near a clinic in Gaza City on Friday night. The charity said the clinic was clearly marked and its location had been shared with the Israeli military. It said the deaths bring its number of colleagues killed in Gaza to 17. Israel’s military said the two men were Hamas militants working as guards. It did not provide evidence for that claim in its statement. The two accounts differ, and the deaths add to the dangers facing civilians and aid workers.",
+   "words": [
+    {
+     "en": "security guard",
+     "de": "Sicherheitsmitarbeiter"
+    },
+    {
+     "en": "aid worker",
+     "de": "humanitäre Hilfskraft"
+    },
+    {
+     "en": "claim",
+     "de": "Behauptung"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "Gaza City",
+   "source": {
+    "name": "Associated Press",
+    "url": "https://apnews.com/article/mideast-israel-gaza-ukraine-libya-israel-houthis-november-28-2026-088cd858cd7def5c2c2296882e6e5be4"
+   },
+   "host_open": "Two aid workers have been killed near a clinic in Gaza. How does that news make you feel?",
+   "img": "news_img/20261129-3.jpg",
+   "img_from": "wikipedia"
+  },
+  {
+   "title": "Europeans prepare for Ukraine talks",
+   "gist": "European governments want a stronger role in future discussions about Ukraine’s security. EU leaders have agreed to send a group of national and EU officials to represent them.",
+   "summary": "EU leaders agreed that European officials should take part in future talks about Ukraine. The proposed team includes representatives from France, Germany, the United Kingdom, Italy and Poland, as well as EU institutions. The move follows limited progress in US-led discussions with Russia and Ukraine. European officials say any agreement must respect Ukraine’s sovereignty. They also say Ukraine must decide questions that affect its own territory. Russia has not agreed to a lasting ceasefire, and major differences remain.",
    "words": [
     {
      "en": "ceasefire",
-     "de": "Waffenruhe"
+     "de": "Waffenstillstand"
     },
     {
-     "en": "civilian",
-     "de": "Zivilist/in"
+     "en": "sovereignty",
+     "de": "Souveränität"
     },
+    {
+     "en": "representative",
+     "de": "Vertreter/in"
+    }
+   ],
+   "shows": [],
+   "category": "europe",
+   "wiki": "European Union",
+   "source": {
+    "name": "Associated Press",
+    "url": "https://apnews.com/article/europe-ukraine-russia-security-ceasefire-cde686fba0e452b10ca613b3517e884e"
+   },
+   "host_open": "Europe wants a seat at the table when Ukraine’s future is discussed. Does that seem important to you?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "EU budget talks remain divided",
+   "gist": "EU countries have not bridged their differences over the bloc’s next long-term budget. The disagreement could affect funding for regions, farmers and support for Ukraine.",
+   "summary": "European governments remain divided over the next EU budget. Germany and other countries want spending cuts and oppose taking on more shared debt. France and several other states want to protect funding for farmers and poorer regions. French President Emmanuel Macron has also called for more investment in European industry and defence. A diplomat warned that a late deal could delay some EU payments. The budget is meant to cover the years after 2027, including support for Ukraine.",
+   "words": [
+    {
+     "en": "long-term budget",
+     "de": "langfristiger Haushalt"
+    },
+    {
+     "en": "spending cuts",
+     "de": "Ausgabenkürzungen"
+    },
+    {
+     "en": "shared debt",
+     "de": "gemeinsame Schulden"
+    }
+   ],
+   "shows": [],
+   "category": "europe",
+   "wiki": "European Union",
+   "source": {
+    "name": "Le Monde",
+    "url": "https://www.lemonde.fr/en/international/article/2026/11/27/eu-budget-talks-threatened-by-upcoming-french-elections_6789830_4.html"
+   },
+   "host_open": "Even the EU budget has turned into a long negotiation. How does that look from Austria?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "Ukraine expands strikes beyond Russia",
+   "gist": "Ukraine has reported attacks on Russian-linked ships far from the front line. Kyiv says it is responding to Russia’s strikes, while some European leaders worry the conflict could spread.",
+   "summary": "Ukraine has carried out attacks on Russian-linked ships in several locations, including near Libya, according to reports. Kyiv says some of the ships were connected to Russian military or supply activity. Ukrainian leaders say the country has a right to defend itself against Russian attacks. France has voiced support for that position. Italy’s prime minister has warned that the conflict must not spread into the Mediterranean. Other European governments have been more cautious in their public statements.",
+   "words": [
     {
      "en": "strike",
      "de": "Angriff"
+    },
+    {
+     "en": "supply route",
+     "de": "Versorgungsroute"
+    },
+    {
+     "en": "spread",
+     "de": "sich ausweiten"
     }
    ],
    "shows": [],
    "category": "world",
-   "wiki": "Gaza Strip",
+   "wiki": "Benghazi",
    "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/522676f17532b878878ff7a4347d0e31"
+    "name": "Le Monde",
+    "url": "https://www.lemonde.fr/en/international/article/2026/11/28/kyiv-embraces-opening-new-fronts-in-the-conflict_6790489_4.html"
    },
-   "host_open": "The ceasefire has not ended the danger for people in Gaza. How are you feeling about the latest reports?",
-   "img": "",
-   "img_from": ""
+   "host_open": "The fighting is reaching places far from Ukraine’s borders. Does that worry you?",
+   "img": "news_img/20261129-6.jpg",
+   "img_from": "wikipedia"
   },
   {
-   "title": "Houthi reports deaths after Yemen strikes",
-   "gist": "The Houthi movement says Saudi airstrikes killed at least eleven people in Yemen. The reported toll and circumstances have not been independently confirmed in the available account.",
-   "summary": "Houthi officials said Saudi aircraft struck a building in Yemen’s Taiz province. Their news agency reported at least eleven deaths, many of them children. The group said some people were still missing and rescue work was difficult. The reported account came from media controlled by the Houthis. The claims could not be independently confirmed in the available report.",
+   "title": "AI shares weigh on Wall Street",
+   "gist": "US stocks had a mixed session as worries about expensive AI companies continued. Investors are also watching inflation, oil prices and possible interest-rate moves.",
+   "summary": "Technology shares, especially companies linked to artificial intelligence, helped keep the S&P 500 lower on Wednesday. About three quarters of S&P 500 companies rose, but tech stocks had a strong influence on the index. The S&P 500 was down 5.2 percent for November at that point. Investors are questioning whether large AI investments will produce enough profit. US inflation remains above the Federal Reserve’s target. Higher oil prices and trade costs are also adding pressure, while the US economy has continued to grow.",
    "words": [
     {
-     "en": "airstrike",
-     "de": "Luftangriff"
+     "en": "share price",
+     "de": "Aktienkurs"
     },
     {
-     "en": "missing person",
-     "de": "vermisste Person"
+     "en": "interest rate",
+     "de": "Zinssatz"
     },
     {
-     "en": "to confirm independently",
-     "de": "unabhängig bestätigen"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Yemen",
-   "source": {
-    "name": "ORF",
-    "url": "https://orf.at/"
-   },
-   "host_open": "Reports of children among the dead are deeply troubling. How are you processing the news?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Foodora sale agreed to avoid competition concerns",
-   "gist": "Delivery Hero plans to sell foodora’s business in Austria and other countries. The buyer is a New York investment firm, with a loan from Uber to fund the purchase.",
-   "summary": "Delivery Hero agreed to sell businesses in 14 countries, including foodora in Austria. The buyer is investment firm SSW Partners, based in New York. The agreed price is 1.4 billion euros. Uber will provide a loan covering the full purchase price. The companies expect the deal to close in the second half of 2027, subject to the remaining steps.",
-   "words": [
-    {
-     "en": "to sell a business",
-     "de": "ein Geschäft verkaufen"
-    },
-    {
-     "en": "investment firm",
-     "de": "Investmentfirma"
-    },
-    {
-     "en": "purchase price",
-     "de": "Kaufpreis"
+     "en": "inflation",
+     "de": "Inflation"
     }
    ],
    "shows": [],
    "category": "economy",
-   "wiki": "Foodora",
+   "wiki": "New York Stock Exchange",
    "source": {
-    "name": "ORF",
-    "url": "https://orf.at/"
+    "name": "Associated Press",
+    "url": "https://apnews.com/article/stock-markets-ai-earnings-oil-10044b4fb55d3ff20fde9ba9e9acaab1"
    },
-   "host_open": "Food delivery is changing hands across several countries. Did that surprise you?",
-   "img": "news_img/20261128-8.jpg",
+   "host_open": "AI has been a market favourite, but investors are asking harder questions now. Does that surprise you?",
+   "img": "news_img/20261129-7.jpg",
    "img_from": "wikipedia"
   },
   {
-   "title": "Austria’s army bars some electric cars",
-   "gist": "Austria’s military plans to ban cars made by Chinese companies and Tesla from its sites. The decision was reported by ORF television.",
-   "summary": "Austria’s armed forces plan to prohibit cars made by Chinese companies and Tesla from military sites. ORF reported the planned restriction on Friday. The report did not provide full details of how the rule will be applied. The decision concerns vehicles from companies with links to China and the US. The military has not published a full explanation in the available report.",
+   "title": "Spain votes in snap election",
+   "gist": "Spanish voters are choosing a new parliament in a snap election. The result could reshape the country’s government and influence debates across Europe.",
+   "summary": "Spain is holding a general election on 29 November. The vote follows political pressure on the government and a campaign focused on domestic issues. Parties are seeking support across a divided electorate. Polling before election day suggested the opposition could gain ground, but the final result will decide whether it can form a government. The outcome matters for Spain’s policies and its role in the European Union. Results were not yet confirmed in the available coverage.",
    "words": [
     {
-     "en": "armed forces",
-     "de": "Streitkräfte"
+     "en": "snap election",
+     "de": "vorgezogene Wahl"
     },
     {
-     "en": "to prohibit",
-     "de": "verbieten"
+     "en": "polling",
+     "de": "Meinungsumfragen"
     },
     {
-     "en": "vehicle",
-     "de": "Fahrzeug"
+     "en": "form a government",
+     "de": "eine Regierung bilden"
     }
    ],
    "shows": [],
-   "category": "tech",
-   "wiki": "Austrian Armed Forces",
+   "category": "europe",
+   "wiki": "Madrid",
    "source": {
-    "name": "ORF",
-    "url": "https://on.orf.at/video/14349222/aktuell-nach-eins-vom-27112026"
+    "name": "Euronews",
+    "url": "https://www.euronews.com/2026/11/28"
    },
-   "host_open": "A car park can become a security question surprisingly quickly. What do you think of that rule?",
-   "img": "news_img/20261128-9.jpg",
+   "host_open": "Spain is voting at a moment of political uncertainty. Did you expect this election?",
+   "img": "news_img/20261129-8.png",
    "img_from": "article"
   },
   {
-   "title": "New fly species found in Vienna",
-   "gist": "Researchers have discovered a previously unknown fly species at Vienna’s Natural History Museum. The find adds a small but notable piece to the record of local biodiversity.",
-   "summary": "A new species of fly was discovered at the Natural History Museum in Vienna. ORF included the finding in its Friday evening news list. The discovery was made by researchers studying specimens and species. The available report did not give the fly’s scientific name or detailed habitat. New species records help scientists understand biodiversity and how it is documented.",
+   "title": "Bethlehem begins Advent celebrations",
+   "gist": "Scout groups marked the start of the Christmas season in Bethlehem. The celebrations offer a bright moment for a city whose tourism has suffered during the regional conflict.",
+   "summary": "Scout groups gathered in Bethlehem for the first Advent weekend. The event marked the start of Christmas preparations in the West Bank city. A church leader invited Christians to visit the Holy Land. Tourism has fallen sharply since the Hamas-led attacks in Israel in 2023 and the war that followed. Many Bethlehem residents depend on visitors and religious pilgrims for work. The celebrations took place amid continuing hardship across the region.",
    "words": [
     {
-     "en": "species",
-     "de": "Art"
+     "en": "Advent",
+     "de": "Advent"
     },
     {
-     "en": "specimen",
-     "de": "Exemplar"
+     "en": "pilgrim",
+     "de": "Pilger/in"
     },
     {
-     "en": "biodiversity",
-     "de": "Artenvielfalt"
+     "en": "tourism",
+     "de": "Tourismus"
     }
    ],
    "shows": [],
    "category": "fun",
-   "wiki": "Natural History Museum, Vienna",
-   "source": {
-    "name": "ORF",
-    "url": "https://oe1.orf.at/journalbeitraege"
-   },
-   "host_open": "Even a museum collection can still hold surprises. Did you expect a new species to turn up in Vienna?",
-   "img": "news_img/20261128-10.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "Thanksgiving parade goes ahead in New York",
-   "gist": "Organisers say the postponed 100th Macy’s Thanksgiving parade will still take place. The revised show includes LL Cool J and Gloria Gaynor.",
-   "summary": "The organisers of New York’s Macy’s Thanksgiving Day Parade said the event would go ahead after being postponed. The parade is marking its 100th edition. Executive producer Will Coss said the organisers would deliver the show they had planned. The revised lineup includes LL Cool J and Gloria Gaynor. The original lineup included other performers, including Jimmy Fallon and The Roots.",
-   "words": [
-    {
-     "en": "parade",
-     "de": "Parade"
-    },
-    {
-     "en": "postponed",
-     "de": "verschoben"
-    },
-    {
-     "en": "lineup",
-     "de": "Programm"
-    }
-   ],
-   "shows": [],
-   "category": "fun",
-   "wiki": "Macy's Thanksgiving Day Parade",
+   "wiki": "Church of the Nativity",
    "source": {
     "name": "Associated Press",
-    "url": "https://apnews.com/article/ba6b05f16873b2b8966de38d5be8444d"
+    "url": "https://apnews.com/article/mideast-israel-gaza-ukraine-libya-israel-houthis-november-28-2026-088cd858cd7def5c2c2296882e6e5be4"
    },
-   "host_open": "A century-old parade has had to adjust its plans. Did the new lineup catch your eye?",
-   "img": "news_img/20261128-11.jpg",
+   "host_open": "Bethlehem’s Advent celebrations are beginning despite a difficult year for tourism. What does this tradition mean to you?",
+   "img": "news_img/20261129-9.jpg",
    "img_from": "wikipedia"
   }
  ]
