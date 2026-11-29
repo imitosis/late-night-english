@@ -292,7 +292,7 @@ svg.studio{display:none!important}
 
 /* ===== video call view (beta) ===== */
 #stage{margin:4px 0 0}
-.stg{position:relative;aspect-ratio:400/420;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#e4dfd3}
+.stg{position:relative;aspect-ratio:400/420;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#d8c3a2}
 .stg img,.stg .face{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stg .jim{position:absolute;inset:0;transform-origin:50% 72%}
 @keyframes vbA{0%,49.9%{opacity:1}50%,100%{opacity:0}}@keyframes vbB{0%,49.9%{opacity:0}50%,100%{opacity:1}}
@@ -312,6 +312,7 @@ svg.studio{display:none!important}
 .ststat{position:absolute;left:12px;top:12px;background:rgba(246,241,231,.93);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
 .sdot{width:7px;height:7px;border-radius:50%;background:var(--gold)}.st-speak .sdot{background:#b5462f}
 .lower{position:absolute;left:12px;right:12px;bottom:14px;display:flex;align-items:stretch;border-radius:10px;overflow:hidden;box-shadow:0 2px 0 rgba(43,40,37,.25);animation:ltIn .3s steps(3)}
+.lower[hidden]{display:none}
 @keyframes ltIn{from{transform:translateY(120%)}to{transform:none}}
 .lower b{background:var(--ink);color:#e0bd78;font-size:10.5px;letter-spacing:.14em;padding:10px;display:flex;align-items:center}
 .lower>div{background:var(--bg);padding:8px 12px;flex:1}.lower .lt{font-family:var(--serif);font-size:21px;line-height:1.05}.lower small{font-size:11.5px;color:var(--mute)}
@@ -393,14 +394,14 @@ body.vcall .chathead .av{display:none}
    <div class="stg st-idle" id="stg">
     <img class="bg ba" src="vc/bg-a.webp" alt=""><img class="bg bb" src="vc/bg-b.webp" alt="">
     <div class="jim"><img class="ja" src="vc/jim-a.webp" alt=""><img class="jb" src="vc/jim-b.webp" alt=""><svg class="face" viewBox="0 0 400 420" aria-hidden="true">
-<g class="eyes"><ellipse cx="177" cy="192" rx="7" ry="9" fill="#2b2825"/><ellipse cx="223" cy="192" rx="7" ry="9" fill="#2b2825"/><circle class="gl" cx="179" cy="189" r="2.2" fill="#f4f1ea"/><circle class="gl" cx="225" cy="189" r="2.2" fill="#f4f1ea"/></g>
-<g class="lids"><rect x="166" y="183" width="22" height="18" rx="9" fill="#e6d6c1"/><rect x="212" y="183" width="22" height="18" rx="9" fill="#e6d6c1"/><path d="M168 193 h18 M214 193 h18" stroke="#3c3833" stroke-width="3" stroke-linecap="round"/></g>
-<g class="brows"><path d="M163 170 q14 -10 28 -2" fill="none" stroke="#3c3833" stroke-width="6" stroke-linecap="round"/><path d="M209 168 q14 -8 28 2" fill="none" stroke="#3c3833" stroke-width="6" stroke-linecap="round"/></g>
-<g class="mo m0"><path d="M184 230 Q200 244 216 230" fill="none" stroke="#3c3833" stroke-width="4" stroke-linecap="round"/></g>
-<g class="mo m1"><path d="M180 228 Q200 250 220 228 Q200 236 180 228Z" fill="#4a2a22"/></g>
-<g class="mo m2"><ellipse cx="200" cy="234" rx="13" ry="11" fill="#4a2a22"/><ellipse cx="200" cy="240" rx="8" ry="4" fill="#b0625a"/></g>
-<g class="mo m3"><path d="M178 226 Q200 262 222 226 Q200 232 178 226Z" fill="#4a2a22"/><path d="M186 229 h28 v5 h-28z" fill="#f4f1ea"/></g>
-<g class="mo m4"><path d="M186 233 Q200 238 214 233" fill="none" stroke="#3c3833" stroke-width="4" stroke-linecap="round"/></g>
+<g class="eyes"><ellipse cx="177" cy="192" rx="7" ry="9" fill="#2a1c12"/><ellipse cx="223" cy="192" rx="7" ry="9" fill="#2a1c12"/><circle class="gl" cx="179" cy="189" r="2.2" fill="#f3ece0"/><circle class="gl" cx="225" cy="189" r="2.2" fill="#f3ece0"/></g>
+<g class="lids"><rect x="166" y="183" width="22" height="18" rx="9" fill="#c99b74"/><rect x="212" y="183" width="22" height="18" rx="9" fill="#c99b74"/><path d="M168 193 h18 M214 193 h18" stroke="#3a2618" stroke-width="3" stroke-linecap="round"/></g>
+<g class="brows"><path d="M163 170 q14 -10 28 -2" fill="none" stroke="#3a2618" stroke-width="6" stroke-linecap="round"/><path d="M209 168 q14 -8 28 2" fill="none" stroke="#3a2618" stroke-width="6" stroke-linecap="round"/></g>
+<g class="mo m0"><path d="M184 230 Q200 244 216 230" fill="none" stroke="#3a2618" stroke-width="4" stroke-linecap="round"/></g>
+<g class="mo m1"><path d="M180 228 Q200 250 220 228 Q200 236 180 228Z" fill="#5a2e1e"/></g>
+<g class="mo m2"><ellipse cx="200" cy="234" rx="13" ry="11" fill="#5a2e1e"/><ellipse cx="200" cy="240" rx="8" ry="4" fill="#b0625a"/></g>
+<g class="mo m3"><path d="M178 226 Q200 262 222 226 Q200 232 178 226Z" fill="#5a2e1e"/><path d="M186 229 h28 v5 h-28z" fill="#f3ece0"/></g>
+<g class="mo m4"><path d="M186 233 Q200 238 214 233" fill="none" stroke="#3a2618" stroke-width="4" stroke-linecap="round"/></g>
 </svg></div>
     <img class="desk" src="vc/desk-a.webp" alt="">
     <div class="ststat"><span class="sdot"></span><span id="stStatus">Jimmy</span></div>
@@ -1119,7 +1120,7 @@ function renderStats(){
  const last=st.days.slice().sort().pop();const gap=last?Math.round((new Date(today())-new Date(last))/864e5):null;
  $('#meTxt').textContent=(gap===null?'No practice yet – today is a great day for your first show.':gap===0?'Practised today. Nice!':gap===1?'Practised yesterday – keep your streak alive today.':`No practice for ${gap} days. One short show is enough.`)+` ${st.days.length} practice days, ${Object.keys(st.missions).length} missions in total.`;
 }
-const BUILD='75';
+const BUILD='76';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
