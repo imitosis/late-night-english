@@ -292,7 +292,7 @@ svg.studio{display:none!important}
 
 /* ===== video call view (beta) ===== */
 #stage{margin:4px 0 0}
-.stg{position:relative;aspect-ratio:400/420;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#d8c3a2}
+.stg{position:relative;aspect-ratio:400/420;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#4aa3cc}
 .stg img,.stg .face{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stg .jim{position:absolute;inset:0;transform-origin:50% 72%}
 @keyframes vbA{0%,49.9%{opacity:1}50%,100%{opacity:0}}@keyframes vbB{0%,49.9%{opacity:0}50%,100%{opacity:1}}
@@ -400,14 +400,14 @@ body.vcall .chathead .av{display:none}
    <div class="stg st-idle" id="stg">
     <img class="bg ba" src="vc/bg-a.webp" alt=""><img class="bg bb" src="vc/bg-b.webp" alt="">
     <div class="jim"><img class="ja" src="vc/jim-a.webp" alt=""><img class="jb" src="vc/jim-b.webp" alt=""><svg class="face" viewBox="0 0 400 420" aria-hidden="true">
-<g class="eyes"><ellipse cx="177" cy="192" rx="7" ry="9" fill="#2a1c12"/><ellipse cx="223" cy="192" rx="7" ry="9" fill="#2a1c12"/><circle class="gl" cx="179" cy="189" r="2.2" fill="#f3ece0"/><circle class="gl" cx="225" cy="189" r="2.2" fill="#f3ece0"/></g>
-<g class="lids"><rect x="166" y="183" width="22" height="18" rx="9" fill="#c99b74"/><rect x="212" y="183" width="22" height="18" rx="9" fill="#c99b74"/><path d="M168 193 h18 M214 193 h18" stroke="#3a2618" stroke-width="3" stroke-linecap="round"/></g>
-<g class="brows"><path d="M163 170 q14 -10 28 -2" fill="none" stroke="#3a2618" stroke-width="6" stroke-linecap="round"/><path d="M209 168 q14 -8 28 2" fill="none" stroke="#3a2618" stroke-width="6" stroke-linecap="round"/></g>
-<g class="mo m0"><path d="M184 230 Q200 244 216 230" fill="none" stroke="#3a2618" stroke-width="4" stroke-linecap="round"/></g>
-<g class="mo m1"><path d="M180 228 Q200 250 220 228 Q200 236 180 228Z" fill="#5a2e1e"/></g>
-<g class="mo m2"><ellipse cx="200" cy="234" rx="13" ry="11" fill="#5a2e1e"/><ellipse cx="200" cy="240" rx="8" ry="4" fill="#b0625a"/></g>
-<g class="mo m3"><path d="M178 226 Q200 262 222 226 Q200 232 178 226Z" fill="#5a2e1e"/><path d="M186 229 h28 v5 h-28z" fill="#f3ece0"/></g>
-<g class="mo m4"><path d="M186 233 Q200 238 214 233" fill="none" stroke="#3a2618" stroke-width="4" stroke-linecap="round"/></g>
+<g class="eyes"><ellipse cx="174" cy="194" rx="9" ry="13" fill="#1e1612"/><ellipse cx="226" cy="194" rx="9" ry="13" fill="#1e1612"/></g>
+<g class="lids"><rect x="162" y="180" width="24" height="28" rx="12" fill="#f2cba9"/><rect x="214" y="180" width="24" height="28" rx="12" fill="#f2cba9"/><path d="M164 196 h20 M216 196 h20" stroke="#1e1612" stroke-width="3" stroke-linecap="round"/></g>
+<g class="brows"><path d="M156 172 q16 -14 34 -6 q-16 0 -34 10z" fill="#6b4a32" stroke="#6b4a32" stroke-width="5" stroke-linejoin="round"/><path d="M210 166 q18 -8 34 6 q-18 -6 -34 0z" fill="#6b4a32" stroke="#6b4a32" stroke-width="5" stroke-linejoin="round"/></g>
+<g class="mo m0"><path d="M180 236 Q200 256 220 236 Q200 244 180 236Z" fill="#7a3a2c"/></g>
+<g class="mo m1"><path d="M180 232 Q200 256 220 232 Q200 240 180 232Z" fill="#7a3a2c"/></g>
+<g class="mo m2"><ellipse cx="200" cy="240" rx="13" ry="11" fill="#7a3a2c"/><ellipse cx="200" cy="246" rx="8" ry="4" fill="#d9877a"/></g>
+<g class="mo m3"><path d="M178 230 Q200 266 222 230 Q200 236 178 230Z" fill="#7a3a2c"/><path d="M186 233 h28 v5 h-28z" fill="#f6efe4"/></g>
+<g class="mo m4"><path d="M186 238 Q200 244 214 238" fill="none" stroke="#7a3a2c" stroke-width="4" stroke-linecap="round"/></g>
 </svg></div>
     <img class="desk" src="vc/desk-a.webp" alt="">
     <div class="ststat"><span class="sdot"></span><span id="stStatus">Jimmy</span></div>
@@ -1149,7 +1149,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='78';
+const BUILD='79';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
