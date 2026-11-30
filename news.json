@@ -1,271 +1,300 @@
 {
- "date": "2026-11-29",
+ "date": "2026-11-30",
  "items": [
   {
-   "title": "Winter weather lifts Austrian shopping",
-   "gist": "A cold, snowy Saturday brought shoppers into Austrian town centres and malls. Retailers call the first big Christmas-shopping day a positive start, but say it is too early to celebrate.",
-   "summary": "Austria’s shops reported good visitor numbers on the first Advent shopping Saturday. Christmas markets, shopping streets and malls were busy. Retail groups said Black Friday offers and the winter weather helped. Demand rose for coats, boots and winter sports goods. Retailers also cautioned that more visitors do not always mean higher sales. The Christmas season is important to shops facing high costs and careful spending.",
+   "title": "Vienna’s Postsparkasse Changes Hands",
+   "gist": "A landmark building has found a new owner after the collapse of Signa. Its future matters to the cultural and academic institutions inside.",
+   "summary": "German insurer R+V has bought Vienna’s Postsparkasse, a building designed by architect Otto Wagner. The sale happened as part of the winding-up of the Signa property group. The price has not been made public. The building was bought by Signa in 2013. The Austrian state property company BIG was also interested. The Academy of Sciences and the University of Applied Arts currently use the building.",
    "words": [
     {
-     "en": "shopper numbers",
-     "de": "Besucherzahlen"
+     "en": "landmark building",
+     "de": "Wahrzeichen"
     },
     {
-     "en": "winter clothing",
-     "de": "Winterbekleidung"
+     "en": "insurer",
+     "de": "Versicherer"
     },
     {
-     "en": "retail trade",
-     "de": "Einzelhandel"
+     "en": "winding-up",
+     "de": "Abwicklung"
     }
    ],
    "shows": [],
    "category": "economy",
-   "wiki": "Mariahilfer Straße",
+   "wiki": "Austrian Postal Savings Bank",
    "source": {
-    "name": "ORF",
-    "url": "https://orf.at/stories/3449550/"
+    "name": "ORF Vienna",
+    "url": "https://wien.orf.at/stories/3381566/"
    },
-   "host_open": "Snow seems to have brought Christmas shopping forward a little. Do you think Austrian shoppers are feeling optimistic this year?",
-   "img": "news_img/20261129-0.png",
+   "host_open": "A famous Vienna building has a new landlord, but its tenants stay for now. What do you think should matter most in its future?",
+   "img": "news_img/20261130-0.jpg",
    "img_from": "article"
   },
   {
-   "title": "Austria beats WAC despite red card",
-   "gist": "Austria Wien finished strongly to win 4–1 against Wolfsberger AC. The home side played with ten men for most of the match, making the late goals especially striking.",
-   "summary": "Austria Wien beat Wolfsberger AC 4–1 in the Austrian Bundesliga on Saturday. Austria took the lead before defender Aleksandar Dragović was sent off in the 38th minute. The home team then scored three times late in the game. WAC scored once, but could not change the result. Austria said the win was its second in a row. The result gives the Vienna team an eight-point lead over the league’s bottom side.",
+   "title": "Christmas Shopping Gets Positive Start",
+   "gist": "Austrian retailers say the holiday shopping season has begun well. The coming weeks will show whether that early optimism lasts.",
+   "summary": "Austria’s retail sector has described the start of Christmas shopping as positive. The report appeared on ORF’s national news site on November 30. Christmas shopping is an important period for many shops. Retailers hope that customers will continue to spend in the weeks ahead. The headline does not give a sales figure or a detailed response from consumer groups. The result for the full season is not yet known.",
    "words": [
     {
-     "en": "sent off",
-     "de": "vom Platz gestellt"
+     "en": "retailer",
+     "de": "Einzelhändler"
     },
     {
-     "en": "in a row",
-     "de": "in Folge"
+     "en": "holiday shopping season",
+     "de": "Weihnachtsgeschäft"
     },
     {
-     "en": "league table",
-     "de": "Ligatabelle"
+     "en": "sales",
+     "de": "Umsatz"
+    }
+   ],
+   "shows": [],
+   "category": "economy",
+   "wiki": "Christmas shopping",
+   "source": {
+    "name": "ORF Austria",
+    "url": "https://oesterreich.orf.at/stories/3381531/"
+   },
+   "host_open": "The Christmas shopping season is off to a cheerful start, according to retailers. Have you noticed more people shopping already?",
+   "img": "news_img/20261130-1.jpg",
+   "img_from": "article"
+  },
+  {
+   "title": "Truppe Just Misses Slalom Podium",
+   "gist": "Katharina Truppe finished fourth in a close World Cup race in Killington. A tiny time gap kept the Austrian skier off the podium.",
+   "summary": "Austrian skier Katharina Truppe finished fourth in the women’s slalom in Killington on Sunday. She was 0.11 seconds behind Mikaela Shiffrin, who took third place. Switzerland’s Camille Rast won, ahead of Albania’s Lara Colturi. Truppe made a mistake in the second run after placing second at halfway. She said she had fought hard and felt the season was moving in the right direction. Three other Austrian skiers also reached the final run.",
+   "words": [
+    {
+     "en": "slalom",
+     "de": "Slalom"
+    },
+    {
+     "en": "podium",
+     "de": "Podium"
+    },
+    {
+     "en": "second run",
+     "de": "zweiter Durchgang"
     }
    ],
    "shows": [],
    "category": "fun",
-   "wiki": "Generali Arena",
+   "wiki": "Killington, Vermont",
    "source": {
     "name": "ORF Sport",
-    "url": "https://sport.orf.at/stories/3165574/"
+    "url": "https://sport.orf.at/stories/3165638/"
    },
-   "host_open": "Austria Wien found time for three late goals, even with ten players. Did that comeback surprise you?",
-   "img": "news_img/20261129-1.jpg",
+   "host_open": "A tenth of a second can separate a podium from fourth place. Did Truppe’s near-miss surprise you?",
+   "img": "news_img/20261130-2.png",
    "img_from": "article"
   },
   {
-   "title": "Russian strikes kill civilians in Ukraine",
-   "gist": "A major wave of Russian drones hit Ukraine as winter approaches. Ukrainian officials reported civilian deaths and damage to vital infrastructure.",
-   "summary": "Russia launched a large number of drones at Ukraine over the weekend. Ukrainian officials said at least ten people were killed, though reports differed on the exact toll. Kyiv’s mayor said a critical infrastructure site was hit. He warned that some residents could face problems with power and water. Ukraine says Russia is targeting its energy system as winter nears. Russia has not publicly accepted that account of its aims.",
+   "title": "La Scala Opening Faces Strike Threat",
+   "gist": "A union has threatened a strike at Milan’s famous opera house. The dispute could affect one of Italy’s biggest cultural evenings.",
+   "summary": "A union has announced strikes at Milan’s Teatro alla Scala on December 4 and 7. The action could disrupt a preview and the season-opening performance of Verdi’s Otello. The union is asking for higher pay, shorter working hours and more staff. It says high living costs make it hard for workers to manage on their wages. Other major unions are not joining the strike and plan to negotiate separately. The opening night is a major social and cultural event in Milan.",
    "words": [
     {
-     "en": "critical infrastructure",
-     "de": "kritische Infrastruktur"
+     "en": "strike threat",
+     "de": "Streikdrohung"
     },
     {
-     "en": "power grid",
-     "de": "Stromnetz"
+     "en": "season opening",
+     "de": "Saisoneröffnung"
     },
     {
-     "en": "toll",
-     "de": "Opferzahl"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Kyiv",
-   "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/russia-ukraine-war-drones-kyiv-moscow-strike-attack-7b90073462b64e1936285ec6bcf62cd2"
-   },
-   "host_open": "Another winter is approaching under the sound of air-raid alerts. How are you feeling about the civilian toll?",
-   "img": "news_img/20261129-2.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "Gaza strike kills two clinic guards",
-   "gist": "Doctors Without Borders says two of its guards died in a strike near its Gaza City clinic. Israel says it killed two Hamas militants, while the charity says the men worked at its facility.",
-   "summary": "Two security guards employed by Doctors Without Borders were killed near a clinic in Gaza City on Friday night. The charity said the clinic was clearly marked and its location had been shared with the Israeli military. It said the deaths bring its number of colleagues killed in Gaza to 17. Israel’s military said the two men were Hamas militants working as guards. It did not provide evidence for that claim in its statement. The two accounts differ, and the deaths add to the dangers facing civilians and aid workers.",
-   "words": [
-    {
-     "en": "security guard",
-     "de": "Sicherheitsmitarbeiter"
-    },
-    {
-     "en": "aid worker",
-     "de": "humanitäre Hilfskraft"
-    },
-    {
-     "en": "claim",
-     "de": "Behauptung"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Gaza City",
-   "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/mideast-israel-gaza-ukraine-libya-israel-houthis-november-28-2026-088cd858cd7def5c2c2296882e6e5be4"
-   },
-   "host_open": "Two aid workers have been killed near a clinic in Gaza. How does that news make you feel?",
-   "img": "news_img/20261129-3.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "Europeans prepare for Ukraine talks",
-   "gist": "European governments want a stronger role in future discussions about Ukraine’s security. EU leaders have agreed to send a group of national and EU officials to represent them.",
-   "summary": "EU leaders agreed that European officials should take part in future talks about Ukraine. The proposed team includes representatives from France, Germany, the United Kingdom, Italy and Poland, as well as EU institutions. The move follows limited progress in US-led discussions with Russia and Ukraine. European officials say any agreement must respect Ukraine’s sovereignty. They also say Ukraine must decide questions that affect its own territory. Russia has not agreed to a lasting ceasefire, and major differences remain.",
-   "words": [
-    {
-     "en": "ceasefire",
-     "de": "Waffenstillstand"
-    },
-    {
-     "en": "sovereignty",
-     "de": "Souveränität"
-    },
-    {
-     "en": "representative",
-     "de": "Vertreter/in"
+     "en": "wages",
+     "de": "Löhne"
     }
    ],
    "shows": [],
    "category": "europe",
-   "wiki": "European Union",
+   "wiki": "La Scala",
    "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/europe-ukraine-russia-security-ceasefire-cde686fba0e452b10ca613b3517e884e"
+    "name": "ORF",
+    "url": "https://orf.at/stories/3449622/"
    },
-   "host_open": "Europe wants a seat at the table when Ukraine’s future is discussed. Does that seem important to you?",
+   "host_open": "La Scala’s opening night may face an unwelcome interruption. How important is this performance to Milan, in your view?",
+   "img": "news_img/20261130-3.png",
+   "img_from": "article"
+  },
+  {
+   "title": "Spain’s Right Wins Election",
+   "gist": "Spain’s conservative People’s Party won the most seats in Sunday’s election. It is expected to seek a coalition with Vox, bringing a major shift in national politics.",
+   "summary": "Spain held a parliamentary election on Sunday, November 29. The conservative People’s Party, or PP, won the most seats. Exit polling and early reports suggested that the PP and the far-right Vox could together reach a majority. Prime Minister Pedro Sánchez conceded defeat, according to Spain’s EFE news agency. The two parties have different positions on issues including migration and housing. The result could change Spain’s approach to European and domestic policy.",
+   "words": [
+    {
+     "en": "parliamentary election",
+     "de": "Parlamentswahl"
+    },
+    {
+     "en": "coalition",
+     "de": "Koalition"
+    },
+    {
+     "en": "concede defeat",
+     "de": "eine Niederlage eingestehen"
+    }
+   ],
+   "shows": [],
+   "category": "europe",
+   "wiki": "Spain",
+   "source": {
+    "name": "Reuters via Devdiscourse",
+    "url": "https://www.devdiscourse.com/article/international/4013724-reuters-world-news-summary"
+   },
+   "host_open": "Spain’s election has opened the door to a new political partnership. Did the result surprise you?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "EU budget talks remain divided",
-   "gist": "EU countries have not bridged their differences over the bloc’s next long-term budget. The disagreement could affect funding for regions, farmers and support for Ukraine.",
-   "summary": "European governments remain divided over the next EU budget. Germany and other countries want spending cuts and oppose taking on more shared debt. France and several other states want to protect funding for farmers and poorer regions. French President Emmanuel Macron has also called for more investment in European industry and defence. A diplomat warned that a late deal could delay some EU payments. The budget is meant to cover the years after 2027, including support for Ukraine.",
+   "title": "EU Budget Talks Stall Ukraine Loan",
+   "gist": "European leaders failed to agree on a long-term budget or a proposed loan for Ukraine. They plan to try again in December.",
+   "summary": "European Union leaders failed to agree on the bloc’s 2028–2034 budget at talks in Brussels. A proposed loan of about $49 billion for Ukraine is also caught up in the dispute. Countries disagree about the budget’s size, priorities and how to raise money. Some governments want lower contributions, while others oppose further cuts. European Council President António Costa said leaders would meet again in three weeks. The disagreement matters because it affects EU spending plans and financial support for Kyiv.",
    "words": [
     {
      "en": "long-term budget",
      "de": "langfristiger Haushalt"
     },
     {
-     "en": "spending cuts",
-     "de": "Ausgabenkürzungen"
+     "en": "loan",
+     "de": "Darlehen"
     },
     {
-     "en": "shared debt",
-     "de": "gemeinsame Schulden"
+     "en": "contribution",
+     "de": "Beitrag"
     }
    ],
    "shows": [],
    "category": "europe",
    "wiki": "European Union",
    "source": {
-    "name": "Le Monde",
-    "url": "https://www.lemonde.fr/en/international/article/2026/11/27/eu-budget-talks-threatened-by-upcoming-french-elections_6789830_4.html"
+    "name": "Associated Press",
+    "url": "https://apnews.com/article/europe-budget-ukraine-2028-summit-costa-fd025046850b824b2e62def18408c6b6"
    },
-   "host_open": "Even the EU budget has turned into a long negotiation. How does that look from Austria?",
+   "host_open": "Europe’s budget talks ran long but ended without a deal. How does that look from Austria?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Ukraine expands strikes beyond Russia",
-   "gist": "Ukraine has reported attacks on Russian-linked ships far from the front line. Kyiv says it is responding to Russia’s strikes, while some European leaders worry the conflict could spread.",
-   "summary": "Ukraine has carried out attacks on Russian-linked ships in several locations, including near Libya, according to reports. Kyiv says some of the ships were connected to Russian military or supply activity. Ukrainian leaders say the country has a right to defend itself against Russian attacks. France has voiced support for that position. Italy’s prime minister has warned that the conflict must not spread into the Mediterranean. Other European governments have been more cautious in their public statements.",
+   "title": "Europe Debates Talking With Moscow",
+   "gist": "European leaders are discussing direct talks with Russia about the continent’s security. They say Ukraine’s future cannot be decided without Ukraine and Europe at the table.",
+   "summary": "European leaders have said they are ready to discuss security with Russia. The talks would address Russia’s relationship with NATO and the European Union. Several European countries and institutions have agreed to send advisers to discussions in Berlin. Russia has pushed for limits on NATO near its borders, while Ukraine wants firm security guarantees. Moscow rejected one proposed idea for guarantees linked to NATO’s mutual-defence clause. The report says European officials do not expect dialogue to bring quick peace.",
    "words": [
+    {
+     "en": "security guarantee",
+     "de": "Sicherheitsgarantie"
+    },
+    {
+     "en": "mutual defence",
+     "de": "gegenseitige Verteidigung"
+    },
+    {
+     "en": "negotiation",
+     "de": "Verhandlung"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "NATO",
+   "source": {
+    "name": "Le Monde",
+    "url": "https://www.lemonde.fr/en/international/article/2026/11/26/war-in-ukraine-europeans-ready-to-talk-to-vladimir-putin-to-advance-their-vision-for-europe-s-security-architecture_6788806_4.html"
+   },
+   "host_open": "Europe wants a seat at the table in talks about its own security. Does that approach make sense to you?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "Gaza Aid Group Reports Staff Deaths",
+   "gist": "Doctors Without Borders says two of its staff members were killed in an Israeli strike. The incident adds to concerns about the safety of aid workers.",
+   "summary": "Doctors Without Borders has condemned an Israeli strike that it says killed two of its staff in Gaza. The report was included in an Associated Press regional news update published on November 28. The aid organisation criticised the strike and the deaths of its colleagues. Israeli forces have not been quoted in the available report on this specific incident. The wider war and its humanitarian effects continue to affect civilians and aid work. Details should be treated carefully as reports from the conflict can change.",
+   "words": [
+    {
+     "en": "aid worker",
+     "de": "humanitäre Helferin / humanitärer Helfer"
+    },
     {
      "en": "strike",
      "de": "Angriff"
     },
     {
-     "en": "supply route",
-     "de": "Versorgungsroute"
-    },
-    {
-     "en": "spread",
-     "de": "sich ausweiten"
+     "en": "condemn",
+     "de": "verurteilen"
     }
    ],
    "shows": [],
    "category": "world",
-   "wiki": "Benghazi",
-   "source": {
-    "name": "Le Monde",
-    "url": "https://www.lemonde.fr/en/international/article/2026/11/28/kyiv-embraces-opening-new-fronts-in-the-conflict_6790489_4.html"
-   },
-   "host_open": "The fighting is reaching places far from Ukraine’s borders. Does that worry you?",
-   "img": "news_img/20261129-6.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "AI shares weigh on Wall Street",
-   "gist": "US stocks had a mixed session as worries about expensive AI companies continued. Investors are also watching inflation, oil prices and possible interest-rate moves.",
-   "summary": "Technology shares, especially companies linked to artificial intelligence, helped keep the S&P 500 lower on Wednesday. About three quarters of S&P 500 companies rose, but tech stocks had a strong influence on the index. The S&P 500 was down 5.2 percent for November at that point. Investors are questioning whether large AI investments will produce enough profit. US inflation remains above the Federal Reserve’s target. Higher oil prices and trade costs are also adding pressure, while the US economy has continued to grow.",
-   "words": [
-    {
-     "en": "share price",
-     "de": "Aktienkurs"
-    },
-    {
-     "en": "interest rate",
-     "de": "Zinssatz"
-    },
-    {
-     "en": "inflation",
-     "de": "Inflation"
-    }
-   ],
-   "shows": [],
-   "category": "economy",
-   "wiki": "New York Stock Exchange",
+   "wiki": "Gaza Strip",
    "source": {
     "name": "Associated Press",
-    "url": "https://apnews.com/article/stock-markets-ai-earnings-oil-10044b4fb55d3ff20fde9ba9e9acaab1"
+    "url": "https://apnews.com/article/mideast-israel-gaza-ukraine-libya-israel-houthis-november-28-2026-088cd858cd7def5c2c2296882e6e5be4"
    },
-   "host_open": "AI has been a market favourite, but investors are asking harder questions now. Does that surprise you?",
-   "img": "news_img/20261129-7.jpg",
-   "img_from": "wikipedia"
+   "host_open": "The reported deaths of aid workers are deeply serious. How do you feel about the risks facing humanitarian teams?",
+   "img": "",
+   "img_from": ""
   },
   {
-   "title": "Spain votes in snap election",
-   "gist": "Spanish voters are choosing a new parliament in a snap election. The result could reshape the country’s government and influence debates across Europe.",
-   "summary": "Spain is holding a general election on 29 November. The vote follows political pressure on the government and a campaign focused on domestic issues. Parties are seeking support across a divided electorate. Polling before election day suggested the opposition could gain ground, but the final result will decide whether it can form a government. The outcome matters for Spain’s policies and its role in the European Union. Results were not yet confirmed in the available coverage.",
+   "title": "Saudi Coalition Signals Yemen Talks",
+   "gist": "A Saudi-led coalition official says the Yemen war could end if the Houthis negotiate. He also warned that the coalition would defend the government’s interim capital, Aden.",
+   "summary": "A Saudi-led coalition official told Reuters that the Yemen war could end if the Houthis came to talks. The official said the coalition considers Aden a red line. He warned that it would take action to protect the city as Houthi fighters move closer. The Houthis have not been quoted responding to this statement in the available report. The conflict has involved the internationally recognised Yemeni government and the Houthi movement. Any negotiations would face the challenge of ending violence and agreeing on political arrangements.",
    "words": [
     {
-     "en": "snap election",
-     "de": "vorgezogene Wahl"
+     "en": "coalition",
+     "de": "Bündnis"
     },
     {
-     "en": "polling",
-     "de": "Meinungsumfragen"
+     "en": "interim capital",
+     "de": "vorläufige Hauptstadt"
     },
     {
-     "en": "form a government",
-     "de": "eine Regierung bilden"
+     "en": "come to the table",
+     "de": "Verhandlungen aufnehmen"
     }
    ],
    "shows": [],
-   "category": "europe",
-   "wiki": "Madrid",
+   "category": "world",
+   "wiki": "Aden",
    "source": {
-    "name": "Euronews",
-    "url": "https://www.euronews.com/2026/11/28"
+    "name": "Reuters via Devdiscourse",
+    "url": "https://www.devdiscourse.com/article/international/4013724-reuters-world-news-summary"
    },
-   "host_open": "Spain is voting at a moment of political uncertainty. Did you expect this election?",
-   "img": "news_img/20261129-8.png",
-   "img_from": "article"
+   "host_open": "A possible route to talks is being discussed, alongside a warning about Aden. Do you think that signals room for progress?",
+   "img": "news_img/20261130-8.jpg",
+   "img_from": "wikipedia"
   },
   {
-   "title": "Bethlehem begins Advent celebrations",
-   "gist": "Scout groups marked the start of the Christmas season in Bethlehem. The celebrations offer a bright moment for a city whose tourism has suffered during the regional conflict.",
-   "summary": "Scout groups gathered in Bethlehem for the first Advent weekend. The event marked the start of Christmas preparations in the West Bank city. A church leader invited Christians to visit the Holy Land. Tourism has fallen sharply since the Hamas-led attacks in Israel in 2023 and the war that followed. Many Bethlehem residents depend on visitors and religious pilgrims for work. The celebrations took place amid continuing hardship across the region.",
+   "title": "ICC Members Discuss US Sanctions",
+   "gist": "The International Criminal Court’s member states are meeting under pressure from planned US sanctions. They are considering ways to protect the court’s work.",
+   "summary": "The International Criminal Court’s 125 member states are meeting in The Hague this week. They will discuss how to delay or reduce the impact of planned US sanctions. The sanctions are due to take effect on April 7, 2027. Reuters reports that they could seriously affect the court’s work. The court prosecutes cases involving alleged war crimes and genocide. The US government’s position was not included in the available news brief.",
+   "words": [
+    {
+     "en": "sanction",
+     "de": "Sanktion"
+    },
+    {
+     "en": "member state",
+     "de": "Mitgliedstaat"
+    },
+    {
+     "en": "prosecute",
+     "de": "strafrechtlich verfolgen"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "International Criminal Court",
+   "source": {
+    "name": "Reuters via StreetInsider",
+    "url": "https://www.streetinsider.com/Reuters/Latvia"
+   },
+   "host_open": "The court’s members are weighing how to keep its work running under pressure. Did you expect this issue to become so urgent?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "Advent Returns to Bethlehem",
+   "gist": "Scout groups marked the start of Advent in Bethlehem with music and celebration. The city hopes visitors will return after tourism fell sharply during the regional conflict.",
+   "summary": "Scout groups played drums and bagpipes in Bethlehem during the first Advent weekend. The town is an important Christian site and home to the Church of the Nativity. Local officials say tourism has fallen sharply since the Hamas-led attacks on Israel in October 2023 and the resulting war. Around 80 percent of Bethlehem residents are said to rely on visitors and religious pilgrims for their livelihoods. A local church leader invited Christians to return to the Holy Land. The celebrations took place amid continuing conflict and economic hardship in the region.",
    "words": [
     {
      "en": "Advent",
@@ -273,22 +302,22 @@
     },
     {
      "en": "pilgrim",
-     "de": "Pilger/in"
+     "de": "Pilgerin / Pilger"
     },
     {
-     "en": "tourism",
-     "de": "Tourismus"
+     "en": "livelihood",
+     "de": "Lebensunterhalt"
     }
    ],
    "shows": [],
    "category": "fun",
-   "wiki": "Church of the Nativity",
+   "wiki": "Bethlehem",
    "source": {
     "name": "Associated Press",
     "url": "https://apnews.com/article/mideast-israel-gaza-ukraine-libya-israel-houthis-november-28-2026-088cd858cd7def5c2c2296882e6e5be4"
    },
-   "host_open": "Bethlehem’s Advent celebrations are beginning despite a difficult year for tourism. What does this tradition mean to you?",
-   "img": "news_img/20261129-9.jpg",
+   "host_open": "Bethlehem welcomed Advent with music as it hopes for visitors to return. What does that scene make you think of?",
+   "img": "news_img/20261130-10.jpg",
    "img_from": "wikipedia"
   }
  ]
