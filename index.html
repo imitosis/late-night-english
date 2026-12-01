@@ -347,6 +347,7 @@ body.vcall .chathead .av{display:none}
 body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 @media (prefers-reduced-motion:reduce){.stg *{animation:none!important}}
 
+.fx{padding:9px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}.fx s,.ph s.was{color:var(--mute);text-decoration-color:#b5462f;font-size:14px}.fx b{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.15}.ph s.was{display:block}
 .recap{position:relative;margin-bottom:14px}.recap .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:20px;color:var(--mute);min-height:0;padding:4px 8px}
 .recap .rk{font-family:var(--serif);font-size:22px;line-height:1.1}.recap .rl{margin:6px 0 0;font-size:14.5px;color:var(--mute)}.recap .rl b{color:var(--ink)}
 .recap .rt{margin:6px 0 0;font-size:14px}
@@ -928,7 +929,8 @@ function pendingMe(){if($('#chat .me.pending'))return;
  d.innerHTML='<span class="vm">'+out.map(v=>'<i style="height:'+Math.max(3,Math.round(v*22))+'px"></i>').join('')+'</span><span class="vmt">'+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'</span>';
  $('#chat').append(d);toBottom(true)}
 function dropPending(){const p=$('#chat .me.pending');if(p)p.remove()}
-function addTip(t){if(!t||!t.better)return;VC.tip(t);{const w=wkData(weekKey());w.tips=(w.tips||[]).concat(t.better).slice(-5);save()}const d=document.createElement('div');d.className='tip';d.innerHTML=`<s>${esc(t.said)}</s> → <b>${esc(t.better)}</b><br><span class="hint">${esc(t.why)}</span><div class="row" style="margin-top:8px"><button class="ib" aria-label="Listen">${IC.spk}</button><button style="min-height:40px;padding:6px 14px">Save</button></div>`;const [p,k]=d.querySelectorAll('button');p.onclick=()=>speak(t.better);k.onclick=()=>{keep(t.better,t.why);k.textContent='Saved';k.disabled=true};$('#chat').append(d)}
+let sessFix=[];
+function addTip(t){if(!t||!t.better)return;sessFix.push({said:t.said||'',better:t.better});VC.tip(t);{const w=wkData(weekKey());w.tips=(w.tips||[]).concat(t.better).slice(-5);save()}const d=document.createElement('div');d.className='tip';d.innerHTML=`<s>${esc(t.said)}</s> → <b>${esc(t.better)}</b><br><span class="hint">${esc(t.why)}</span><div class="row" style="margin-top:8px"><button class="ib" aria-label="Listen">${IC.spk}</button><button style="min-height:40px;padding:6px 14px">Save</button></div>`;const [p,k]=d.querySelectorAll('button');p.onclick=()=>speak(t.better);k.onclick=()=>{keep(t.better,t.why);k.textContent='Saved';k.disabled=true};$('#chat').append(d)}
 function keep(en,de){if(!st.saved.some(p=>p.en===en)){st.saved.unshift({en,de:de||''});save();renderMine();renderStats()}}
 function errLine(e){const c=e&&e.code;return c==='no_key'?'Jimmy needs an OpenAI key to answer. Add it under Profile.':c==='bad_key'?'That key doesn\'t work. Please check it under Profile.':c==='no_credit'?'Your OpenAI credit is used up or not topped up yet.':c==='rate_limited'?'Quick commercial break – please try again in a moment.':'Connection failed. Send again?'}
 const firstChunk=s=>{const m=s.match(/^[\s\S]*?[.!?…]["')\]]*(?=\s)/);if(m)return m[0];const c=s.indexOf(', ',28);return c>0&&c<110?s.slice(0,c+1):null};
@@ -1103,7 +1105,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
     if(!this.bubble){this.bubble=hostBubble('');this.txt=''}
     this.txt+=e.delta||'';this.bubble.querySelector('.tx').textContent=this.txt;if(document.body.classList.contains('trans'))toBottom();break;
    case 'response.created':this.toolUsed=false;break;
-   case 'response.output_audio_transcript.done':{const t=(e.transcript||this.txt||'').trim();if(t&&!this.toolUsed&&$('#lower').hidden){const b=spokenFix(t);if(b)VC.tip({better:b,sub:''},'BETTER')}if(this.bubble)this.bubble.querySelector('.tx').textContent=t;if(t)hist.push({r:'host',t});this.bubble=null;this.txt='';break}
+   case 'response.output_audio_transcript.done':{const t=(e.transcript||this.txt||'').trim();if(t&&!this.toolUsed&&$('#lower').hidden){const b=spokenFix(t);if(b){VC.tip({better:b,sub:''},'BETTER');sessFix.push({said:'',better:b})}}if(this.bubble)this.bubble.querySelector('.tx').textContent=t;if(t)hist.push({r:'host',t});this.bubble=null;this.txt='';break}
    case 'conversation.item.input_audio_transcription.completed':{const t=(e.transcript||'').trim();if(!t)break;
     hist.push({r:'me',t});addMe(t);mark();wkData(weekKey()).words+=(t.match(/[A-Za-z']+/g)||[]).length;save();break}
    case 'response.function_call_arguments.done':this.toolUsed=true;
@@ -1122,7 +1124,7 @@ function rtOpenPrompt(mode,opener,away){
  const g=away?'He has been away for a while: welcome him back warmly ("Welcome back! I saved your seat."), never guilt-trip. ':'';
  if(mode==='watch')return g+'Open with ONE short line: a quick greeting, then right away your first easy question about the monologue he just watched. Max 2 sentences.';
  if(mode==='resume')return 'You are now on video with him, continuing the same conversation (it is in your instructions). Say one short friendly line and pick up where you left off.';
- return g+'Open with ONE short line: a quick greeting that fits the time of day (e.g. "Goooood morning!") and right away name tonight\'s topic in a few words ("'+topic+'") and ask one easy, inviting question ABOUT IT that makes him want to tell you something. Never ask about his day in general. Max 2 sentences, no joke, no summary.'+(opener?` You can use this as inspiration: "${opener}"`:'');
+ return g+'Open with ONE short line: a quick greeting that fits the time of day (e.g. "Goooood morning!") and right away name tonight\'s topic in a few words ("'+topic+'") and ask one easy, inviting question ABOUT IT that makes him want to tell you something. Never ask about his day in general. Max 2 sentences, no joke, no summary.'+(gist?' The article: '+gist.slice(0,400):'')+(opener?` You can use this as inspiration: "${opener}"`:'');
 }
 async function goLive(mode,opener,away){
  if(inClaude()||!cfg.kO){toast('Add your OpenAI key under Profile → Settings first');return false}
@@ -1131,7 +1133,7 @@ async function goLive(mode,opener,away){
  catch(e){RT.stop();toast('Video call failed ('+String(e.message||e).slice(0,60)+') – using chat.');cfg.view='chat';LS.set('lne_cfg2',cfg);VC.apply();return false}
 }
 function startShow(t,g,opener,mode){
- topic=t;gist=g;hist=[];$('#chat').innerHTML='';VC.lastText='';$('#subs').textContent='';$('#lower').hidden=true;document.body.classList.remove('trans');$('#trBtn').setAttribute('aria-pressed',false);setTimeout(()=>VC.apply(),0);
+ topic=t;gist=g;hist=[];sessFix=[];$('#chat').innerHTML='';VC.lastText='';$('#subs').textContent='';$('#lower').hidden=true;document.body.classList.remove('trans');$('#trBtn').setAttribute('aria-pressed',false);setTimeout(()=>VC.apply(),0);
  document.body.classList.add('talking');$('#home').hidden=true;$('#summary').hidden=true;$('#talk').hidden=false;$('#talkTopic').textContent='Episode '+((st.shows||0)+1)+' · '+t;scrollTo(0,0);
  const lastDay=st.days.slice().sort().pop(),away=lastDay&&lastDay!==today()&&(new Date(today())-new Date(lastDay))/864e5>=7;
  if(cfg.view==='call'&&!inClaude()&&cfg.kO){goLive(mode,opener,away).then(ok=>{if(!ok)startShowChat(opener,mode,away)});return}
@@ -1178,11 +1180,12 @@ $('#end').onclick=async()=>{
  if(busy)return;setConvo(false);Voice.stop();
  if(!hist.some(h=>h.r==='me')){document.body.classList.remove('talking');$('#talk').hidden=true;$('#home').hidden=false;return}
  busy=true;$('#end').textContent='One sec …';
- let r=null;try{r=await ai(`An Austrian learner finished a spoken English practice chat with a late-night host about "${topic}".\nTranscript:\n${transcript()}\n\nFormat: {"praise":"one encouraging, specific sentence in simple English","phrases":[{"en":"natural phrase for this kind of chat, ideally an improved version of something they tried to say","de":"German meaning"}],"next":"one concrete speaking task for outside the app, simple English, max 25 words"} with exactly 3 phrases.`)}catch(e){}
+ let r=null;try{r=await ai(`An Austrian learner finished a spoken English practice chat with a late-night host about "${topic}".\nTranscript:\n${transcript()}\n\nFormat: {"praise":"one encouraging, specific sentence in simple English","phrases":[{"said":"what the guest actually said, copied word for word from the transcript (short, max 12 words), or empty if this is a new phrase","en":"natural phrase for this kind of chat, ideally an improved version of something they tried to say","de":"German meaning"}],"fixes":[{"said":"the guest's exact words with a mistake, copied from the transcript, max 12 words","better":"corrected version"}],"next":"one concrete speaking task for outside the app, simple English, max 25 words"} with exactly 3 phrases and up to 4 fixes (only real mistakes; empty list if none).`)}catch(e){}
  busy=false;$('#end').textContent='End show';st.shows++;wkData(weekKey()).shows++;mark();unlocks(true);
  document.body.classList.remove('talking');$('#talk').hidden=true;const s=$('#summary');s.hidden=false;
  const ps=(r&&r.phrases)||[];ps.forEach(p=>keep(p.en,p.de));
- s.innerHTML=`<div class="sec"><h2>That's a wrap!</h2></div><div class="card"><p style="margin-top:0">${esc((r&&r.praise)||'Nice work – every show counts.')}</p>${ps.length?'<h3>Your 3 phrases from today</h3>':''}${ps.map(p=>`<div class="ph"><div class="en">${esc(p.en)}</div><div class="de">${esc(p.de)}</div><div class="acts"><button class="ib" data-say="${esc(p.en)}" aria-label="Listen">${IC.spk}</button></div></div>`).join('')}</div><button class="pri big" id="again">Next story</button>`;
+ const fx=[];const seen=new Set();for(const f of [...((r&&r.fixes)||[]),...sessFix]){const k=(f.better||'').toLowerCase().replace(/[^a-z ]/g,'');if(!f.better||seen.has(k))continue;seen.add(k);if(!f.said){const m=(r&&r.fixes||[]).find(x=>x.better&&x.better.toLowerCase()===f.better.toLowerCase());if(m)f.said=m.said}fx.push(f)}fx.splice(5);
+ s.innerHTML=`<div class="sec"><h2>That's a wrap!</h2></div><div class="card"><p style="margin-top:0">${esc((r&&r.praise)||'Nice work – every show counts.')}</p>${fx.length?'<h3>What you said → better</h3>'+fx.map(f=>`<div class="fx">${f.said?`<s>${esc(f.said)}</s>`:''}<b>${esc(f.better)}</b></div>`).join(''):''}${ps.length?'<h3>Your 3 phrases from today</h3>':''}${ps.map(p=>`<div class="ph">${p.said?`<s class="was">${esc(p.said)}</s>`:''}<div class="en">${esc(p.en)}</div><div class="de">${esc(p.de)}</div><div class="acts"><button class="ib" data-say="${esc(p.en)}" aria-label="Listen">${IC.spk}</button></div></div>`).join('')}</div><button class="pri big" id="again">Next story</button>`;
  s.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
  $('#again').onclick=()=>{s.hidden=true;$('#home').hidden=false;$('#topic').value=''};
 };
@@ -1278,7 +1281,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='86';
+const BUILD='87';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
