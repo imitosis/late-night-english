@@ -308,7 +308,7 @@ svg.studio{display:none!important}
 .st-think .brows{transform:translateY(-5px)}
 .stg .lids{animation:vLid 3.4s infinite}
 .stg .mo{display:none}.stg .mo.on{display:inline}
-.ststat{position:absolute;left:14px;bottom:14px;background:rgba(246,241,231,.93);border-radius:999px;padding:7px 12px;display:none;align-items:center;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.ststat{position:absolute;left:14px;bottom:14px;background:var(--ink);border-radius:999px;padding:7px 12px;display:none;align-items:center;box-shadow:0 1px 0 rgba(0,0,0,.08)}
 .st-speak .ststat,.st-listen .ststat{display:flex}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .lower:not([hidden])~.ststat{display:none}
@@ -321,12 +321,12 @@ svg.studio{display:none!important}
 .me{position:absolute;z-index:4;right:12px;top:12px;width:62px;height:82px;border-radius:14px;background:#2b2520;border:2px solid #f6f1e7;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:box-shadow .2s}
 .me svg{position:absolute;left:12px;bottom:20px;width:38px;height:38px}.me .yl{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:10px;font-weight:600;color:#f6f1e7;letter-spacing:.04em}
 .me{--lv:0;transform:scale(calc(1 + var(--lv)*.07));transition:transform .08s linear}
-.me::after{content:'';position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 calc(var(--lv)*4px) var(--gold);pointer-events:none}
-.st-listen .me{box-shadow:0 0 0 3px var(--gold),0 0 0 calc(3px + var(--lv)*9px) rgba(154,106,28,.28),0 2px 8px rgba(0,0,0,.18)}
-.stg::after{content:'';position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 4px var(--gold);opacity:0;transition:opacity .2s;pointer-events:none;z-index:2}.st-speak::after{opacity:1}
-.me .mb{position:absolute;right:5px;bottom:4px;display:none;background:rgba(246,241,231,.93);border-radius:999px;padding:3px 5px}.me .mb .sbars{height:9px;gap:2px}.me .mb .sbars i{width:2.5px}
+
+
+
+.me .mb{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:none;background:var(--ink);border-radius:999px;padding:4px 7px}.me .mb .sbars{height:9px;gap:2px}.me .mb .sbars i{width:2.5px}
 @keyframes sbs{0%,100%{height:3px}50%{height:9px}}.me .mb .sbars i{animation-name:sbs}
-.st-listen .me .mb{display:block}.st-listen .me .yl{text-align:left;padding-left:7px}
+.st-listen .me .mb{display:block}.st-listen .me .yl{display:none}
 .me .mm{display:none;position:absolute;left:5px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;padding:3px}.me .mm svg{position:static;width:12px;height:12px}
 .muted .me .mm{display:block}.muted .me{box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .st-speak .ststat,.st-listen .ststat{display:flex}.st-listen .ststat{display:none}
@@ -339,7 +339,7 @@ body.rt .callbar{display:flex}body.rt .stbar .sbtn{display:none}
 .cb.hang{background:#c9442f;border-color:#c9442f;color:#fff}.cb.hang svg{width:28px;height:28px}
 .sdot{width:7px;height:7px;border-radius:50%;background:var(--gold)}.st-speak .sdot,.st-listen .sdot{display:none}
 .sbars{display:flex;align-items:center;gap:3px;height:16px}
-.sbars i{width:4px;height:5px;border-radius:2px;background:var(--gold);animation:sb .9s ease-in-out infinite}
+.sbars i{width:4px;height:5px;border-radius:2px;background:var(--bg);animation:sb .9s ease-in-out infinite}
 .sbars i:nth-child(2){animation-delay:.15s}.sbars i:nth-child(3){animation-delay:.3s}.sbars i:nth-child(4){animation-delay:.45s}
 @keyframes sb{0%,100%{height:5px}50%{height:16px}}
 .sbars i:nth-child(5){animation-delay:.6s}
@@ -1320,7 +1320,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='97';
+const BUILD='98';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
