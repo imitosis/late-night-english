@@ -1,6 +1,32 @@
 {
- "updated": "2026-11-30T14:50Z",
+ "updated": "2026-12-01T07:50Z",
  "items": [
+  {
+   "show": "The Tonight Show",
+   "host": "Jimmy Fallon",
+   "title": "Trump Sparks Concern with Sweaty Thanksgiving Photo, Melania's Hologram Christmas Tree Chaos",
+   "id": "CSNVnJevOlo",
+   "published": "2026-12-01T04:36:21+00:00",
+   "desc": "Jimmy addresses the latest news, like JD Vance flying to Florida to play a round of golf with Trump, NVIDIA CEO Jensen Huang being scheduled to testify before three House committees and a projection showing that Americans could potentially spend $15.7B on Cyber Monday.\n\nThe Tonight Show Starring Jimmy Fallon. Stream now on Peacock:",
+   "recap": {
+    "topics": [
+     "JD Vance flying to Florida to golf with Trump",
+     "Trump’s sweaty Thanksgiving photo",
+     "Melania’s hologram Christmas tree",
+     "Jensen Huang’s scheduled testimony before House committees",
+     "Projected Cyber Monday spending"
+    ],
+    "jokes": [
+     "The segment’s title teases concern over Trump’s sweaty Thanksgiving photo and chaos around Melania’s hologram Christmas tree.",
+     "The description says Jimmy also addressed Vance flying to Florida to golf with Trump, Huang’s upcoming testimony and Cyber Monday spending."
+    ],
+    "questions": [
+     "Who was reported to be flying to Florida to play golf with Trump?",
+     "What unusual kind of Christmas tree is mentioned in the title?",
+     "How much could Americans potentially spend on Cyber Monday, according to the description?"
+    ]
+   }
+  },
   {
    "show": "Late Night",
    "host": "Seth Meyers",
@@ -27,50 +53,29 @@
    }
   },
   {
-   "show": "The Tonight Show",
-   "host": "Jimmy Fallon",
-   "title": "Justin Timberlake: FutureSex / LoveSound, SexyBack, Summer Love, My Love | The Tonight Show",
-   "id": "-da6-tmRXaM",
-   "published": "2026-11-27T04:49:07+00:00",
-   "desc": "Musical guest Justin Timberlake performs a medley of \"FutureSex / LoveSound,\" \"SexyBack,\" \"Summer Love\" and \"My Love\" for The Tonight Show.\n\nThe Tonight Show Starring Jimmy Fallon. Stream now on Peacock:",
-   "recap": {
-    "topics": [
-     "No jokes identified; this is a musical performance"
-    ],
-    "jokes": [],
-    "questions": [
-     "Who performs the medley?",
-     "Which song comes after “FutureSex / LoveSound”?",
-     "What are the four songs named in the description?"
-    ]
-   }
-  },
-  {
    "show": "Jimmy Kimmel Live!",
    "host": "Jimmy Kimmel",
-   "title": "Trump Calls Putin His FRIEND, Sleeps During President Xi’s Speech & Grand Theft Auto VI Mania!",
-   "id": "UG84NoEtt9o",
-   "published": "2026-11-20T04:35:31+00:00",
-   "desc": "Grand Theft Auto VI is out now and internet usage is at an all-time high, our announce Lou is super excited about it, Trump was in China today for his big summit where he referred to Putin as his friend and appeared to fall asleep during President Xi’s speech even though the White House forcefully denied it, people across America are panic buying in case all hell breaks loose, and This Week in Unnecessary Censorship.",
+   "title": "Trump Pressures Nvidia to Reinstate CEO Jensen Huang & He Tries to Explain Calling Putin His Friend",
+   "id": "Qll1Uo7J49E",
+   "published": "2026-11-24T04:35:35+00:00",
+   "desc": "The board of NVIDIA voted to reinstate their former CEO Jensen Huang, Trump called the board personally to harangue them, the stock shot up 30% today, Melania’s new series dropped on Amazon Prime this weekend, Trump gave a doozy of a press conference starting with an explanation of why he went out of his way to call Vladmir Putin his friend, he took some time to praise his new Chief of Staff Stephen Miller, and another briefing from Trump’s new White House Press Secretary!",
    "recap": {
     "topics": [
-     "Grand Theft Auto VI launch excitement and people skipping work to play",
-     "Trump calling Putin his friend at the China summit",
-     "Trump appearing to doze during Xi’s speech and the White House denial",
-     "Panic buying and bomb-shelter purchases",
-     "This Week in Unnecessary Censorship"
+     "Trump pressuring Nvidia to reinstate Jensen Huang",
+     "Trump explaining why he called Vladimir Putin his friend",
+     "Melania Trump’s new Amazon Prime series",
+     "Trump praising Stephen Miller and a White House press briefing"
     ],
     "jokes": [
-     "Kimmel compared the GTA craze to workers calling out and joked about a man getting ten days to play after his wife signed a contract.",
-     "He teased announcer Lou for gaming in a headset while Guillermo’s gaming experience stopped at Pac-Man and Mario Bros.",
-     "Kimmel joked that Trump’s summit with Putin and Xi looked like a gathering of movie villains.",
-     "He poked fun at the White House explanation that Trump was looking at papers while appearing to nod off.",
-     "The censorship segment made ordinary TV clips sound scandalous by adding bleeps."
+     "Kimmel mocked Trump for personally leaning on Nvidia’s board to bring Huang back.",
+     "He poked fun at Trump’s explanation for calling Putin his friend.",
+     "He joked about Trump praising Stephen Miller.",
+     "He made jokes about Melania’s new series and another White House press briefing."
     ],
     "questions": [
-     "Which new video game had Lou excited?",
-     "What did Trump call Putin?",
-     "What was the White House’s explanation for Trump appearing to doze during Xi’s speech?"
+     "Who did Trump reportedly pressure Nvidia’s board to reinstate as CEO?",
+     "Which Russian leader did Trump explain calling his friend?",
+     "Who did Trump praise as his new chief of staff?"
     ]
    }
   }
