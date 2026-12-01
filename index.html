@@ -312,8 +312,13 @@ svg.studio{display:none!important}
 .st-speak .ststat,.st-listen .ststat{display:flex}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .lower:not([hidden])~.ststat{display:none}
+.stg .ring{position:absolute;inset:0;display:none;place-items:center;background:rgba(246,241,231,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:3}
+.stg.conn .ring{display:grid}.stg.conn .ststat,.stg.conn .face{display:none}
+.ring span{grid-area:1/1;width:90px;height:90px;border-radius:50%;border:2px solid rgba(31,26,21,.35);animation:ring 2.4s ease-out infinite;opacity:0}
+.ring span:nth-child(2){animation-delay:.8s}.ring span:nth-child(3){animation-delay:1.6s}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
 .stg{border-color:transparent;box-shadow:0 0 0 5px #fff,0 0 0 6px var(--line),0 10px 24px rgba(43,40,37,.16)}
-.me{position:absolute;right:12px;top:12px;width:62px;height:82px;border-radius:14px;background:#2b2520;border:2px solid #f6f1e7;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:box-shadow .2s}
+.me{position:absolute;z-index:4;right:12px;top:12px;width:62px;height:82px;border-radius:14px;background:#2b2520;border:2px solid #f6f1e7;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:box-shadow .2s}
 .me svg{position:absolute;left:12px;bottom:20px;width:38px;height:38px}.me span{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:10px;font-weight:600;color:#f6f1e7;letter-spacing:.04em}
 .st-listen .me{box-shadow:0 0 0 3px #3fae6a,0 2px 8px rgba(0,0,0,.18)}
 .me .mm{display:none;position:absolute;left:5px;top:5px;width:18px;height:18px;border-radius:50%;background:#b5462f;color:#fff;padding:3px}.me .mm svg{position:static;width:12px;height:12px}
@@ -434,6 +439,7 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 </svg></div>
     <img class="desk" src="vc/desk-a.webp" alt="">
     <div class="lower" id="lower" hidden><b id="ltLabel">BETTER</b><div><div class="lt" id="ltBetter"></div><small id="ltSaid"></small></div></div>
+    <div class="ring" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="me" id="meTile" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7.5" fill="#d9c7aa"/><path d="M5 40c1-10 7-15 15-15s14 5 15 15z" fill="#d9c7aa"/></svg><span>You</span><i class="mm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 9v3a3 3 0 0 0 5 2M15 10V5a3 3 0 0 0-6 0M3 3l18 18"/></svg></i></div>
     <div class="ststat" aria-hidden="true" id="stBars"><span class="sbars"><i></i><i></i><i></i><i></i><i></i></span></div><span id="stStatus" class="sr-only" aria-live="polite">Jimmy</span>
    </div>
@@ -1020,7 +1026,7 @@ const VC={timer:null,mouthT:0,lastText:'',
  tick(){const s=$('#stg');if(!s)return;
   const speak=RT.speaking||!!(Voice.playing&&!player.paused&&player.currentTime>0),listen=RT.listening||!!Mic.on,think=!speak&&!listen&&(busy||RT.thinking);
   const st=speak?'speak':listen?'listen':think?'think':'idle';
-  s.className='stg st-'+st+(RT.on&&RT.muted?' muted':'');
+  s.className='stg st-'+st+(RT.on&&RT.muted?' muted':'')+(RT.on&&RT.conn?' conn':'');
   $('#stStatus').textContent=speak?'Jimmy is talking':listen?'Listening …':think?'Jimmy is thinking …':RT.on?'Live – just talk':'Jimmy';
   const ms=s.querySelectorAll('.mo');let k=0;
   if(speak){const opts=[1,2,3,4,1,2];k=opts[Math.floor(Math.random()*opts.length)]}
@@ -1067,7 +1073,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
  mute(on){this.muted=on;try{this.stream&&this.stream.getAudioTracks().forEach(x=>x.enabled=!on)}catch(e){}VC.tick()},
  send(o){try{this.dc&&this.dc.readyState==='open'&&this.dc.send(JSON.stringify(o))}catch(e){}},
  async start(openPrompt){
-  this.stop();this.on=true;this.muted=false;this.t0=Date.now();document.body.classList.add('rt');this.thinking=true;VC.tick();
+  this.stop();this.on=true;this.conn=true;this.muted=false;setTimeout(()=>{if(this.conn){this.conn=false;VC.tick()}},12000);this.t0=Date.now();document.body.classList.add('rt');this.thinking=true;VC.tick();
   const pc=new RTCPeerConnection();this.pc=pc;
   const a=this.audio||(this.audio=document.createElement('audio'));a.autoplay=true;a.setAttribute('playsinline','');
   pc.ontrack=e=>{a.srcObject=e.streams[0];a.play().catch(()=>{})};
@@ -1091,13 +1097,13 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
   if(!answer){this.stop();throw new Error(err)}
   await pc.setRemoteDescription({type:'answer',sdp:answer});
  },
- stop(){this.on=false;this.speaking=this.listening=this.thinking=false;document.body.classList.remove('rt');
+ stop(){this.on=false;this.conn=false;this.speaking=this.listening=this.thinking=false;document.body.classList.remove('rt');
   try{this.dc&&this.dc.close()}catch(e){}try{this.pc&&this.pc.close()}catch(e){}try{this.stream&&this.stream.getTracks().forEach(t=>t.stop())}catch(e){}
   if(this.audio){try{this.audio.pause();this.audio.srcObject=null}catch(e){}}
   this.pc=this.dc=this.stream=null;this.bubble=null},
  ev(e){
   switch(e.type){
-   case 'output_audio_buffer.started':this.speaking=true;this.thinking=false;break;
+   case 'output_audio_buffer.started':this.conn=false;this.speaking=true;this.thinking=false;break;
    case 'output_audio_buffer.stopped':case 'output_audio_buffer.cleared':this.speaking=false;break;
    case 'input_audio_buffer.speech_started':this.listening=true;this.thinking=false;break;
    case 'input_audio_buffer.speech_stopped':this.listening=false;this.thinking=true;break;
@@ -1133,7 +1139,7 @@ async function goLive(mode,opener,away){
  catch(e){RT.stop();toast('Video call failed ('+String(e.message||e).slice(0,60)+') – using chat.');cfg.view='chat';LS.set('lne_cfg2',cfg);VC.apply();return false}
 }
 function startShow(t,g,opener,mode){
- topic=t;gist=g;hist=[];sessFix=[];$('#chat').innerHTML='';VC.lastText='';$('#subs').textContent='';$('#lower').hidden=true;document.body.classList.remove('trans');$('#trBtn').setAttribute('aria-pressed',false);setTimeout(()=>VC.apply(),0);
+ topic=t;gist=g;hist=[];sessFix=[];$('#chat').innerHTML='';VC.lastText='';$('#subs').textContent='';$('#lower').hidden=true;document.body.classList.remove('trans');$('#trBtn').setAttribute('aria-pressed',false);VC.apply();
  document.body.classList.add('talking');$('#home').hidden=true;$('#summary').hidden=true;$('#talk').hidden=false;$('#talkTopic').textContent='Episode '+((st.shows||0)+1)+' · '+t;scrollTo(0,0);
  const lastDay=st.days.slice().sort().pop(),away=lastDay&&lastDay!==today()&&(new Date(today())-new Date(lastDay))/864e5>=7;
  if(cfg.view==='call'&&!inClaude()&&cfg.kO){goLive(mode,opener,away).then(ok=>{if(!ok)startShowChat(opener,mode,away)});return}
@@ -1281,7 +1287,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='88';
+const BUILD='89';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
