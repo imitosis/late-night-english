@@ -312,8 +312,8 @@ svg.studio{display:none!important}
 .st-speak .ststat,.st-listen .ststat{display:flex}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .lower:not([hidden])~.ststat{display:none}
-.stg .ring{position:absolute;inset:0;display:none;place-items:center;background:rgba(246,241,231,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:3}
-.stg.conn .ring{display:grid}.stg.conn .ststat,.stg.conn .face{display:none}
+.stg .ring{position:absolute;inset:0;display:grid;place-items:center;background:#e9e2d4;z-index:3;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.stg.conn .ring{opacity:1}.stg:not(.conn) .ring span{animation:none}.stg.conn .ststat,.stg.conn .face{display:none}
 .ring span{grid-area:1/1;width:90px;height:90px;border-radius:50%;border:2px solid rgba(31,26,21,.35);animation:ring 2.4s ease-out infinite;opacity:0}
 .ring span:nth-child(2){animation-delay:.8s}.ring span:nth-child(3){animation-delay:1.6s}
 @keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
@@ -1076,7 +1076,9 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
   this.stop();this.on=true;this.conn=true;this.muted=false;setTimeout(()=>{if(this.conn){this.conn=false;VC.tick()}},12000);this.t0=Date.now();document.body.classList.add('rt');this.thinking=true;VC.tick();
   const pc=new RTCPeerConnection();this.pc=pc;
   const a=this.audio||(this.audio=document.createElement('audio'));a.autoplay=true;a.setAttribute('playsinline','');
-  pc.ontrack=e=>{a.srcObject=e.streams[0];a.play().catch(()=>{})};
+  let ready=0;const go=()=>{if(++ready===2)setTimeout(()=>this.on&&this.send({type:'response.create',response:{instructions:openPrompt}}),700)};
+  pc.ontrack=e=>{a.srcObject=e.streams[0];a.play().then(go,go)};
+  setTimeout(()=>{if(ready<2){ready=1;go()}},5000);
   const ms=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});this.stream=ms;
   pc.addTrack(ms.getAudioTracks()[0],ms);
   const dc=pc.createDataChannel('oai-events');this.dc=dc;
@@ -1084,7 +1086,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
   dc.onopen=()=>{
    this.send({type:'session.update',session:{type:'realtime',instructions:RT_RULES(),tools:[RT_TOOL,RT_TOOL2],tool_choice:'auto',
     audio:{input:{transcription:{model:'gpt-4o-mini-transcribe',language:'en'},turn_detection:{type:'semantic_vad',eagerness:'medium'}},output:{voice:'ash'}}}});
-   this.send({type:'response.create',response:{instructions:openPrompt}})};
+   go()};
   pc.onconnectionstatechange=()=>{if(['failed','disconnected'].includes(pc.connectionState)&&this.on){toast('The call dropped – tap Video again to reconnect.');this.stop()}};
   const offer=await pc.createOffer();await pc.setLocalDescription(offer);
   let answer=null,err='';
@@ -1287,7 +1289,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='89';
+const BUILD='90';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
