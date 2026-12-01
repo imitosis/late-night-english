@@ -296,21 +296,24 @@ svg.studio{display:none!important}
 .stg img,.stg .face{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stg .jim{position:absolute;inset:0;transform-origin:50% 72%}
 @keyframes vbA{0%,49.9%{opacity:1}50%,100%{opacity:0}}@keyframes vbB{0%,49.9%{opacity:0}50%,100%{opacity:1}}
-.stg .ba,.stg .ja{animation:vbA .25s infinite}.stg .bb,.stg .jb{animation:vbB .25s infinite}
+.stg .bb,.stg .jb{display:none}
 @keyframes vBob{0%{transform:rotate(-1.6deg) translateY(0)}50%{transform:rotate(1.2deg) translateY(-1%)}100%{transform:rotate(-1.6deg)}}
 @keyframes vNod{0%,100%{transform:rotate(0)}25%{transform:rotate(3deg) translateY(1%)}50%{transform:rotate(0)}75%{transform:rotate(2deg) translateY(.8%)}}
 @keyframes vBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-.5%)}}
 @keyframes vLid{0%,93.9%{opacity:0}94%,97%{opacity:1}97.1%,100%{opacity:0}}
-.st-speak .jim{animation:vBob .5s steps(2) infinite}
-.st-listen .jim{animation:vNod 1.2s steps(4) infinite}
-.st-idle .jim{animation:vBreath 2s steps(2) infinite}
-.st-think .jim{transform:rotate(-4deg)}
+.stg .jim{transition:transform .35s ease}
+.st-listen .jim{transform:rotate(1.5deg)}
+.st-think .jim{transform:rotate(-3deg)}
 .st-think .eyes{transform:translate(9px,-5px)}
 .st-think .brows{transform:translateY(-5px)}
 .stg .lids{animation:vLid 3.4s infinite}
 .stg .mo{display:none}.stg .mo.on{display:inline}
 .ststat{position:absolute;left:12px;top:12px;background:rgba(246,241,231,.93);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
-.sdot{width:7px;height:7px;border-radius:50%;background:var(--gold)}.st-speak .sdot{background:#b5462f}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--gold)}.st-speak .sdot,.st-listen .sdot{display:none}
+.sbars{display:none;align-items:center;gap:2px;height:12px}.st-speak .sbars,.st-listen .sbars{display:flex}
+.sbars i{width:3px;height:4px;border-radius:2px;background:#b5462f;animation:sb .9s ease-in-out infinite}.st-listen .sbars i{background:var(--ink)}
+.sbars i:nth-child(2){animation-delay:.15s}.sbars i:nth-child(3){animation-delay:.3s}.sbars i:nth-child(4){animation-delay:.45s}
+@keyframes sb{0%,100%{height:4px}50%{height:12px}}
 .lower{position:absolute;left:12px;right:12px;bottom:14px;display:flex;align-items:stretch;border-radius:10px;overflow:hidden;box-shadow:0 2px 0 rgba(43,40,37,.25);animation:ltIn .3s steps(3)}
 .lower[hidden]{display:none}
 @keyframes ltIn{from{transform:translateY(120%)}to{transform:none}}
@@ -411,7 +414,7 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 <g class="mo m4"><path d="M186 238 Q200 244 214 238" fill="none" stroke="#7a3a2c" stroke-width="4" stroke-linecap="round"/></g>
 </svg></div>
     <img class="desk" src="vc/desk-a.webp" alt="">
-    <div class="ststat"><span class="sdot"></span><span id="stStatus">Jimmy</span></div>
+    <div class="ststat"><span class="sdot"></span><span class="sbars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="stStatus">Jimmy</span></div>
     <div class="lower" id="lower" hidden><b>BETTER</b><div><div class="lt" id="ltBetter"></div><small id="ltSaid"></small></div></div>
    </div>
    <p class="subs" id="subs" aria-live="polite"></p>
@@ -991,7 +994,7 @@ const VC={timer:null,mouthT:0,lastText:'',
  on(){return cfg.view==='call'},
  apply(){document.body.classList.toggle('vcall',this.on());$('#stage').hidden=!this.on();$('#viewBtn').textContent=this.on()?'Chat':'Video';
   $('#ccBtn').setAttribute('aria-pressed',!!cfg.cc);$('#subs').hidden=!cfg.cc;
-  clearInterval(this.timer);if(this.on())this.timer=setInterval(()=>this.tick(),120);this.tick()},
+  clearInterval(this.timer);if(this.on())this.timer=setInterval(()=>this.tick(),150);this.tick()},
  tick(){const s=$('#stg');if(!s)return;
   const speak=RT.speaking||!!(Voice.playing&&!player.paused&&player.currentTime>0),listen=RT.listening||!!Mic.on,think=!speak&&!listen&&(busy||RT.thinking);
   const st=speak?'speak':listen?'listen':think?'think':'idle';
@@ -1017,6 +1020,7 @@ THIS IS A LIVE VIDEO CALL. You speak out loud and hear him directly.
 - Short turns: 1-3 spoken sentences, brisk and lively like a real late-night host, then hand the mic back. Let him do most of the talking.
 - Vary how you hand the mic back: ask him to explain something, tell a short personal story, sum up the headline, a quick 2-line role-play, a fun either/or choice, describe something, or now and then his opinion. Never "What would you do?".
 - When you correct a real mistake: FIRST call the tool show_correction (said, better, why), THEN say the correction in character with a warm joke and carry on.
+- Never repeat yourself: do not say again what you already said in this call. Remember what he told you earlier and refer back to it.
 - If he is silent or unsure, help him with an easy follow-up. Never read symbols, JSON or tool names aloud. English only, even if he speaks German – then gently help him say it in English.`;
 const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listening:false,thinking:false,bubble:null,txt:'',pendingCall:false,
  send(o){try{this.dc&&this.dc.readyState==='open'&&this.dc.send(JSON.stringify(o))}catch(e){}},
@@ -1031,7 +1035,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
   dc.onmessage=e=>{try{this.ev(JSON.parse(e.data))}catch(x){}};
   dc.onopen=()=>{
    this.send({type:'session.update',session:{type:'realtime',instructions:RT_RULES(),tools:[RT_TOOL],tool_choice:'auto',
-    audio:{input:{transcription:{model:'gpt-4o-mini-transcribe',language:'en'},turn_detection:{type:'semantic_vad',eagerness:'high'}},output:{voice:'ash'}}}});
+    audio:{input:{transcription:{model:'gpt-4o-mini-transcribe',language:'en'},turn_detection:{type:'semantic_vad',eagerness:'medium'}},output:{voice:'ash'}}}});
    this.send({type:'response.create',response:{instructions:openPrompt}})};
   pc.onconnectionstatechange=()=>{if(['failed','disconnected'].includes(pc.connectionState)&&this.on){toast('The call dropped – tap Video again to reconnect.');this.stop()}};
   const offer=await pc.createOffer();await pc.setLocalDescription(offer);
@@ -1065,7 +1069,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
     if(e.name==='show_correction'){let a={};try{a=JSON.parse(e.arguments||'{}')}catch(x){}addTip(a);
      this.send({type:'conversation.item.create',item:{type:'function_call_output',call_id:e.call_id,output:'{"shown":true}'}});this.pendingCall=true}
     break;
-   case 'response.done':if(this.pendingCall){this.pendingCall=false;this.send({type:'response.create'})}if(!this.speaking)this.thinking=false;break;
+   case 'response.done':if(this.pendingCall){this.pendingCall=false;this.send({type:'response.create',response:{instructions:'The caption is on screen. Continue right where you were: if you have not said the correction yet, say it briefly in character, then carry on with the conversation. Never repeat a sentence you already said.'}})}if(!this.speaking)this.thinking=false;break;
    case 'error':console.warn('realtime',e.error);if(e.error&&e.error.message&&!/cancel|no active response/i.test(e.error.message))toast('Jimmy: '+e.error.message.slice(0,90));break;
   }
   VC.tick();
@@ -1231,7 +1235,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='81';
+const BUILD='82';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
