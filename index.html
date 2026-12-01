@@ -312,7 +312,7 @@ svg.studio{display:none!important}
 .st-speak .ststat,.st-listen .ststat{display:flex}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .lower:not([hidden])~.ststat{display:none}
-.stg .ring{position:absolute;inset:0;display:grid;place-items:center;background:#e9e2d4;z-index:3;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.stg .ring{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(rgba(246,241,231,.45),rgba(246,241,231,.45)),url(vc/blur.webp) center/cover;z-index:3;opacity:0;pointer-events:none;transition:opacity .35s ease}
 .stg.conn .ring{opacity:1}.stg:not(.conn) .ring span{animation:none}.stg.conn .ststat,.stg.conn .face{display:none}
 .ring span{grid-area:1/1;width:90px;height:90px;border-radius:50%;border:2px solid rgba(31,26,21,.35);animation:ring 2.4s ease-out infinite;opacity:0}
 .ring span:nth-child(2){animation-delay:.8s}.ring span:nth-child(3){animation-delay:1.6s}
@@ -320,7 +320,9 @@ svg.studio{display:none!important}
 .stg{border-color:transparent;box-shadow:0 0 0 5px #fff,0 0 0 6px var(--line),0 10px 24px rgba(43,40,37,.16)}
 .me{position:absolute;z-index:4;right:12px;top:12px;width:62px;height:82px;border-radius:14px;background:#2b2520;border:2px solid #f6f1e7;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:box-shadow .2s}
 .me svg{position:absolute;left:12px;bottom:20px;width:38px;height:38px}.me span{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:10px;font-weight:600;color:#f6f1e7;letter-spacing:.04em}
-.st-listen .me{box-shadow:0 0 0 3px #3fae6a,0 2px 8px rgba(0,0,0,.18)}
+.me{--lv:0;transform:scale(calc(1 + var(--lv)*.07));transition:transform .08s linear}
+.me::after{content:'';position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 calc(var(--lv)*5px) #3fae6a;pointer-events:none}
+.st-listen .me{box-shadow:0 0 0 4px #3fae6a,0 0 0 calc(4px + var(--lv)*10px) rgba(63,174,106,.35),0 2px 8px rgba(0,0,0,.18)}
 .me .mm{display:none;position:absolute;left:5px;top:5px;width:18px;height:18px;border-radius:50%;background:#b5462f;color:#fff;padding:3px}.me .mm svg{position:static;width:12px;height:12px}
 .muted .me .mm{display:block}.muted .me{box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .st-speak .ststat,.st-listen .ststat{display:flex}.st-listen .ststat{display:none}
@@ -1058,6 +1060,8 @@ MOST IMPORTANT: he should talk at least 70% of the time – and he talks most wh
 - Good examples: "Honestly, a robot writing my jokes? That scares me a little. Should we be worried, or is it overhyped?" / "They spent HOW much on that? Does that make you angry or do you get it?" / "I'd love to see that in Vienna. Or would Austrians hate it?"
 - Bad, never do this: vague questions about feelings in general ("How did you like the monologue?", "How was your day?", "What do you think about it?").
 - When he gives an opinion, push back a little or play devil's advocate so he has to defend it, then let him win sometimes. On party politics, do not campaign for a side: tease both sides and challenge whatever he says, so it stays a fun argument.
+- Speak clearly and a little slower than a native host, with everyday words (B1-B2). No fast slang, no long sentences.
+- If he did not understand ("Sorry?", "What?", "Can you repeat?", "Was heißt…", silence, a confused answer): say it again in different, simpler words and explain the tricky word briefly. Never just repeat the same sentence faster. Never make him feel bad about it.
 - Keep YOUR part short: two sentences at most, then hand him the mic. Never lecture, never summarise the news, never answer your own question.
 (The rules above about "your own take or a joke first" are replaced by this: a short take, then a question.)
 - Vary the angle: winners and losers, what it means for Austria or his job, what happens next, who is to blame, a fun "would you rather". Never "What would you do?".
@@ -1072,6 +1076,8 @@ function spokenFix(t){/* Jimmy corrected out loud but forgot the tool: find the 
  if(!b){const q=t.match(/[“"‘']([^“”"‘’']{3,70})[”"’']/g);if(q&&/\b(say|instead|better|correct)\b/i.test(t))b=q[0].slice(1,-1).trim()}
  if(!b||b.split(/\s+/).length>12||b.split(/\s+/).length<2)return null;return b}
 const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listening:false,thinking:false,bubble:null,txt:'',pendingCall:false,toolUsed:false,muted:false,t0:0,
+ meter(){try{const AC=window.AudioContext||window.webkitAudioContext,ac=this.mac=new AC(),an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(this.stream).connect(an);const d=new Uint8Array(512),t=$('#meTile');ac.resume().catch(()=>{});let lv=0;
+  const w=()=>{if(!this.on){t.style.setProperty('--lv',0);return}an.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));const x=this.muted?0:Math.min(1,Math.max(0,(m-4)/40));lv=x>lv?x:lv*.85;t.style.setProperty('--lv',lv.toFixed(3));requestAnimationFrame(w)};w()}catch(e){}},
  mute(on){this.muted=on;try{this.stream&&this.stream.getAudioTracks().forEach(x=>x.enabled=!on)}catch(e){}VC.tick()},
  send(o){try{this.dc&&this.dc.readyState==='open'&&this.dc.send(JSON.stringify(o))}catch(e){}},
  async start(openPrompt){
@@ -1084,12 +1090,12 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
     const w=()=>{if(!this.on||!this.conn)return;an.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));if(m>6){this.conn=false;VC.tick();return}requestAnimationFrame(w)};ac.resume().catch(()=>{});w()}catch(x){}};
   setTimeout(()=>{if(ready<2){ready=1;go()}},5000);
   const ms=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});this.stream=ms;
-  pc.addTrack(ms.getAudioTracks()[0],ms);
+  pc.addTrack(ms.getAudioTracks()[0],ms);this.meter();
   const dc=pc.createDataChannel('oai-events');this.dc=dc;
   dc.onmessage=e=>{try{this.ev(JSON.parse(e.data))}catch(x){}};
   dc.onopen=()=>{
    this.send({type:'session.update',session:{type:'realtime',instructions:RT_RULES(),tools:[RT_TOOL,RT_TOOL2],tool_choice:'auto',
-    audio:{input:{transcription:{model:'gpt-4o-mini-transcribe',language:'en'},turn_detection:{type:'semantic_vad',eagerness:'medium'}},output:{voice:'ash'}}}});
+    audio:{input:{transcription:{model:'gpt-4o-mini-transcribe',language:'en'},turn_detection:{type:'semantic_vad',eagerness:'medium'}},output:{voice:'ash',speed:0.92}}}});
    go()};
   pc.onconnectionstatechange=()=>{if(['failed','disconnected'].includes(pc.connectionState)&&this.on){toast('The call dropped – tap Video again to reconnect.');this.stop()}};
   const offer=await pc.createOffer();await pc.setLocalDescription(offer);
@@ -1103,7 +1109,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
   if(!answer){this.stop();throw new Error(err)}
   await pc.setRemoteDescription({type:'answer',sdp:answer});
  },
- stop(){this.on=false;this.conn=false;try{this.ac&&this.ac.close()}catch(e){}this.ac=null;this.speaking=this.listening=this.thinking=false;document.body.classList.remove('rt');
+ stop(){this.on=false;this.conn=false;try{this.mac&&this.mac.close()}catch(e){}this.mac=null;try{this.ac&&this.ac.close()}catch(e){}this.ac=null;this.speaking=this.listening=this.thinking=false;document.body.classList.remove('rt');
   try{this.dc&&this.dc.close()}catch(e){}try{this.pc&&this.pc.close()}catch(e){}try{this.stream&&this.stream.getTracks().forEach(t=>t.stop())}catch(e){}
   if(this.audio){try{this.audio.pause();this.audio.srcObject=null}catch(e){}}
   this.pc=this.dc=this.stream=null;this.bubble=null},
@@ -1293,7 +1299,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='93';
+const BUILD='94';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
