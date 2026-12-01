@@ -358,6 +358,11 @@ body.vcall .chathead .av{display:none}
 body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 @media (prefers-reduced-motion:reduce){.stg *{animation:none!important}}
 
+.lab{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.wraphead{display:block!important}.wraphead .lab{color:var(--gold)}.wraphead h2{margin:4px 0 0;font-size:40px}
+.wrapc .ph .en{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.15}.wrapc .ph s.was{margin-top:2px}
+.wrapq{display:flex;gap:12px;align-items:flex-start;margin:6px 0 20px}.wrapq .av{width:44px;height:44px;flex:none}.wrapq p{margin:4px 0 0;font-family:var(--serif);font-size:22px;line-height:1.2}
+.wrapc{margin-bottom:14px}.wrapc .lab{margin-bottom:4px}.wrapc .fx:first-of-type,.wrapc .ph:first-of-type{border-top:0}
 .fx{padding:9px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}.fx s,.ph s.was{color:var(--mute);text-decoration-color:currentColor;font-size:14px}.fx b{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.15}.ph s.was{display:block}
 .recap{position:relative;margin-bottom:14px}.recap .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:20px;color:var(--mute);min-height:0;padding:4px 8px}
 .recap .rk{font-family:var(--serif);font-size:22px;line-height:1.1}.recap .rl{margin:6px 0 0;font-size:14.5px;color:var(--mute)}.recap .rl b{color:var(--ink)}
@@ -1215,7 +1220,11 @@ $('#end').onclick=async()=>{
  document.body.classList.remove('talking');$('#talk').hidden=true;const s=$('#summary');s.hidden=false;
  const ps=(r&&r.phrases)||[];ps.forEach(p=>keep(p.en,p.de));
  const fx=[];const seen=new Set();for(const f of [...((r&&r.fixes)||[]),...sessFix]){const k=(f.better||'').toLowerCase().replace(/[^a-z ]/g,'');if(!f.better||seen.has(k))continue;seen.add(k);if(!f.said){const m=(r&&r.fixes||[]).find(x=>x.better&&x.better.toLowerCase()===f.better.toLowerCase());if(m)f.said=m.said}fx.push(f)}fx.splice(5);
- s.innerHTML=`<div class="sec"><h2>That's a wrap!</h2></div><div class="card"><p style="margin-top:0">${esc((r&&r.praise)||'Nice work – every show counts.')}</p>${fx.length?'<h3>What you said → better</h3>'+fx.map(f=>`<div class="fx">${f.said?`<s>${esc(f.said)}</s>`:''}<b>${esc(f.better)}</b></div>`).join(''):''}${ps.length?'<h3>Your 3 phrases from today</h3>':''}${ps.map(p=>`<div class="ph">${p.said?`<s class="was">${esc(p.said)}</s>`:''}<div class="en">${esc(p.en)}</div><div class="de">${esc(p.de)}</div><div class="acts"><button class="ib" data-say="${esc(p.en)}" aria-label="Listen">${IC.spk}</button></div></div>`).join('')}</div><button class="pri big" id="again">Next story</button>`;
+ s.innerHTML=`<div class="sec wraphead"><small class="lab">Episode ${st.shows} · ${esc(topic)}</small><h2>That's a wrap!</h2></div>
+<div class="wrapq"><span class="av">${JIMMY}</span><div><small class="lab">Jimmy says</small><p>${esc((r&&r.praise)||'Nice work – every show counts.')}</p></div></div>
+${fx.length?`<div class="card wrapc"><small class="lab">What you said → better</small>${fx.map(f=>`<div class="fx">${f.said?`<s>${esc(f.said)}</s>`:''}<b>${esc(f.better)}</b></div>`).join('')}</div>`:''}
+${ps.length?`<div class="card wrapc"><small class="lab">Saved to your phrases</small>${ps.map(p=>`<div class="ph">${p.said?`<s class="was">${esc(p.said)}</s>`:''}<div class="en">${esc(p.en)}</div><div class="de">${esc(p.de)}</div><div class="acts"><button class="ib" data-say="${esc(p.en)}" aria-label="Listen">${IC.spk}</button></div></div>`).join('')}</div>`:''}
+<button class="pri big" id="again">Next story</button>`;
  s.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
  $('#again').onclick=()=>{s.hidden=true;$('#home').hidden=false;$('#topic').value=''};
 };
@@ -1311,7 +1320,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='96';
+const BUILD='97';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
