@@ -1074,7 +1074,7 @@ MOST IMPORTANT: he should talk at least 70% of the time – and he talks most wh
 - When he gives an opinion, push back a little or play devil's advocate so he has to defend it, then let him win sometimes. On party politics, do not campaign for a side: tease both sides and challenge whatever he says, so it stays a fun argument.
 - Speak clearly and a little slower than a native host, with everyday words (B1-B2). No fast slang, no long sentences.
 - If he did not understand ("Sorry?", "What?", "Can you repeat?", "Was heißt…", silence, a confused answer): say it again in different, simpler words and explain the tricky word briefly. Never just repeat the same sentence faster. Never make him feel bad about it.
-- His microphone is closed while you speak (no headphones needed), so he cannot interrupt you by talking. Keep it short so he gets the word quickly.
+- If he starts talking while you speak, stop at once and let him talk. Keep it short so he gets the word quickly.
 - Keep YOUR part short: two sentences at most, then hand him the mic. Never lecture, never summarise the news, never answer your own question.
 (The rules above about "your own take or a joke first" are replaced by this: a short take, then a question.)
 - Vary the angle: winners and losers, what it means for Austria or his job, what happens next, who is to blame, a fun "would you rather". Never "What would you do?".
@@ -1089,8 +1089,9 @@ function spokenFix(t){/* Jimmy corrected out loud but forgot the tool: find the 
  if(!b){const q=t.match(/[“"‘']([^“”"‘’']{3,70})[”"’']/g);if(q&&/\b(say|instead|better|correct)\b/i.test(t))b=q[0].slice(1,-1).trim()}
  if(!b||b.split(/\s+/).length>12||b.split(/\s+/).length<2)return null;return b}
 const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listening:false,thinking:false,bubble:null,txt:'',pendingCall:false,toolUsed:false,muted:false,t0:0,
- meter(){try{const AC=window.AudioContext||window.webkitAudioContext,ac=this.mac=new AC(),an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(this.stream).connect(an);const d=new Uint8Array(512),t=$('#meTile');ac.resume().catch(()=>{});let lv=0;
-  const w=()=>{if(!this.on){t.style.setProperty('--lv',0);return}an.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));const x=(this.muted||this.gate)?0:Math.min(1,Math.max(0,(m-4)/40));lv=x>lv?x:lv*.85;t.style.setProperty('--lv',lv.toFixed(3));requestAnimationFrame(w)};w()}catch(e){}},
+ meter(){try{const AC=window.AudioContext||window.webkitAudioContext,ac=this.mac=new AC(),an=ac.createAnalyser();an.fftSize=512;let src=this.stream;try{this.probe=this.stream.getAudioTracks()[0].clone();this.probe.enabled=true;src=new MediaStream([this.probe])}catch(e){}ac.createMediaStreamSource(src).connect(an);const d=new Uint8Array(512),t=$('#meTile');ac.resume().catch(()=>{});let lv=0,base=0,n=0,hot=0;
+  const w=()=>{if(!this.on){t.style.setProperty('--lv',0);return}an.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));if(this.speaking&&!this.muted){n++;if(n<25)base=Math.max(base,m);else base=base*.98+m*.02;if(n>25&&m>base*2.2+14){if(++hot>=12){hot=0;n=0;base=0;this.interrupt()}}else hot=Math.max(0,hot-1)}else{n=0;base=0;hot=0}
+   const x=(this.muted||this.gate)?0:Math.min(1,Math.max(0,(m-4)/40));lv=x>lv?x:lv*.85;t.style.setProperty('--lv',lv.toFixed(3));requestAnimationFrame(w)};w()}catch(e){}},
  async coach(t){if(t.split(/\s+/).length<4)return;const t0=Date.now();let r=null;
   try{r=await ai(`An Austrian learner (B1-B2) said this in a spoken English chat (speech recognition, ignore punctuation and capitals): "${t}"\nIf there is a real grammar or word mistake, or a clearly German-sounding or clumsy phrase, give ONE improvement. Otherwise none.\nFormat: {"type":"fix"|"phrase"|"none","said":"the exact wrong or clumsy part, max 8 words","better":"natural version, max 12 words","de":"German meaning of the better version"}`)}catch(e){return}
   if(!this.on||!r||r.type==='none'||!r.better||(this.lastTool||0)>t0)return;
@@ -1117,7 +1118,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
   dc.onmessage=e=>{try{this.ev(JSON.parse(e.data))}catch(x){}};
   dc.onopen=()=>{
    this.send({type:'session.update',session:{type:'realtime',instructions:RT_RULES(),tools:[RT_TOOL,RT_TOOL2],tool_choice:'auto',
-    audio:{input:{transcription:{model:'gpt-4o-mini-transcribe',language:'en'},turn_detection:{type:'semantic_vad',eagerness:'medium'}},output:{voice:'ash',speed:0.92}}}});
+    audio:{input:{noise_reduction:{type:'far_field'},transcription:{model:'gpt-4o-mini-transcribe',language:'en'},turn_detection:{type:'semantic_vad',eagerness:'medium'}},output:{voice:'ash',speed:0.92}}}});
    go()};
   pc.onconnectionstatechange=()=>{if(['failed','disconnected'].includes(pc.connectionState)&&this.on){this.stop();if(!document.hidden){toast('Reconnecting …');goLive('resume')}else this.on=true}};
   const offer=await pc.createOffer();await pc.setLocalDescription(offer);
@@ -1131,7 +1132,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
   if(!answer){this.stop();throw new Error(err)}
   await pc.setRemoteDescription({type:'answer',sdp:answer});
  },
- stop(){this.on=false;this.conn=false;clearTimeout(this.gt);this.gate=false;try{this.mac&&this.mac.close()}catch(e){}this.mac=null;try{this.ac&&this.ac.close()}catch(e){}this.ac=null;this.speaking=this.listening=this.thinking=false;document.body.classList.remove('rt');
+ stop(){this.on=false;this.conn=false;try{this.probe&&this.probe.stop()}catch(e){}this.probe=null;clearTimeout(this.gt);this.gate=false;try{this.mac&&this.mac.close()}catch(e){}this.mac=null;try{this.ac&&this.ac.close()}catch(e){}this.ac=null;this.speaking=this.listening=this.thinking=false;document.body.classList.remove('rt');
   try{this.dc&&this.dc.close()}catch(e){}try{this.pc&&this.pc.close()}catch(e){}try{this.stream&&this.stream.getTracks().forEach(t=>t.stop())}catch(e){}
   if(this.audio){try{this.audio.pause();this.audio.srcObject=null}catch(e){}}
   this.pc=this.dc=this.stream=null;this.bubble=null},
@@ -1325,7 +1326,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='99';
+const BUILD='100';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
