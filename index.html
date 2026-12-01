@@ -1024,7 +1024,7 @@ const VC={timer:null,mouthT:0,lastText:'',
   $('#ccBtn').setAttribute('aria-pressed',!!cfg.cc);$('#subs').hidden=!cfg.cc;
   clearInterval(this.timer);if(this.on())this.timer=setInterval(()=>this.tick(),150);this.tick()},
  tick(){const s=$('#stg');if(!s)return;
-  const speak=RT.speaking||!!(Voice.playing&&!player.paused&&player.currentTime>0),listen=RT.listening||!!Mic.on,think=!speak&&!listen&&(busy||RT.thinking);
+  const speak=(RT.speaking&&!RT.conn)||!!(Voice.playing&&!player.paused&&player.currentTime>0),listen=RT.listening||!!Mic.on,think=!speak&&!listen&&(busy||RT.thinking);
   const st=speak?'speak':listen?'listen':think?'think':'idle';
   s.className='stg st-'+st+(RT.on&&RT.muted?' muted':'')+(RT.on&&RT.conn?' conn':'');
   $('#stStatus').textContent=speak?'Jimmy is talking':listen?'Listening …':think?'Jimmy is thinking …':RT.on?'Live – just talk':'Jimmy';
@@ -1052,13 +1052,15 @@ const RT_TOOL2={type:'function',name:'show_phrase',description:'Show a nicer, mo
  parameters:{type:'object',properties:{phrase:{type:'string',description:'the natural English phrase, short (max 12 words)'},de:{type:'string',description:'German meaning'}},required:['phrase']}};
 const RT_RULES=()=>RULES().split('\nReply: ')[0]+`
 THIS IS A LIVE VIDEO CALL. You speak out loud and hear him directly.
-MOST IMPORTANT: he should talk at least 70% of the time. You are the curious host who gets the guest talking, not the star.
-- Your turns are SHORT: usually one quick reaction (a few words: "No way!", "Ha, classic.", "Wait, really?") plus ONE question. Two sentences at most. Only now and then a short joke.
-- Stay on tonight's topic: every question is about the topic or links the topic to his life. Never drift into generic small talk ("How was your day?") unless he brings it up.
-- Throw him bait he wants to bite: open questions about his take on the topic, and how it touches his own life and experiences ("What happened then?", "How did that go down at your office?", "Tell me more about…"), follow up on details HE mentioned, show curiosity, leave a little gap for him.
-- Never lecture, never summarise the news for him, never answer your own question.
-(The rules above about "your own take or a joke first" do not apply in this call: keep reactions tiny.)
-- Vary your questions: explain something to you, a short personal story, the headline in one sentence, a fun either/or choice, describe a scene, now and then his opinion. Never "What would you do?".
+MOST IMPORTANT: he should talk at least 70% of the time – and he talks most when he has an OPINION or a FEELING about the story.
+- You are a late-night host WITH OPINIONS, not a journalist and not a teacher. The facts he already got from the paper. Your job is to spark a little debate about what actually happened.
+- Each turn: one short, punchy take of your own on a concrete detail of the story (a bit cheeky, a bit provocative, one sentence), then ONE question that tickles out his opinion or emotion about that detail: Does it make him happy, angry, worried, hopeful? Who is right? What should happen next? Would he have done it differently?
+- Good examples: "Honestly, a robot writing my jokes? That scares me a little. Should we be worried, or is it overhyped?" / "They spent HOW much on that? Does that make you angry or do you get it?" / "I'd love to see that in Vienna. Or would Austrians hate it?"
+- Bad, never do this: vague questions about feelings in general ("How did you like the monologue?", "How was your day?", "What do you think about it?").
+- When he gives an opinion, push back a little or play devil's advocate so he has to defend it, then let him win sometimes. On party politics, do not campaign for a side: tease both sides and challenge whatever he says, so it stays a fun argument.
+- Keep YOUR part short: two sentences at most, then hand him the mic. Never lecture, never summarise the news, never answer your own question.
+(The rules above about "your own take or a joke first" are replaced by this: a short take, then a question.)
+- Vary the angle: winners and losers, what it means for Austria or his job, what happens next, who is to blame, a fun "would you rather". Never "What would you do?".
 - EVERY time you correct him or suggest a better way to say something, you MUST call a tool (show_correction for a mistake, show_phrase for a nicer phrasing) so it appears on screen. Never correct only out loud. Call the tool FIRST, then say it briefly in character and carry on.
 - When he got the meaning across but said it clumsily, or searched for words, call show_phrase with a natural way to say it, and casually use that phrase yourself in your reply. At most once every 3 turns, and not in the same turn as a correction.
 - Never repeat yourself: do not say again what you already said in this call. Remember what he told you earlier and refer back to it.
@@ -1076,8 +1078,10 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
   this.stop();this.on=true;this.conn=true;this.muted=false;setTimeout(()=>{if(this.conn){this.conn=false;VC.tick()}},12000);this.t0=Date.now();document.body.classList.add('rt');this.thinking=true;VC.tick();
   const pc=new RTCPeerConnection();this.pc=pc;
   const a=this.audio||(this.audio=document.createElement('audio'));a.autoplay=true;a.setAttribute('playsinline','');
-  let ready=0;const go=()=>{if(++ready===2)setTimeout(()=>this.on&&this.send({type:'response.create',response:{instructions:openPrompt}}),700)};
-  pc.ontrack=e=>{a.srcObject=e.streams[0];a.play().then(go,go)};
+  let ready=0;const go=()=>{if(++ready===2)setTimeout(()=>this.on&&this.send({type:'response.create',response:{instructions:openPrompt}}),400)};
+  pc.ontrack=e=>{a.srcObject=e.streams[0];a.play().then(go,go);
+   try{const AC=window.AudioContext||window.webkitAudioContext,ac=this.ac=new AC(),an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(e.streams[0]).connect(an);const d=new Uint8Array(an.fftSize);
+    const w=()=>{if(!this.on||!this.conn)return;an.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));if(m>6){this.conn=false;VC.tick();return}requestAnimationFrame(w)};ac.resume().catch(()=>{});w()}catch(x){}};
   setTimeout(()=>{if(ready<2){ready=1;go()}},5000);
   const ms=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});this.stream=ms;
   pc.addTrack(ms.getAudioTracks()[0],ms);
@@ -1099,13 +1103,13 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
   if(!answer){this.stop();throw new Error(err)}
   await pc.setRemoteDescription({type:'answer',sdp:answer});
  },
- stop(){this.on=false;this.conn=false;this.speaking=this.listening=this.thinking=false;document.body.classList.remove('rt');
+ stop(){this.on=false;this.conn=false;try{this.ac&&this.ac.close()}catch(e){}this.ac=null;this.speaking=this.listening=this.thinking=false;document.body.classList.remove('rt');
   try{this.dc&&this.dc.close()}catch(e){}try{this.pc&&this.pc.close()}catch(e){}try{this.stream&&this.stream.getTracks().forEach(t=>t.stop())}catch(e){}
   if(this.audio){try{this.audio.pause();this.audio.srcObject=null}catch(e){}}
   this.pc=this.dc=this.stream=null;this.bubble=null},
  ev(e){
   switch(e.type){
-   case 'output_audio_buffer.started':this.conn=false;this.speaking=true;this.thinking=false;break;
+   case 'output_audio_buffer.started':if(this.conn)setTimeout(()=>{if(this.conn){this.conn=false;VC.tick()}},this.ac&&this.ac.state==='running'?1500:0);this.speaking=true;this.thinking=false;break;
    case 'output_audio_buffer.stopped':case 'output_audio_buffer.cleared':this.speaking=false;break;
    case 'input_audio_buffer.speech_started':this.listening=true;this.thinking=false;break;
    case 'input_audio_buffer.speech_stopped':this.listening=false;this.thinking=true;break;
@@ -1130,9 +1134,9 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
 };
 function rtOpenPrompt(mode,opener,away){
  const g=away?'He has been away for a while: welcome him back warmly ("Welcome back! I saved your seat."), never guilt-trip. ':'';
- if(mode==='watch')return g+'Open with ONE short line: a quick greeting, then right away your first easy question about the monologue he just watched. Max 2 sentences.';
+ if(mode==='watch')return g+'Open with ONE short line: a quick greeting, then pick the juiciest topic from the monologue he just watched, give your cheeky one-line take on it and ask how he feels about it or whose side he is on. Never ask how he liked the monologue. Max 2 sentences.'+(gist?' What the monologue was about: '+gist.slice(0,600):'');
  if(mode==='resume')return 'You are now on video with him, continuing the same conversation (it is in your instructions). Say one short friendly line and pick up where you left off.';
- return g+'Open with ONE short line: a quick greeting that fits the time of day (e.g. "Goooood morning!") and right away name tonight\'s topic in a few words ("'+topic+'") and ask one easy, inviting question ABOUT IT that makes him want to tell you something. Never ask about his day in general. Max 2 sentences, no joke, no summary.'+(gist?' The article: '+gist.slice(0,400):'')+(opener?` You can use this as inspiration: "${opener}"`:'');
+ return g+'Open with ONE short line: a quick greeting that fits the time of day (e.g. "Goooood morning!") and right away name tonight\'s topic in a few words ("'+topic+'") then your cheeky one-line take on a concrete detail and one question that gets his opinion or emotion about it (happy, angry, worried?). Never ask about his day in general. Max 2 sentences, no summary.'+(gist?' The article: '+gist.slice(0,400):'')+(opener?` You can use this as inspiration: "${opener}"`:'');
 }
 async function goLive(mode,opener,away){
  if(inClaude()||!cfg.kO){toast('Add your OpenAI key under Profile → Settings first');return false}
@@ -1289,7 +1293,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='90';
+const BUILD='92';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
