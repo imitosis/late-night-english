@@ -684,15 +684,16 @@ const Cloud={rec:null,stream:null,ctx:null,timer:null,
    /* level meter. With Bluetooth headphones iOS switches the audio route and an existing AudioContext can deliver pure silence –
       then we re-attach once with a fresh context, and if it is still silent we stop trusting the meter (manual mode: tap ■ or wait). */
    let actx=ctx,src=actx.createMediaStreamSource(stream),an=actx.createAnalyser();an.fftSize=1024;src.connect(an);
-   const buf=new Float32Array(an.fftSize);let spoke=false,quiet=0,t0=Date.now(),floor=null,dead=0,blind=false,retried=false;
+   const buf=new Float32Array(an.fftSize);let spoke=false,quiet=0,t0=Date.now(),floor=null,dead=0,blind=false,retried=false;this.blindT=0;
    this.spoke=()=>spoke;Wave.start();
    this.timer=setInterval(()=>{
     an.getFloatTimeDomainData(buf);let s=0,mx=0;for(const x of buf){s+=x*x;const a=Math.abs(x);if(a>mx)mx=a}const rms=Math.sqrt(s/buf.length);
-    if(mx<1e-6&&!blind){dead+=100;
+    if(actx.state&&actx.state!=='running'){try{actx.resume()}catch(e){}}
+    if(mx<1e-6&&!blind&&(!actx.state||actx.state==='running')){dead+=100;
      if(dead>=800&&!retried){retried=true;try{src.disconnect()}catch(e){}try{actx=new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume();src=actx.createMediaStreamSource(stream);an=actx.createAnalyser();an.fftSize=1024;src.connect(an);this.ctx2=actx}catch(e){}dead=0}
      else if(dead>=800&&retried){blind=true;spoke=true}}
     else dead=0;
-    if(blind){Wave.push(.25+Math.random()*.35);M.partial&&M.partial('Listening … tap ■ when you’re done.');if(Date.now()-t0>30000)this.stop();return}
+    if(blind){this.blindT=this.blindT||Date.now();Wave.push(.25+Math.random()*.35);M.partial&&M.partial('Listening … tap ■ when you’re done.');if(Date.now()-this.blindT>(convo?9000:15000))this.stop();return}
     floor=floor==null?rms:Math.min(floor*1.02+1e-5,Math.max(rms,floor*0.9));   /* slowly tracks the quietest level */
     const thr=Math.max(0.005,floor*2.2);
     Wave.push(Math.min(1,rms/Math.max(thr*4,0.04)));
@@ -1149,7 +1150,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='79';
+const BUILD='80';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
