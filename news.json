@@ -1,167 +1,167 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "items": [
   {
-   "title": "Vienna’s Postsparkasse Changes Hands",
-   "gist": "A landmark building has found a new owner after the collapse of Signa. Its future matters to the cultural and academic institutions inside.",
-   "summary": "German insurer R+V has bought Vienna’s Postsparkasse, a building designed by architect Otto Wagner. The sale happened as part of the winding-up of the Signa property group. The price has not been made public. The building was bought by Signa in 2013. The Austrian state property company BIG was also interested. The Academy of Sciences and the University of Applied Arts currently use the building.",
+   "title": "Gaza force plan moves forward",
+   "gist": "Israel has approved a limited first step for an international force in Gaza. The plan faces major questions about its mission and timing.",
+   "summary": "Israel’s cabinet approved an initial pilot for an international force in Gaza. Israel says the force’s first task would be to disarm Hamas. The government gave no details about troop numbers, locations or a start date. The move is part of a wider US-backed plan for Gaza. Israel says reconstruction must wait until Hamas is disarmed and the territory is demilitarised. The plan’s next steps remain uncertain.",
    "words": [
     {
-     "en": "landmark building",
-     "de": "Wahrzeichen"
+     "en": "initial pilot",
+     "de": "erster Versuch"
     },
     {
-     "en": "insurer",
-     "de": "Versicherer"
+     "en": "disarm",
+     "de": "entwaffnen"
     },
     {
-     "en": "winding-up",
-     "de": "Abwicklung"
+     "en": "reconstruction",
+     "de": "Wiederaufbau"
     }
    ],
    "shows": [],
-   "category": "economy",
-   "wiki": "Austrian Postal Savings Bank",
+   "category": "world",
+   "wiki": "Gaza Strip",
    "source": {
-    "name": "ORF Vienna",
-    "url": "https://wien.orf.at/stories/3381566/"
+    "name": "Gulf Times",
+    "url": "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/01/main-20261201-1-1796075851.pdf?ts=1796075851#page=9"
    },
-   "host_open": "A famous Vienna building has a new landlord, but its tenants stay for now. What do you think should matter most in its future?",
-   "img": "news_img/20261130-0.jpg",
-   "img_from": "article"
+   "host_open": "A new force is being discussed for Gaza, but many details are still missing. What is your first reaction?",
+   "img": "",
+   "img_from": ""
   },
   {
-   "title": "Christmas Shopping Gets Positive Start",
-   "gist": "Austrian retailers say the holiday shopping season has begun well. The coming weeks will show whether that early optimism lasts.",
-   "summary": "Austria’s retail sector has described the start of Christmas shopping as positive. The report appeared on ORF’s national news site on November 30. Christmas shopping is an important period for many shops. Retailers hope that customers will continue to spend in the weeks ahead. The headline does not give a sales figure or a detailed response from consumer groups. The result for the full season is not yet known.",
+   "title": "Ebola deaths pass six thousand",
+   "gist": "The outbreak in eastern Congo has reached a grim milestone. Attacks and misinformation are making the health response harder.",
+   "summary": "More than 6,000 people have died in an Ebola outbreak in eastern Democratic Republic of the Congo, according to government data. The outbreak is caused by the Bundibugyo virus. Health workers face attacks and misinformation as they try to care for patients. Many deaths are happening outside treatment centres. A health group says some facilities lack essential supplies. There is no approved vaccine or treatment for this rare virus strain.",
    "words": [
     {
-     "en": "retailer",
-     "de": "Einzelhändler"
+     "en": "outbreak",
+     "de": "Ausbruch"
     },
     {
-     "en": "holiday shopping season",
-     "de": "Weihnachtsgeschäft"
+     "en": "misinformation",
+     "de": "Falschinformation"
     },
     {
-     "en": "sales",
-     "de": "Umsatz"
+     "en": "treatment centre",
+     "de": "Behandlungszentrum"
     }
    ],
    "shows": [],
-   "category": "economy",
-   "wiki": "Christmas shopping",
+   "category": "world",
+   "wiki": "Democratic Republic of the Congo",
    "source": {
-    "name": "ORF Austria",
-    "url": "https://oesterreich.orf.at/stories/3381531/"
+    "name": "Associated Press",
+    "url": "https://apnews.com/article/65c53256ebeb80fa1156072517622a4a"
    },
-   "host_open": "The Christmas shopping season is off to a cheerful start, according to retailers. Have you noticed more people shopping already?",
-   "img": "news_img/20261130-1.jpg",
-   "img_from": "article"
+   "host_open": "This is a painful milestone in a difficult health emergency. How does this news make you feel?",
+   "img": "",
+   "img_from": ""
   },
   {
-   "title": "Truppe Just Misses Slalom Podium",
-   "gist": "Katharina Truppe finished fourth in a close World Cup race in Killington. A tiny time gap kept the Austrian skier off the podium.",
-   "summary": "Austrian skier Katharina Truppe finished fourth in the women’s slalom in Killington on Sunday. She was 0.11 seconds behind Mikaela Shiffrin, who took third place. Switzerland’s Camille Rast won, ahead of Albania’s Lara Colturi. Truppe made a mistake in the second run after placing second at halfway. She said she had fought hard and felt the season was moving in the right direction. Three other Austrian skiers also reached the final run.",
+   "title": "Strong earthquake shakes southern Mexico",
+   "gist": "A magnitude 6.8 quake shook southern Mexico and was felt far away. Officials say they are checking for damage.",
+   "summary": "A magnitude 6.8 earthquake struck southern Mexico on Monday. The shaking was felt in cities across the region, as well as in Mexico City and Guatemala. Mexico’s president said there were no reports of damage at the time of her statement. Officials continued to assess the situation. The quake triggered alerts and led people to leave buildings. The depth of the quake may have reduced its impact at the surface.",
    "words": [
     {
-     "en": "slalom",
-     "de": "Slalom"
+     "en": "magnitude",
+     "de": "Stärke"
     },
     {
-     "en": "podium",
-     "de": "Podium"
+     "en": "tremor",
+     "de": "Erschütterung"
     },
     {
-     "en": "second run",
-     "de": "zweiter Durchgang"
+     "en": "assess damage",
+     "de": "Schäden beurteilen"
     }
    ],
    "shows": [],
-   "category": "fun",
-   "wiki": "Killington, Vermont",
+   "category": "world",
+   "wiki": "Chiapas",
    "source": {
-    "name": "ORF Sport",
-    "url": "https://sport.orf.at/stories/3165638/"
+    "name": "Associated Press",
+    "url": "https://apnews.com/article/c15263eb16ace908046101ae5d461cb0"
    },
-   "host_open": "A tenth of a second can separate a podium from fourth place. Did Truppe’s near-miss surprise you?",
-   "img": "news_img/20261130-2.png",
-   "img_from": "article"
+   "host_open": "A powerful quake was felt across a wide area, though early reports were reassuring. Did that surprise you?",
+   "img": "news_img/20261201-2.jpg",
+   "img_from": "wikipedia"
   },
   {
-   "title": "La Scala Opening Faces Strike Threat",
-   "gist": "A union has threatened a strike at Milan’s famous opera house. The dispute could affect one of Italy’s biggest cultural evenings.",
-   "summary": "A union has announced strikes at Milan’s Teatro alla Scala on December 4 and 7. The action could disrupt a preview and the season-opening performance of Verdi’s Otello. The union is asking for higher pay, shorter working hours and more staff. It says high living costs make it hard for workers to manage on their wages. Other major unions are not joining the strike and plan to negotiate separately. The opening night is a major social and cultural event in Milan.",
+   "title": "Estonia shuts land crossings with Russia",
+   "gist": "Estonia has closed its land border with Russia for at least six months. The two governments give sharply different accounts of the tensions.",
+   "summary": "Estonia closed all land crossings with Russia from the evening of November 30. Tallinn says the measure follows a foiled arson attempt at a drone factory near the capital. Estonian officials link the alleged plot to Moscow. Russia denies responsibility and calls Estonia’s policy hostile. The closure is set to last at least six months. The move adds to tension along the EU’s eastern edge.",
    "words": [
     {
-     "en": "strike threat",
-     "de": "Streikdrohung"
+     "en": "land crossing",
+     "de": "Grenzübergang"
     },
     {
-     "en": "season opening",
-     "de": "Saisoneröffnung"
+     "en": "foiled",
+     "de": "vereitelt"
     },
     {
-     "en": "wages",
-     "de": "Löhne"
+     "en": "hostile",
+     "de": "feindselig"
     }
    ],
    "shows": [],
    "category": "europe",
-   "wiki": "La Scala",
+   "wiki": "Estonia",
    "source": {
-    "name": "ORF",
-    "url": "https://orf.at/stories/3449622/"
+    "name": "Euronews",
+    "url": "https://www.euronews.com/"
    },
-   "host_open": "La Scala’s opening night may face an unwelcome interruption. How important is this performance to Milan, in your view?",
-   "img": "news_img/20261130-3.png",
+   "host_open": "A border that usually carries traffic is now closed for months. How does this look from Austria?",
+   "img": "news_img/20261201-3.png",
    "img_from": "article"
   },
   {
-   "title": "Spain’s Right Wins Election",
-   "gist": "Spain’s conservative People’s Party won the most seats in Sunday’s election. It is expected to seek a coalition with Vox, bringing a major shift in national politics.",
-   "summary": "Spain held a parliamentary election on Sunday, November 29. The conservative People’s Party, or PP, won the most seats. Exit polling and early reports suggested that the PP and the far-right Vox could together reach a majority. Prime Minister Pedro Sánchez conceded defeat, according to Spain’s EFE news agency. The two parties have different positions on issues including migration and housing. The result could change Spain’s approach to European and domestic policy.",
+   "title": "Sweden keeps minority government",
+   "gist": "Sweden’s prime minister has kept his post despite an election defeat for his side. His government will need support from other parties to act.",
+   "summary": "Ulf Kristersson was re-elected prime minister on Monday. The centre-left opposition won Sweden’s September election but could not form a governing coalition. Kristersson will lead a minority government on the right. Its ability to pass measures will depend on support from the far right. The result leaves Sweden with a government despite the opposition’s larger election win. The political balance could shape decisions before the next election.",
    "words": [
     {
-     "en": "parliamentary election",
-     "de": "Parlamentswahl"
+     "en": "minority government",
+     "de": "Minderheitsregierung"
     },
     {
      "en": "coalition",
      "de": "Koalition"
     },
     {
-     "en": "concede defeat",
-     "de": "eine Niederlage eingestehen"
+     "en": "opposition",
+     "de": "Opposition"
     }
    ],
    "shows": [],
    "category": "europe",
-   "wiki": "Spain",
+   "wiki": "Sweden",
    "source": {
-    "name": "Reuters via Devdiscourse",
-    "url": "https://www.devdiscourse.com/article/international/4013724-reuters-world-news-summary"
+    "name": "Le Monde",
+    "url": "https://www.lemonde.fr/en/archives-du-monde/01-12-2026/"
    },
-   "host_open": "Spain’s election has opened the door to a new political partnership. Did the result surprise you?",
+   "host_open": "Sweden has a government, but its parliamentary support looks delicate. Did that surprise you?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "EU Budget Talks Stall Ukraine Loan",
-   "gist": "European leaders failed to agree on a long-term budget or a proposed loan for Ukraine. They plan to try again in December.",
-   "summary": "European Union leaders failed to agree on the bloc’s 2028–2034 budget at talks in Brussels. A proposed loan of about $49 billion for Ukraine is also caught up in the dispute. Countries disagree about the budget’s size, priorities and how to raise money. Some governments want lower contributions, while others oppose further cuts. European Council President António Costa said leaders would meet again in three weeks. The disagreement matters because it affects EU spending plans and financial support for Kyiv.",
+   "title": "EU loan for Ukraine remains stalled",
+   "gist": "EU leaders have not agreed on a major budget package or a loan for Ukraine. They plan to return to the talks soon.",
+   "summary": "European Union leaders failed to agree on a budget package during talks in Brussels. A proposed loan of about 49 billion dollars for Ukraine is also in limbo. The negotiations exposed differences over how much countries should pay into the EU budget. Some governments want lower contributions. Others oppose further cuts or want spending restored. Leaders are expected to try again at a later meeting.",
    "words": [
     {
-     "en": "long-term budget",
-     "de": "langfristiger Haushalt"
-    },
-    {
-     "en": "loan",
-     "de": "Darlehen"
+     "en": "in limbo",
+     "de": "ungeklärt"
     },
     {
      "en": "contribution",
      "de": "Beitrag"
+    },
+    {
+     "en": "budget package",
+     "de": "Haushaltspaket"
     }
    ],
    "shows": [],
@@ -169,156 +169,127 @@
    "wiki": "European Union",
    "source": {
     "name": "Associated Press",
-    "url": "https://apnews.com/article/europe-budget-ukraine-2028-summit-costa-fd025046850b824b2e62def18408c6b6"
+    "url": "https://apnews.com/article/fd025046850b824b2e62def18408c6b6"
    },
-   "host_open": "Europe’s budget talks ran long but ended without a deal. How does that look from Austria?",
+   "host_open": "Ukraine’s proposed loan is caught in a wider budget argument. How do you read that?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Europe Debates Talking With Moscow",
-   "gist": "European leaders are discussing direct talks with Russia about the continent’s security. They say Ukraine’s future cannot be decided without Ukraine and Europe at the table.",
-   "summary": "European leaders have said they are ready to discuss security with Russia. The talks would address Russia’s relationship with NATO and the European Union. Several European countries and institutions have agreed to send advisers to discussions in Berlin. Russia has pushed for limits on NATO near its borders, while Ukraine wants firm security guarantees. Moscow rejected one proposed idea for guarantees linked to NATO’s mutual-defence clause. The report says European officials do not expect dialogue to bring quick peace.",
+   "title": "New international defence bank launched",
+   "gist": "Nine countries have signed the charter for a new defence-focused bank. Its fundraising target is much larger than the money committed so far.",
+   "summary": "Nine countries signed the founding charter for the Defence Security and Resilience Bank in Luxembourg. Canada, Ukraine and several European countries are among the founders. The bank aims to raise about 100 billion euros. It plans to offer low-cost loans and guarantees for defence projects. So far, its upfront commitments are a little over four billion euros. Other countries have until the end of January 2027 to join the founding group.",
    "words": [
     {
-     "en": "security guarantee",
-     "de": "Sicherheitsgarantie"
+     "en": "founding charter",
+     "de": "Gründungsurkunde"
     },
     {
-     "en": "mutual defence",
-     "de": "gegenseitige Verteidigung"
+     "en": "low-cost loan",
+     "de": "zinsgünstiger Kredit"
     },
     {
-     "en": "negotiation",
-     "de": "Verhandlung"
+     "en": "commitment",
+     "de": "Zusage"
     }
    ],
    "shows": [],
-   "category": "world",
-   "wiki": "NATO",
+   "category": "economy",
+   "wiki": "Luxembourg",
    "source": {
-    "name": "Le Monde",
-    "url": "https://www.lemonde.fr/en/international/article/2026/11/26/war-in-ukraine-europeans-ready-to-talk-to-vladimir-putin-to-advance-their-vision-for-europe-s-security-architecture_6788806_4.html"
+    "name": "Gulf Times",
+    "url": "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/01/business-20261201-1-1796075811.pdf?ts=1796075811#page=4"
    },
-   "host_open": "Europe wants a seat at the table in talks about its own security. Does that approach make sense to you?",
+   "host_open": "A new bank wants to raise a very large sum for defence. Does that surprise you?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Gaza Aid Group Reports Staff Deaths",
-   "gist": "Doctors Without Borders says two of its staff members were killed in an Israeli strike. The incident adds to concerns about the safety of aid workers.",
-   "summary": "Doctors Without Borders has condemned an Israeli strike that it says killed two of its staff in Gaza. The report was included in an Associated Press regional news update published on November 28. The aid organisation criticised the strike and the deaths of its colleagues. Israeli forces have not been quoted in the available report on this specific incident. The wider war and its humanitarian effects continue to affect civilians and aid work. Details should be treated carefully as reports from the conflict can change.",
+   "title": "North Korea leader visits China again",
+   "gist": "Kim Jong Un has renewed his focus on ties with China. The visit comes as Pyongyang also maintains close links with Russia.",
+   "summary": "North Korean leader Kim Jong Un has made another visit to China, according to reports. The visit is part of a recent effort to strengthen ties between Pyongyang and Beijing. China is North Korea’s largest trading partner. North Korea has also deepened ties with Russia in recent years. The diplomatic moves matter as regional powers weigh security and trade. Details of the visit and its outcomes are still emerging.",
    "words": [
     {
-     "en": "aid worker",
-     "de": "humanitäre Helferin / humanitärer Helfer"
+     "en": "diplomatic ties",
+     "de": "diplomatische Beziehungen"
     },
     {
-     "en": "strike",
-     "de": "Angriff"
+     "en": "trading partner",
+     "de": "Handelspartner"
     },
     {
-     "en": "condemn",
-     "de": "verurteilen"
+     "en": "regional power",
+     "de": "Regionalmacht"
     }
    ],
    "shows": [],
    "category": "world",
-   "wiki": "Gaza Strip",
+   "wiki": "China–North Korea relations",
    "source": {
     "name": "Associated Press",
-    "url": "https://apnews.com/article/mideast-israel-gaza-ukraine-libya-israel-houthis-november-28-2026-088cd858cd7def5c2c2296882e6e5be4"
+    "url": "https://apnews.com/article/282ecac29612502bdb2a1a3f167f2497"
    },
-   "host_open": "The reported deaths of aid workers are deeply serious. How do you feel about the risks facing humanitarian teams?",
+   "host_open": "Beijing and Pyongyang are putting their relationship back in the spotlight. What is your impression?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Saudi Coalition Signals Yemen Talks",
-   "gist": "A Saudi-led coalition official says the Yemen war could end if the Houthis negotiate. He also warned that the coalition would defend the government’s interim capital, Aden.",
-   "summary": "A Saudi-led coalition official told Reuters that the Yemen war could end if the Houthis came to talks. The official said the coalition considers Aden a red line. He warned that it would take action to protect the city as Houthi fighters move closer. The Houthis have not been quoted responding to this statement in the available report. The conflict has involved the internationally recognised Yemeni government and the Houthi movement. Any negotiations would face the challenge of ending violence and agreeing on political arrangements.",
+   "title": "Vienna offers winter energy protection",
+   "gist": "Vienna’s energy provider says it will not cut off household heating or power for unpaid bills this winter. The protection is due to last into February.",
+   "summary": "Wien Energie says it will not disconnect customers over unpaid bills from December 1 to February 15. The measure covers electricity, gas and district heating. It applies during the coldest part of the year. The announcement was included in a recent Austria news roundup. The policy may offer temporary relief to households facing payment problems. Customers still owe any unpaid bills under the reported measure.",
    "words": [
     {
-     "en": "coalition",
-     "de": "Bündnis"
+     "en": "disconnect",
+     "de": "abstellen"
     },
     {
-     "en": "interim capital",
-     "de": "vorläufige Hauptstadt"
+     "en": "unpaid bill",
+     "de": "unbezahlte Rechnung"
     },
     {
-     "en": "come to the table",
-     "de": "Verhandlungen aufnehmen"
+     "en": "district heating",
+     "de": "Fernwärme"
     }
    ],
    "shows": [],
-   "category": "world",
-   "wiki": "Aden",
+   "category": "politics",
+   "wiki": "Vienna",
    "source": {
-    "name": "Reuters via Devdiscourse",
-    "url": "https://www.devdiscourse.com/article/international/4013724-reuters-world-news-summary"
+    "name": "The Local Austria",
+    "url": "https://www.thelocal.at/20261130/today-in-austria-a-roundup-of-the-latest-news-on-monday-255"
    },
-   "host_open": "A possible route to talks is being discussed, alongside a warning about Aden. Do you think that signals room for progress?",
-   "img": "news_img/20261130-8.jpg",
-   "img_from": "wikipedia"
+   "host_open": "Vienna is keeping the heat on for customers who owe bills this winter. How does that look from Austria?",
+   "img": "news_img/20261201-8.webp",
+   "img_from": "article"
   },
   {
-   "title": "ICC Members Discuss US Sanctions",
-   "gist": "The International Criminal Court’s member states are meeting under pressure from planned US sanctions. They are considering ways to protect the court’s work.",
-   "summary": "The International Criminal Court’s 125 member states are meeting in The Hague this week. They will discuss how to delay or reduce the impact of planned US sanctions. The sanctions are due to take effect on April 7, 2027. Reuters reports that they could seriously affect the court’s work. The court prosecutes cases involving alleged war crimes and genocide. The US government’s position was not included in the available news brief.",
+   "title": "Austria sets tourism worker quotas",
+   "gist": "Austria has agreed on seasonal work quotas for tourism jobs in 2027 and 2028. The plan is meant to help businesses prepare for staffing needs.",
+   "summary": "Austria has agreed on annual quotas of 6,250 seasonal tourism workers for 2027 and 2028. The allocation includes general places and a separate number for workers from the Western Balkans. The rules took effect on December 1, 2026. The Economic Chamber says the quotas should help hotels and restaurants plan ahead. Employers will still use the normal application process. The agreement does not automatically give anyone a right to work in Austria.",
    "words": [
     {
-     "en": "sanction",
-     "de": "Sanktion"
+     "en": "seasonal worker",
+     "de": "Saisonarbeitskraft"
     },
     {
-     "en": "member state",
-     "de": "Mitgliedstaat"
+     "en": "quota",
+     "de": "Quote"
     },
     {
-     "en": "prosecute",
-     "de": "strafrechtlich verfolgen"
+     "en": "staffing",
+     "de": "Personalbesetzung"
     }
    ],
    "shows": [],
-   "category": "world",
-   "wiki": "International Criminal Court",
+   "category": "economy",
+   "wiki": "Austria",
    "source": {
-    "name": "Reuters via StreetInsider",
-    "url": "https://www.streetinsider.com/Reuters/Latvia"
+    "name": "The Local Austria",
+    "url": "https://www.thelocal.at/20261102/today-in-austria-a-roundup-of-the-latest-news-on-monday-252"
    },
-   "host_open": "The court’s members are weighing how to keep its work running under pressure. Did you expect this issue to become so urgent?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Advent Returns to Bethlehem",
-   "gist": "Scout groups marked the start of Advent in Bethlehem with music and celebration. The city hopes visitors will return after tourism fell sharply during the regional conflict.",
-   "summary": "Scout groups played drums and bagpipes in Bethlehem during the first Advent weekend. The town is an important Christian site and home to the Church of the Nativity. Local officials say tourism has fallen sharply since the Hamas-led attacks on Israel in October 2023 and the resulting war. Around 80 percent of Bethlehem residents are said to rely on visitors and religious pilgrims for their livelihoods. A local church leader invited Christians to return to the Holy Land. The celebrations took place amid continuing conflict and economic hardship in the region.",
-   "words": [
-    {
-     "en": "Advent",
-     "de": "Advent"
-    },
-    {
-     "en": "pilgrim",
-     "de": "Pilgerin / Pilger"
-    },
-    {
-     "en": "livelihood",
-     "de": "Lebensunterhalt"
-    }
-   ],
-   "shows": [],
-   "category": "fun",
-   "wiki": "Bethlehem",
-   "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/mideast-israel-gaza-ukraine-libya-israel-houthis-november-28-2026-088cd858cd7def5c2c2296882e6e5be4"
-   },
-   "host_open": "Bethlehem welcomed Advent with music as it hopes for visitors to return. What does that scene make you think of?",
-   "img": "news_img/20261130-10.jpg",
-   "img_from": "wikipedia"
+   "host_open": "Tourism firms can now plan staffing under a longer quota deal. Did that surprise you?",
+   "img": "news_img/20261201-9.webp",
+   "img_from": "article"
   }
  ]
 }
