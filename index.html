@@ -354,7 +354,7 @@ body.vcall .chathead .av{display:none}
 body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 @media (prefers-reduced-motion:reduce){.stg *{animation:none!important}}
 
-.fx{padding:9px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}.fx s,.ph s.was{color:var(--mute);text-decoration-color:#b5462f;font-size:14px}.fx b{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.15}.ph s.was{display:block}
+.fx{padding:9px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}.fx s,.ph s.was{color:var(--mute);text-decoration-color:currentColor;font-size:14px}.fx b{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.15}.ph s.was{display:block}
 .recap{position:relative;margin-bottom:14px}.recap .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:20px;color:var(--mute);min-height:0;padding:4px 8px}
 .recap .rk{font-family:var(--serif);font-size:22px;line-height:1.1}.recap .rl{margin:6px 0 0;font-size:14.5px;color:var(--mute)}.recap .rl b{color:var(--ink)}
 .recap .rt{margin:6px 0 0;font-size:14px}
@@ -1065,7 +1065,7 @@ MOST IMPORTANT: he should talk at least 70% of the time – and he talks most wh
 - Keep YOUR part short: two sentences at most, then hand him the mic. Never lecture, never summarise the news, never answer your own question.
 (The rules above about "your own take or a joke first" are replaced by this: a short take, then a question.)
 - Vary the angle: winners and losers, what it means for Austria or his job, what happens next, who is to blame, a fun "would you rather". Never "What would you do?".
-- EVERY time you correct him or suggest a better way to say something, you MUST call a tool (show_correction for a mistake, show_phrase for a nicer phrasing) so it appears on screen. Never correct only out loud. Call the tool FIRST, then say it briefly in character and carry on.
+- Coaching is part of the show: when he makes a mistake or says something clumsily, take a short pause from the debate for it (it gives him a breather). EVERY time you correct him or suggest a better way to say something, you MUST call a tool (show_correction for a mistake, show_phrase for a nicer phrasing) so it appears on screen. Never correct only out loud. Call the tool FIRST, then say it briefly in character and carry on.
 - When he got the meaning across but said it clumsily, or searched for words, call show_phrase with a natural way to say it, and casually use that phrase yourself in your reply. At most once every 3 turns, and not in the same turn as a correction.
 - Never repeat yourself: do not say again what you already said in this call. Remember what he told you earlier and refer back to it.
 - If he is silent or unsure, help him with an easy follow-up. Never read symbols, JSON or tool names aloud. English only, even if he speaks German – then gently help him say it in English.`;
@@ -1078,6 +1078,12 @@ function spokenFix(t){/* Jimmy corrected out loud but forgot the tool: find the 
 const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listening:false,thinking:false,bubble:null,txt:'',pendingCall:false,toolUsed:false,muted:false,t0:0,
  meter(){try{const AC=window.AudioContext||window.webkitAudioContext,ac=this.mac=new AC(),an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(this.stream).connect(an);const d=new Uint8Array(512),t=$('#meTile');ac.resume().catch(()=>{});let lv=0;
   const w=()=>{if(!this.on){t.style.setProperty('--lv',0);return}an.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));const x=this.muted?0:Math.min(1,Math.max(0,(m-4)/40));lv=x>lv?x:lv*.85;t.style.setProperty('--lv',lv.toFixed(3));requestAnimationFrame(w)};w()}catch(e){}},
+ async coach(t){if(t.split(/\s+/).length<4)return;const t0=Date.now();let r=null;
+  try{r=await ai(`An Austrian learner (B1-B2) said this in a spoken English chat (speech recognition, ignore punctuation and capitals): "${t}"\nIf there is a real grammar or word mistake, or a clearly German-sounding or clumsy phrase, give ONE improvement. Otherwise none.\nFormat: {"type":"fix"|"phrase"|"none","said":"the exact wrong or clumsy part, max 8 words","better":"natural version, max 12 words","de":"German meaning of the better version"}`)}catch(e){return}
+  if(!this.on||!r||r.type==='none'||!r.better||(this.lastTool||0)>t0)return;
+  if(Date.now()-(this.lastCap||0)<9000)return;this.lastCap=Date.now();
+  if(r.type==='fix')addTip({said:r.said,better:r.better});else{keep(r.better,r.de||'');sessFix.push({said:r.said||'',better:r.better});VC.tip({better:r.better,sub:r.said?('instead of “'+r.said+'”'):'saved to your phrases'},'SAY IT')}
+  this.send({type:'conversation.item.create',item:{type:'message',role:'system',content:[{type:'input_text',text:`Coach note (already shown on screen as a caption): the guest said "${r.said}", more natural is "${r.better}". In your next turn, mention it in one short, warm line (a quick "by the way, you can also say …"), then carry on with the debate.`}]}})},
  mute(on){this.muted=on;try{this.stream&&this.stream.getAudioTracks().forEach(x=>x.enabled=!on)}catch(e){}VC.tick()},
  send(o){try{this.dc&&this.dc.readyState==='open'&&this.dc.send(JSON.stringify(o))}catch(e){}},
  async start(openPrompt){
@@ -1125,8 +1131,8 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
    case 'response.created':this.toolUsed=false;break;
    case 'response.output_audio_transcript.done':{const t=(e.transcript||this.txt||'').trim();if(t&&!this.toolUsed&&$('#lower').hidden){const b=spokenFix(t);if(b){VC.tip({better:b,sub:''},'BETTER');sessFix.push({said:'',better:b})}}if(this.bubble)this.bubble.querySelector('.tx').textContent=t;if(t)hist.push({r:'host',t});this.bubble=null;this.txt='';break}
    case 'conversation.item.input_audio_transcription.completed':{const t=(e.transcript||'').trim();if(!t)break;
-    hist.push({r:'me',t});addMe(t);mark();wkData(weekKey()).words+=(t.match(/[A-Za-z']+/g)||[]).length;save();break}
-   case 'response.function_call_arguments.done':this.toolUsed=true;
+    hist.push({r:'me',t});addMe(t);mark();this.coach(t);wkData(weekKey()).words+=(t.match(/[A-Za-z']+/g)||[]).length;save();break}
+   case 'response.function_call_arguments.done':this.toolUsed=true;this.lastTool=Date.now();this.lastCap=Date.now();
     if(e.name==='show_phrase'){let a={};try{a=JSON.parse(e.arguments||'{}')}catch(x){}if(a.phrase){keep(a.phrase,a.de||'');VC.tip({better:a.phrase,sub:'saved to your phrases'},'SAY IT');}
      this.send({type:'conversation.item.create',item:{type:'function_call_output',call_id:e.call_id,output:'{"shown":true}'}});this.pendingCall=true}
     if(e.name==='show_correction'){let a={};try{a=JSON.parse(e.arguments||'{}')}catch(x){}addTip(a);
@@ -1299,7 +1305,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='94';
+const BUILD='95';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
