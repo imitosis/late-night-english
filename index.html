@@ -415,7 +415,7 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 </svg></div>
     <img class="desk" src="vc/desk-a.webp" alt="">
     <div class="ststat"><span class="sdot"></span><span class="sbars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="stStatus">Jimmy</span></div>
-    <div class="lower" id="lower" hidden><b>BETTER</b><div><div class="lt" id="ltBetter"></div><small id="ltSaid"></small></div></div>
+    <div class="lower" id="lower" hidden><b id="ltLabel">BETTER</b><div><div class="lt" id="ltBetter"></div><small id="ltSaid"></small></div></div>
    </div>
    <p class="subs" id="subs" aria-live="polite"></p>
    <div class="stbar"><button class="sbtn" id="ccBtn" aria-pressed="false">CC</button><button class="sbtn" id="trBtn" aria-pressed="false">Transcript</button></div>
@@ -1005,7 +1005,7 @@ const VC={timer:null,mouthT:0,lastText:'',
   ms.forEach((m,i)=>m.classList.toggle('on',i===k));
   const last=[...document.querySelectorAll('#chat .msg.host .tx')].pop();const t=last?last.textContent.trim():'';
   if(t&&t!=='…'&&t!==this.lastText){this.lastText=t;$('#subs').textContent=cfg.cc?t:''}},
- tip(t){if(!this.on()||!t||!t.better)return;$('#ltBetter').textContent=t.better;$('#ltSaid').textContent=t.said?('not “'+t.said+'”'):'';const l=$('#lower');l.hidden=false;l.style.animation='none';l.offsetHeight;l.style.animation='';clearTimeout(this.lt);this.lt=setTimeout(()=>l.hidden=true,8000)}
+ tip(t,label){if(!this.on()||!t||!t.better)return;$('#ltLabel').textContent=label||'BETTER';$('#ltBetter').textContent=t.better;$('#ltSaid').textContent=t.sub!=null?t.sub:(t.said?('not “'+t.said+'”'):'');const l=$('#lower');l.hidden=false;l.style.animation='none';l.offsetHeight;l.style.animation='';clearTimeout(this.lt);this.lt=setTimeout(()=>l.hidden=true,8000)}
 };
 $('#viewBtn').onclick=async()=>{cfg.view=VC.on()?'chat':'call';LS.set('lne_cfg2',cfg);VC.apply();
  if(!VC.on()){RT.stop();toBottom(true)}else if(document.body.classList.contains('talking')&&!busy){Voice.stop();setConvo(false);await goLive('resume')}};
@@ -1015,11 +1015,14 @@ $('#trBtn').onclick=()=>{const on=!document.body.classList.contains('trans');doc
 /* ===== live video call: OpenAI Realtime over WebRTC – Jimmy hears and speaks directly, no waiting for 3 separate steps ===== */
 const RT_TOOL={type:'function',name:'show_correction',description:'Show the correction as a caption on screen. Call it whenever you correct a real mistake of the guest, BEFORE you say the correction out loud.',
  parameters:{type:'object',properties:{said:{type:'string',description:'the wrong part, as he said it'},better:{type:'string',description:'the correct version'},why:{type:'string',description:'max 15 words of very simple English'}},required:['said','better']}};
+const RT_TOOL2={type:'function',name:'show_phrase',description:'Show a nicer, more natural way to say what the guest just tried to say (not a mistake, just clumsy or he searched for words). Shown as a caption and saved to his phrase notebook.',
+ parameters:{type:'object',properties:{phrase:{type:'string',description:'the natural English phrase, short (max 12 words)'},de:{type:'string',description:'German meaning'}},required:['phrase']}};
 const RT_RULES=()=>RULES().split('\nReply: ')[0]+`
 THIS IS A LIVE VIDEO CALL. You speak out loud and hear him directly.
 - Short turns: 1-3 spoken sentences, brisk and lively like a real late-night host, then hand the mic back. Let him do most of the talking.
 - Vary how you hand the mic back: ask him to explain something, tell a short personal story, sum up the headline, a quick 2-line role-play, a fun either/or choice, describe something, or now and then his opinion. Never "What would you do?".
 - When you correct a real mistake: FIRST call the tool show_correction (said, better, why), THEN say the correction in character with a warm joke and carry on.
+- When he got the meaning across but said it clumsily, or searched for words, call show_phrase with a natural way to say it, and casually use that phrase yourself in your reply. At most once every 3 turns, and not in the same turn as a correction.
 - Never repeat yourself: do not say again what you already said in this call. Remember what he told you earlier and refer back to it.
 - If he is silent or unsure, help him with an easy follow-up. Never read symbols, JSON or tool names aloud. English only, even if he speaks German – then gently help him say it in English.`;
 const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listening:false,thinking:false,bubble:null,txt:'',pendingCall:false,
@@ -1034,7 +1037,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
   const dc=pc.createDataChannel('oai-events');this.dc=dc;
   dc.onmessage=e=>{try{this.ev(JSON.parse(e.data))}catch(x){}};
   dc.onopen=()=>{
-   this.send({type:'session.update',session:{type:'realtime',instructions:RT_RULES(),tools:[RT_TOOL],tool_choice:'auto',
+   this.send({type:'session.update',session:{type:'realtime',instructions:RT_RULES(),tools:[RT_TOOL,RT_TOOL2],tool_choice:'auto',
     audio:{input:{transcription:{model:'gpt-4o-mini-transcribe',language:'en'},turn_detection:{type:'semantic_vad',eagerness:'medium'}},output:{voice:'ash'}}}});
    this.send({type:'response.create',response:{instructions:openPrompt}})};
   pc.onconnectionstatechange=()=>{if(['failed','disconnected'].includes(pc.connectionState)&&this.on){toast('The call dropped – tap Video again to reconnect.');this.stop()}};
@@ -1066,6 +1069,8 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
    case 'conversation.item.input_audio_transcription.completed':{const t=(e.transcript||'').trim();if(!t)break;
     hist.push({r:'me',t});addMe(t);mark();wkData(weekKey()).words+=(t.match(/[A-Za-z']+/g)||[]).length;save();break}
    case 'response.function_call_arguments.done':
+    if(e.name==='show_phrase'){let a={};try{a=JSON.parse(e.arguments||'{}')}catch(x){}if(a.phrase){keep(a.phrase,a.de||'');VC.tip({better:a.phrase,sub:'saved to your phrases'},'SAY IT');}
+     this.send({type:'conversation.item.create',item:{type:'function_call_output',call_id:e.call_id,output:'{"shown":true}'}});this.pendingCall=true}
     if(e.name==='show_correction'){let a={};try{a=JSON.parse(e.arguments||'{}')}catch(x){}addTip(a);
      this.send({type:'conversation.item.create',item:{type:'function_call_output',call_id:e.call_id,output:'{"shown":true}'}});this.pendingCall=true}
     break;
@@ -1139,7 +1144,7 @@ $('#end').onclick=async()=>{
  busy=false;$('#end').textContent='End show';st.shows++;wkData(weekKey()).shows++;mark();unlocks(true);
  document.body.classList.remove('talking');$('#talk').hidden=true;const s=$('#summary');s.hidden=false;
  const ps=(r&&r.phrases)||[];ps.forEach(p=>keep(p.en,p.de));
- s.innerHTML=`<div class="sec"><h2>That's a wrap!</h2></div><div class="card"><p style="margin-top:0">${esc((r&&r.praise)||'Nice work – every show counts.')}</p>${ps.length?'<h3>Your 3 phrases from today</h3>':''}${ps.map(p=>`<div class="ph"><div class="en">${esc(p.en)}</div><div class="de">${esc(p.de)}</div><div class="acts"><button class="ib" data-say="${esc(p.en)}" aria-label="Listen">${IC.spk}</button></div></div>`).join('')}${r&&r.next?`<p><span class="badge">Bonus mission</span> ${esc(r.next)}</p>`:''}</div><button class="pri big" id="again">Next story</button>`;
+ s.innerHTML=`<div class="sec"><h2>That's a wrap!</h2></div><div class="card"><p style="margin-top:0">${esc((r&&r.praise)||'Nice work – every show counts.')}</p>${ps.length?'<h3>Your 3 phrases from today</h3>':''}${ps.map(p=>`<div class="ph"><div class="en">${esc(p.en)}</div><div class="de">${esc(p.de)}</div><div class="acts"><button class="ib" data-say="${esc(p.en)}" aria-label="Listen">${IC.spk}</button></div></div>`).join('')}</div><button class="pri big" id="again">Next story</button>`;
  s.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
  $('#again').onclick=()=>{s.hidden=true;$('#home').hidden=false;$('#topic').value=''};
 };
@@ -1235,7 +1240,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='82';
+const BUILD='83';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
