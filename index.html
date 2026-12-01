@@ -312,6 +312,20 @@ svg.studio{display:none!important}
 .st-speak .ststat,.st-listen .ststat{display:flex}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .lower:not([hidden])~.ststat{display:none}
+.stg{border-color:transparent;box-shadow:0 0 0 5px #fff,0 0 0 6px var(--line),0 10px 24px rgba(43,40,37,.16)}
+.me{position:absolute;right:12px;top:12px;width:62px;height:82px;border-radius:14px;background:#2b2520;border:2px solid #f6f1e7;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:box-shadow .2s}
+.me svg{position:absolute;left:12px;bottom:20px;width:38px;height:38px}.me span{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:10px;font-weight:600;color:#f6f1e7;letter-spacing:.04em}
+.st-listen .me{box-shadow:0 0 0 3px #3fae6a,0 2px 8px rgba(0,0,0,.18)}
+.me .mm{display:none;position:absolute;left:5px;top:5px;width:18px;height:18px;border-radius:50%;background:#b5462f;color:#fff;padding:3px}.me .mm svg{position:static;width:12px;height:12px}
+.muted .me .mm{display:block}.muted .me{box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.st-speak .ststat,.st-listen .ststat{display:flex}.st-listen .ststat{display:none}
+.callbar{display:none;justify-content:center;gap:18px;margin:16px 0 4px}
+body.rt .callbar{display:flex}body.rt .stbar .sbtn{display:none}
+.ctime{display:none;font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}body.rt .ctime{display:inline-flex;align-items:center;gap:6px}body.rt .ctime::before{content:'';width:7px;height:7px;border-radius:50%;background:#3fae6a}
+.cb{width:56px;height:56px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:#fffaf1;color:var(--ink);display:grid;place-items:center;font-size:14px;font-weight:700}
+.cb svg{width:24px;height:24px}.cb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#muteBtn .sl{display:none}#muteBtn[aria-pressed=true] .sl{display:inline}
+.cb.hang{background:#c9442f;border-color:#c9442f;color:#fff}.cb.hang svg{width:28px;height:28px}
 .sdot{width:7px;height:7px;border-radius:50%;background:var(--gold)}.st-speak .sdot,.st-listen .sdot{display:none}
 .sbars{display:flex;align-items:center;gap:3px;height:16px}
 .sbars i{width:4px;height:5px;border-radius:2px;background:#b5462f;animation:sb .9s ease-in-out infinite}.st-listen .sbars i{background:var(--ink)}
@@ -419,10 +433,12 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 </svg></div>
     <img class="desk" src="vc/desk-a.webp" alt="">
     <div class="lower" id="lower" hidden><b id="ltLabel">BETTER</b><div><div class="lt" id="ltBetter"></div><small id="ltSaid"></small></div></div>
+    <div class="me" id="meTile" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7.5" fill="#d9c7aa"/><path d="M5 40c1-10 7-15 15-15s14 5 15 15z" fill="#d9c7aa"/></svg><span>You</span><i class="mm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 9v3a3 3 0 0 0 5 2M15 10V5a3 3 0 0 0-6 0M3 3l18 18"/></svg></i></div>
     <div class="ststat" aria-hidden="true" id="stBars"><span class="sbars"><i></i><i></i><i></i><i></i><i></i></span></div><span id="stStatus" class="sr-only" aria-live="polite">Jimmy</span>
    </div>
    <p class="subs" id="subs" aria-live="polite"></p>
-   <div class="stbar"><button class="sbtn" id="ccBtn" aria-pressed="false">CC</button><button class="sbtn" id="trBtn" aria-pressed="false">Transcript</button></div>
+   <div class="stbar"><span class="ctime" id="cTime" aria-label="Call time">0:00</span><button class="sbtn" id="ccBtn" aria-pressed="false">CC</button><button class="sbtn" id="trBtn" aria-pressed="false">Transcript</button></div>
+   <div class="callbar" id="callBar"><button class="cb" id="muteBtn" aria-pressed="false" aria-label="Mute microphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/><path class="sl" d="M3 3l18 18"/></svg></button><button class="cb" id="ccBtn2" aria-label="Subtitles">CC</button><button class="cb" id="trBtn2" aria-label="Transcript"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button><button class="cb hang" id="hangBtn" aria-label="End call"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-3.6 0-6.9 1.1-9.3 3-.5.4-.7 1-.5 1.6l.9 2.3c.3.7 1 1 1.7.8l3-1c.6-.2.9-.7.9-1.3v-1.6c1-.3 2.1-.5 3.3-.5s2.3.2 3.3.5v1.6c0 .6.4 1.1.9 1.3l3 1c.7.2 1.4-.1 1.7-.8l.9-2.3c.2-.6 0-1.2-.5-1.6C18.9 10.1 15.6 9 12 9z"/></svg></button></div>
   </div>
   <div class="chat" id="chat" aria-live="polite"></div>
   <div class="dock" id="dock">
@@ -1002,7 +1018,7 @@ const VC={timer:null,mouthT:0,lastText:'',
  tick(){const s=$('#stg');if(!s)return;
   const speak=RT.speaking||!!(Voice.playing&&!player.paused&&player.currentTime>0),listen=RT.listening||!!Mic.on,think=!speak&&!listen&&(busy||RT.thinking);
   const st=speak?'speak':listen?'listen':think?'think':'idle';
-  s.className='stg st-'+st;
+  s.className='stg st-'+st+(RT.on&&RT.muted?' muted':'');
   $('#stStatus').textContent=speak?'Jimmy is talking':listen?'Listening …':think?'Jimmy is thinking …':RT.on?'Live – just talk':'Jimmy';
   const ms=s.querySelectorAll('.mo');let k=0;
   if(speak){const opts=[1,2,3,4,1,2];k=opts[Math.floor(Math.random()*opts.length)]}
@@ -1013,6 +1029,11 @@ const VC={timer:null,mouthT:0,lastText:'',
 };
 $('#viewBtn').onclick=async()=>{cfg.view=VC.on()?'chat':'call';LS.set('lne_cfg2',cfg);VC.apply();
  if(!VC.on()){RT.stop();toBottom(true)}else if(document.body.classList.contains('talking')&&!busy){Voice.stop();setConvo(false);await goLive('resume')}};
+$('#muteBtn').onclick=()=>{RT.mute(!RT.muted);$('#muteBtn').setAttribute('aria-pressed',RT.muted);$('#muteBtn').setAttribute('aria-label',RT.muted?'Unmute microphone':'Mute microphone')};
+$('#ccBtn2').onclick=()=>{$('#ccBtn').click();$('#ccBtn2').setAttribute('aria-pressed',!!cfg.cc)};
+$('#trBtn2').onclick=()=>{$('#trBtn').click();$('#trBtn2').setAttribute('aria-pressed',document.body.classList.contains('trans'))};
+$('#hangBtn').onclick=()=>$('#end').click();
+setInterval(()=>{if(!RT.on)return;const s=Math.floor((Date.now()-RT.t0)/1000);$('#cTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000);
 $('#ccBtn').onclick=()=>{cfg.cc=!cfg.cc;LS.set('lne_cfg2',cfg);VC.lastText='';VC.apply()};
 $('#trBtn').onclick=()=>{const on=!document.body.classList.contains('trans');document.body.classList.toggle('trans',on);$('#trBtn').setAttribute('aria-pressed',on);if(on)toBottom(true)};
 
@@ -1029,14 +1050,21 @@ MOST IMPORTANT: he should talk at least 70% of the time. You are the curious hos
 - Never lecture, never summarise the news for him, never answer your own question.
 (The rules above about "your own take or a joke first" do not apply in this call: keep reactions tiny.)
 - Vary your questions: explain something to you, a short personal story, the headline in one sentence, a fun either/or choice, describe a scene, now and then his opinion. Never "What would you do?".
-- When you correct a real mistake: FIRST call the tool show_correction (said, better, why), THEN say the correction in character with a warm joke and carry on.
+- EVERY time you correct him or suggest a better way to say something, you MUST call a tool (show_correction for a mistake, show_phrase for a nicer phrasing) so it appears on screen. Never correct only out loud. Call the tool FIRST, then say it briefly in character and carry on.
 - When he got the meaning across but said it clumsily, or searched for words, call show_phrase with a natural way to say it, and casually use that phrase yourself in your reply. At most once every 3 turns, and not in the same turn as a correction.
 - Never repeat yourself: do not say again what you already said in this call. Remember what he told you earlier and refer back to it.
 - If he is silent or unsure, help him with an easy follow-up. Never read symbols, JSON or tool names aloud. English only, even if he speaks German – then gently help him say it in English.`;
-const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listening:false,thinking:false,bubble:null,txt:'',pendingCall:false,
+function spokenFix(t){/* Jimmy corrected out loud but forgot the tool: find the better phrase in what he said */
+ if(!/\b(say|saying|instead|better|correct|should be|natural|not)\b/i.test(t))return null;
+ let m=t.match(/[“"‘']([^“”"‘’']{3,70})[”"’'],?\s+not\b/i)||t.match(/(?:you could say|you can say|you'd say|we'd say|we (?:usually |just |normally )?say|people (?:usually )?say|try saying|say it like|better to say|instead,? say|instead of [^,.!?]{2,40},? (?:say|use|just say)|should be|it's(?= [“"‘']))[:,]?\s*[“"‘']?([^“”"‘’'.!?]{3,70})/i);
+ let b=m&&m[1].trim();
+ if(!b){const q=t.match(/[“"‘']([^“”"‘’']{3,70})[”"’']/g);if(q&&/\b(say|instead|better|correct)\b/i.test(t))b=q[0].slice(1,-1).trim()}
+ if(!b||b.split(/\s+/).length>12||b.split(/\s+/).length<2)return null;return b}
+const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listening:false,thinking:false,bubble:null,txt:'',pendingCall:false,toolUsed:false,muted:false,t0:0,
+ mute(on){this.muted=on;try{this.stream&&this.stream.getAudioTracks().forEach(x=>x.enabled=!on)}catch(e){}VC.tick()},
  send(o){try{this.dc&&this.dc.readyState==='open'&&this.dc.send(JSON.stringify(o))}catch(e){}},
  async start(openPrompt){
-  this.stop();this.on=true;document.body.classList.add('rt');this.thinking=true;VC.tick();
+  this.stop();this.on=true;this.muted=false;this.t0=Date.now();document.body.classList.add('rt');this.thinking=true;VC.tick();
   const pc=new RTCPeerConnection();this.pc=pc;
   const a=this.audio||(this.audio=document.createElement('audio'));a.autoplay=true;a.setAttribute('playsinline','');
   pc.ontrack=e=>{a.srcObject=e.streams[0];a.play().catch(()=>{})};
@@ -1073,10 +1101,11 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
    case 'response.output_audio_transcript.delta':
     if(!this.bubble){this.bubble=hostBubble('');this.txt=''}
     this.txt+=e.delta||'';this.bubble.querySelector('.tx').textContent=this.txt;if(document.body.classList.contains('trans'))toBottom();break;
-   case 'response.output_audio_transcript.done':{const t=(e.transcript||this.txt||'').trim();if(this.bubble)this.bubble.querySelector('.tx').textContent=t;if(t)hist.push({r:'host',t});this.bubble=null;this.txt='';break}
+   case 'response.created':this.toolUsed=false;break;
+   case 'response.output_audio_transcript.done':{const t=(e.transcript||this.txt||'').trim();if(t&&!this.toolUsed&&$('#lower').hidden){const b=spokenFix(t);if(b)VC.tip({better:b,sub:''},'BETTER')}if(this.bubble)this.bubble.querySelector('.tx').textContent=t;if(t)hist.push({r:'host',t});this.bubble=null;this.txt='';break}
    case 'conversation.item.input_audio_transcription.completed':{const t=(e.transcript||'').trim();if(!t)break;
     hist.push({r:'me',t});addMe(t);mark();wkData(weekKey()).words+=(t.match(/[A-Za-z']+/g)||[]).length;save();break}
-   case 'response.function_call_arguments.done':
+   case 'response.function_call_arguments.done':this.toolUsed=true;
     if(e.name==='show_phrase'){let a={};try{a=JSON.parse(e.arguments||'{}')}catch(x){}if(a.phrase){keep(a.phrase,a.de||'');VC.tip({better:a.phrase,sub:'saved to your phrases'},'SAY IT');}
      this.send({type:'conversation.item.create',item:{type:'function_call_output',call_id:e.call_id,output:'{"shown":true}'}});this.pendingCall=true}
     if(e.name==='show_correction'){let a={};try{a=JSON.parse(e.arguments||'{}')}catch(x){}addTip(a);
@@ -1248,7 +1277,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='84';
+const BUILD='85';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
