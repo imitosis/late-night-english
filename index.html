@@ -323,6 +323,7 @@ svg.studio{display:none!important}
 body.vcall #chat{display:none}body.vcall.trans #chat{display:flex}
 body.vcall #stage{display:block}
 body.vcall .chathead .av{display:none}
+body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 @media (prefers-reduced-motion:reduce){.stg *{animation:none!important}}
 
 .recap{position:relative;margin-bottom:14px}.recap .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:20px;color:var(--mute);min-height:0;padding:4px 8px}
@@ -992,10 +993,10 @@ const VC={timer:null,mouthT:0,lastText:'',
   $('#ccBtn').setAttribute('aria-pressed',!!cfg.cc);$('#subs').hidden=!cfg.cc;
   clearInterval(this.timer);if(this.on())this.timer=setInterval(()=>this.tick(),120);this.tick()},
  tick(){const s=$('#stg');if(!s)return;
-  const speak=!!(Voice.playing),listen=!!Mic.on,think=!speak&&!listen&&busy;
+  const speak=RT.speaking||!!(Voice.playing&&!player.paused&&player.currentTime>0),listen=RT.listening||!!Mic.on,think=!speak&&!listen&&(busy||RT.thinking);
   const st=speak?'speak':listen?'listen':think?'think':'idle';
   s.className='stg st-'+st;
-  $('#stStatus').textContent=speak?'Jimmy is talking':listen?'Listening …':think?'Jimmy is thinking …':'Jimmy';
+  $('#stStatus').textContent=speak?'Jimmy is talking':listen?'Listening …':think?'Jimmy is thinking …':RT.on?'Live – just talk':'Jimmy';
   const ms=s.querySelectorAll('.mo');let k=0;
   if(speak){const opts=[1,2,3,4,1,2];k=opts[Math.floor(Math.random()*opts.length)]}
   ms.forEach((m,i)=>m.classList.toggle('on',i===k));
@@ -1003,13 +1004,92 @@ const VC={timer:null,mouthT:0,lastText:'',
   if(t&&t!=='…'&&t!==this.lastText){this.lastText=t;$('#subs').textContent=cfg.cc?t:''}},
  tip(t){if(!this.on()||!t||!t.better)return;$('#ltBetter').textContent=t.better;$('#ltSaid').textContent=t.said?('not “'+t.said+'”'):'';const l=$('#lower');l.hidden=false;l.style.animation='none';l.offsetHeight;l.style.animation='';clearTimeout(this.lt);this.lt=setTimeout(()=>l.hidden=true,8000)}
 };
-$('#viewBtn').onclick=()=>{cfg.view=VC.on()?'chat':'call';LS.set('lne_cfg2',cfg);VC.apply();if(!VC.on())toBottom(true)};
+$('#viewBtn').onclick=async()=>{cfg.view=VC.on()?'chat':'call';LS.set('lne_cfg2',cfg);VC.apply();
+ if(!VC.on()){RT.stop();toBottom(true)}else if(document.body.classList.contains('talking')&&!busy){Voice.stop();setConvo(false);await goLive('resume')}};
 $('#ccBtn').onclick=()=>{cfg.cc=!cfg.cc;LS.set('lne_cfg2',cfg);VC.lastText='';VC.apply()};
 $('#trBtn').onclick=()=>{const on=!document.body.classList.contains('trans');document.body.classList.toggle('trans',on);$('#trBtn').setAttribute('aria-pressed',on);if(on)toBottom(true)};
+
+/* ===== live video call: OpenAI Realtime over WebRTC – Jimmy hears and speaks directly, no waiting for 3 separate steps ===== */
+const RT_TOOL={type:'function',name:'show_correction',description:'Show the correction as a caption on screen. Call it whenever you correct a real mistake of the guest, BEFORE you say the correction out loud.',
+ parameters:{type:'object',properties:{said:{type:'string',description:'the wrong part, as he said it'},better:{type:'string',description:'the correct version'},why:{type:'string',description:'max 15 words of very simple English'}},required:['said','better']}};
+const RT_RULES=()=>RULES().split('\nReply: ')[0]+`
+THIS IS A LIVE VIDEO CALL. You speak out loud and hear him directly.
+- Short turns: 1-3 spoken sentences, brisk and lively like a real late-night host, then hand the mic back. Let him do most of the talking.
+- Vary how you hand the mic back: ask him to explain something, tell a short personal story, sum up the headline, a quick 2-line role-play, a fun either/or choice, describe something, or now and then his opinion. Never "What would you do?".
+- When you correct a real mistake: FIRST call the tool show_correction (said, better, why), THEN say the correction in character with a warm joke and carry on.
+- If he is silent or unsure, help him with an easy follow-up. Never read symbols, JSON or tool names aloud. English only, even if he speaks German – then gently help him say it in English.`;
+const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listening:false,thinking:false,bubble:null,txt:'',pendingCall:false,
+ send(o){try{this.dc&&this.dc.readyState==='open'&&this.dc.send(JSON.stringify(o))}catch(e){}},
+ async start(openPrompt){
+  this.stop();this.on=true;document.body.classList.add('rt');this.thinking=true;VC.tick();
+  const pc=new RTCPeerConnection();this.pc=pc;
+  const a=this.audio||(this.audio=document.createElement('audio'));a.autoplay=true;a.setAttribute('playsinline','');
+  pc.ontrack=e=>{a.srcObject=e.streams[0];a.play().catch(()=>{})};
+  const ms=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});this.stream=ms;
+  pc.addTrack(ms.getAudioTracks()[0],ms);
+  const dc=pc.createDataChannel('oai-events');this.dc=dc;
+  dc.onmessage=e=>{try{this.ev(JSON.parse(e.data))}catch(x){}};
+  dc.onopen=()=>{
+   this.send({type:'session.update',session:{type:'realtime',instructions:RT_RULES(),tools:[RT_TOOL],tool_choice:'auto',
+    audio:{input:{transcription:{model:'gpt-4o-mini-transcribe',language:'en'},turn_detection:{type:'semantic_vad',eagerness:'high'}},output:{voice:'ash'}}}});
+   this.send({type:'response.create',response:{instructions:openPrompt}})};
+  pc.onconnectionstatechange=()=>{if(['failed','disconnected'].includes(pc.connectionState)&&this.on){toast('The call dropped – tap Video again to reconnect.');this.stop()}};
+  const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+  let answer=null,err='';
+  for(const model of ['gpt-realtime-2.1-mini','gpt-realtime-mini']){
+   const fd=new FormData();fd.set('sdp',offer.sdp);fd.set('session',JSON.stringify({type:'realtime',model,audio:{output:{voice:'ash'}}}));
+   const r=await fetch(OA+'realtime/calls',{method:'POST',headers:{authorization:'Bearer '+cfg.kO},body:fd});
+   if(r.ok){answer=await r.text();break}
+   err=r.status+' '+((await r.text().catch(()=>''))||'').slice(0,160);if(r.status===401||r.status===429)break;
+  }
+  if(!answer){this.stop();throw new Error(err)}
+  await pc.setRemoteDescription({type:'answer',sdp:answer});
+ },
+ stop(){this.on=false;this.speaking=this.listening=this.thinking=false;document.body.classList.remove('rt');
+  try{this.dc&&this.dc.close()}catch(e){}try{this.pc&&this.pc.close()}catch(e){}try{this.stream&&this.stream.getTracks().forEach(t=>t.stop())}catch(e){}
+  if(this.audio){try{this.audio.pause();this.audio.srcObject=null}catch(e){}}
+  this.pc=this.dc=this.stream=null;this.bubble=null},
+ ev(e){
+  switch(e.type){
+   case 'output_audio_buffer.started':this.speaking=true;this.thinking=false;break;
+   case 'output_audio_buffer.stopped':case 'output_audio_buffer.cleared':this.speaking=false;break;
+   case 'input_audio_buffer.speech_started':this.listening=true;this.thinking=false;break;
+   case 'input_audio_buffer.speech_stopped':this.listening=false;this.thinking=true;break;
+   case 'response.output_audio_transcript.delta':
+    if(!this.bubble){this.bubble=hostBubble('');this.txt=''}
+    this.txt+=e.delta||'';this.bubble.querySelector('.tx').textContent=this.txt;if(document.body.classList.contains('trans'))toBottom();break;
+   case 'response.output_audio_transcript.done':{const t=(e.transcript||this.txt||'').trim();if(this.bubble)this.bubble.querySelector('.tx').textContent=t;if(t)hist.push({r:'host',t});this.bubble=null;this.txt='';break}
+   case 'conversation.item.input_audio_transcription.completed':{const t=(e.transcript||'').trim();if(!t)break;
+    hist.push({r:'me',t});addMe(t);mark();wkData(weekKey()).words+=(t.match(/[A-Za-z']+/g)||[]).length;save();break}
+   case 'response.function_call_arguments.done':
+    if(e.name==='show_correction'){let a={};try{a=JSON.parse(e.arguments||'{}')}catch(x){}addTip(a);
+     this.send({type:'conversation.item.create',item:{type:'function_call_output',call_id:e.call_id,output:'{"shown":true}'}});this.pendingCall=true}
+    break;
+   case 'response.done':if(this.pendingCall){this.pendingCall=false;this.send({type:'response.create'})}if(!this.speaking)this.thinking=false;break;
+   case 'error':console.warn('realtime',e.error);if(e.error&&e.error.message&&!/cancel|no active response/i.test(e.error.message))toast('Jimmy: '+e.error.message.slice(0,90));break;
+  }
+  VC.tick();
+ }
+};
+function rtOpenPrompt(mode,opener,away){
+ const g=away?'He has been away for a while: welcome him back warmly ("Welcome back! I saved your seat."), never guilt-trip. ':'';
+ if(mode==='watch')return g+'Open the show: a big, fun late-night greeting that fits the time of day, one quick quip that he just watched the other guy\'s monologue, then ask your FIRST easy listening question about it.';
+ if(mode==='resume')return 'You are now on video with him, continuing the same conversation (it is in your instructions). Say one short friendly line and pick up where you left off.';
+ return g+'Open the show: a big, fun late-night greeting that fits the time of day (vary it, e.g. "Goooood evening!!!"; never "my friend from Austria"), one quick joke about tonight\'s topic, then hand him the mic with one easy question about it.'+(opener?` You can use this as inspiration: "${opener}"`:'');
+}
+async function goLive(mode,opener,away){
+ if(inClaude()||!cfg.kO){toast('Add your OpenAI key under Profile → Settings first');return false}
+ const ctx=hist.length?`\nConversation so far:\n${transcript()}`:'';
+ try{$('#stStatus').textContent='Connecting …';await RT.start(rtOpenPrompt(mode,opener,away)+ctx);return true}
+ catch(e){RT.stop();toast('Video call failed ('+String(e.message||e).slice(0,60)+') – using chat.');cfg.view='chat';LS.set('lne_cfg2',cfg);VC.apply();return false}
+}
 function startShow(t,g,opener,mode){
  topic=t;gist=g;hist=[];$('#chat').innerHTML='';VC.lastText='';$('#subs').textContent='';$('#lower').hidden=true;document.body.classList.remove('trans');$('#trBtn').setAttribute('aria-pressed',false);setTimeout(()=>VC.apply(),0);
  document.body.classList.add('talking');$('#home').hidden=true;$('#summary').hidden=true;$('#talk').hidden=false;$('#talkTopic').textContent='Episode '+((st.shows||0)+1)+' · '+t;scrollTo(0,0);
  const lastDay=st.days.slice().sort().pop(),away=lastDay&&lastDay!==today()&&(new Date(today())-new Date(lastDay))/864e5>=7;
+ if(cfg.view==='call'&&!inClaude()&&cfg.kO){goLive(mode,opener,away).then(ok=>{if(!ok)startShowChat(opener,mode,away)});return}
+ startShowChat(opener,mode,away)}
+function startShowChat(opener,mode,away){
  if(opener&&away){const o='Welcome back! I saved your seat. '+opener;hist.push({r:'host',t:o});hostBubble(o);speak(o)}
  else if(opener){const G=['Goooood evening!!!','Goooood evening, everybody!','Hey hey hey, look who\'s here!','Look who\'s back!','Welcome back to the show!','Oh, there you are!'];const hr=new Date().getHours(),g0=hr<12?'Goooood morning!!!':hr<17?'Goooood afternoon!!!':G[Math.floor(Math.random()*G.length)];const o=`${Math.random()<.5?g0:G[Math.floor(Math.random()*G.length)].replace('Goooood evening',hr<17?(hr<12?'Goooood morning':'Goooood afternoon'):'Goooood evening')} ${opener}`;hist.push({r:'host',t:o});hostBubble(o);speak(o)}
  else if(mode==='watch')hostTurn('Open the show: big, fun late-night greeting that fits the time of day (vary it; do NOT say "my friend from Austria"), one quick quip that the guest just watched the other guy\'s monologue (friendly rivalry), then ask your FIRST easy listening question about it. No tip yet: write ###TIP### null.');
@@ -1047,6 +1127,7 @@ $('#convo').onclick=()=>{if(convo){setConvo(false);return}setConvo(true);if(!bus
 function afterJimmy(){if(!convo)return;const w=setInterval(()=>{if(!convo){clearInterval(w);return}if(!busy&&!Voice.busy()){clearInterval(w);if(!Mic.on)listen(true)}},300)}
 document.addEventListener('mic',e=>{$((convo?'#convo':'#mic')).classList.toggle('on',e.detail);if(!e.detail){$('#mic').classList.remove('on');$('#convo').classList.remove('on')}if(Mic.useCloud())return;$('#live').textContent=e.detail?'Listening … just start talking.':($('#answer').value?'All good? Tap the arrow.':'Tap the mic, or start conversation mode.')});
 $('#end').onclick=async()=>{
+ RT.stop();
  if(busy)return;setConvo(false);Voice.stop();
  if(!hist.some(h=>h.r==='me')){document.body.classList.remove('talking');$('#talk').hidden=true;$('#home').hidden=false;return}
  busy=true;$('#end').textContent='One sec …';
@@ -1150,7 +1231,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='80';
+const BUILD='81';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
