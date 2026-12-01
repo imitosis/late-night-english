@@ -1046,7 +1046,8 @@ const RT_RULES=()=>RULES().split('\nReply: ')[0]+`
 THIS IS A LIVE VIDEO CALL. You speak out loud and hear him directly.
 MOST IMPORTANT: he should talk at least 70% of the time. You are the curious host who gets the guest talking, not the star.
 - Your turns are SHORT: usually one quick reaction (a few words: "No way!", "Ha, classic.", "Wait, really?") plus ONE question. Two sentences at most. Only now and then a short joke.
-- Throw him bait he wants to bite: open questions about his own life, opinions and experiences ("What happened then?", "How did that go down at your office?", "Tell me more about…"), follow up on details HE mentioned, show curiosity, leave a little gap for him.
+- Stay on tonight's topic: every question is about the topic or links the topic to his life. Never drift into generic small talk ("How was your day?") unless he brings it up.
+- Throw him bait he wants to bite: open questions about his take on the topic, and how it touches his own life and experiences ("What happened then?", "How did that go down at your office?", "Tell me more about…"), follow up on details HE mentioned, show curiosity, leave a little gap for him.
 - Never lecture, never summarise the news for him, never answer your own question.
 (The rules above about "your own take or a joke first" do not apply in this call: keep reactions tiny.)
 - Vary your questions: explain something to you, a short personal story, the headline in one sentence, a fun either/or choice, describe a scene, now and then his opinion. Never "What would you do?".
@@ -1121,7 +1122,7 @@ function rtOpenPrompt(mode,opener,away){
  const g=away?'He has been away for a while: welcome him back warmly ("Welcome back! I saved your seat."), never guilt-trip. ':'';
  if(mode==='watch')return g+'Open with ONE short line: a quick greeting, then right away your first easy question about the monologue he just watched. Max 2 sentences.';
  if(mode==='resume')return 'You are now on video with him, continuing the same conversation (it is in your instructions). Say one short friendly line and pick up where you left off.';
- return g+'Open with ONE short line: a quick greeting that fits the time of day (e.g. "Goooood morning!") and right away one easy, inviting question about tonight\'s topic that makes him want to tell you something. Max 2 sentences, no joke, no summary.'+(opener?` You can use this as inspiration: "${opener}"`:'');
+ return g+'Open with ONE short line: a quick greeting that fits the time of day (e.g. "Goooood morning!") and right away name tonight\'s topic in a few words ("'+topic+'") and ask one easy, inviting question ABOUT IT that makes him want to tell you something. Never ask about his day in general. Max 2 sentences, no joke, no summary.'+(opener?` You can use this as inspiration: "${opener}"`:'');
 }
 async function goLive(mode,opener,away){
  if(inClaude()||!cfg.kO){toast('Add your OpenAI key under Profile → Settings first');return false}
@@ -1277,7 +1278,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='85';
+const BUILD='86';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
