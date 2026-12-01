@@ -1,6 +1,27 @@
 {
- "updated": "2026-12-01T11:50Z",
+ "updated": "2026-12-01T15:48Z",
  "items": [
+  {
+   "show": "Late Night",
+   "host": "Seth Meyers",
+   "title": "A Closer Look Back: Pete Hegseth's Disastrous Tenure as Secretary of Defense",
+   "id": "yXpBNWBq8qU",
+   "published": "2026-12-01T14:00:01+00:00",
+   "desc": "Seth Meyers takes a closer look at Pete Hegseth's various scandals and controversial nomination as secretary of defense in this A Closer Look highlight reel from the second Trump administration.\n\nLate Night with Seth Meyers. Stream now on Peacock:",
+   "recap": {
+    "topics": [
+     "Pete Hegseth’s tenure as secretary of defense",
+     "Scandals during his tenure",
+     "His controversial nomination"
+    ],
+    "jokes": [],
+    "questions": [
+     "Who is the focus of Seth Meyers’s segment?",
+     "What role is Pete Hegseth discussed in connection with?",
+     "Does the description frame Hegseth’s nomination as uncontroversial or controversial?"
+    ]
+   }
+  },
   {
    "show": "The Tonight Show",
    "host": "Jimmy Fallon",
@@ -24,31 +45,6 @@
      "Who was reported to be flying to Florida to play golf with Trump?",
      "What unusual kind of Christmas tree is mentioned in the title?",
      "How much could Americans potentially spend on Cyber Monday, according to the description?"
-    ]
-   }
-  },
-  {
-   "show": "Late Night",
-   "host": "Seth Meyers",
-   "title": "Trump Posts Photo with \"Friend\" Putin, NVIDIA Reinstates Jensen: Late Night's News of the Week",
-   "id": "QKTI2zNOj9A",
-   "published": "2026-11-27T15:00:15+00:00",
-   "desc": "All the news and jokes you missed from the week of November 23.\n\nLate Night with Seth Meyers. Stream now on Peacock:",
-   "recap": {
-    "topics": [
-     "Trump’s Putin friendship photo and summit comments",
-     "Trump’s intervention in NVIDIA’s reinstatement of Jensen Huang",
-     "Melania Trump’s new series on Amazon Prime",
-     "Trump’s praise for chief of staff Stephen Miller",
-     "The White House press secretary’s briefing"
-    ],
-    "jokes": [
-     "I couldn’t verify the segment’s specific punchlines; these topics are drawn from the title and related coverage."
-    ],
-    "questions": [
-     "What word did Trump use to describe Putin?",
-     "Which NVIDIA executive was reinstated?",
-     "Who did Trump praise as his new chief of staff?"
     ]
    }
   },
