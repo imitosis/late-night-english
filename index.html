@@ -308,7 +308,7 @@ svg.studio{display:none!important}
 .st-think .brows{transform:translateY(-5px)}
 .stg .lids{animation:vLid 3.4s infinite}
 .stg .mo{display:none}.stg .mo.on{display:inline}
-.ststat{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(246,241,231,.93);border-radius:999px;padding:7px 12px;display:none;align-items:center;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.ststat{position:absolute;left:14px;bottom:14px;background:rgba(246,241,231,.93);border-radius:999px;padding:7px 12px;display:none;align-items:center;box-shadow:0 1px 0 rgba(0,0,0,.08)}
 .st-speak .ststat,.st-listen .ststat{display:flex}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .lower:not([hidden])~.ststat{display:none}
@@ -319,23 +319,27 @@ svg.studio{display:none!important}
 @keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
 .stg{border-color:transparent;box-shadow:0 0 0 5px #fff,0 0 0 6px var(--line),0 10px 24px rgba(43,40,37,.16)}
 .me{position:absolute;z-index:4;right:12px;top:12px;width:62px;height:82px;border-radius:14px;background:#2b2520;border:2px solid #f6f1e7;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:box-shadow .2s}
-.me svg{position:absolute;left:12px;bottom:20px;width:38px;height:38px}.me span{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:10px;font-weight:600;color:#f6f1e7;letter-spacing:.04em}
+.me svg{position:absolute;left:12px;bottom:20px;width:38px;height:38px}.me .yl{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:10px;font-weight:600;color:#f6f1e7;letter-spacing:.04em}
 .me{--lv:0;transform:scale(calc(1 + var(--lv)*.07));transition:transform .08s linear}
-.me::after{content:'';position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 calc(var(--lv)*5px) #3fae6a;pointer-events:none}
-.st-listen .me{box-shadow:0 0 0 4px #3fae6a,0 0 0 calc(4px + var(--lv)*10px) rgba(63,174,106,.35),0 2px 8px rgba(0,0,0,.18)}
-.me .mm{display:none;position:absolute;left:5px;top:5px;width:18px;height:18px;border-radius:50%;background:#b5462f;color:#fff;padding:3px}.me .mm svg{position:static;width:12px;height:12px}
+.me::after{content:'';position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 calc(var(--lv)*4px) var(--gold);pointer-events:none}
+.st-listen .me{box-shadow:0 0 0 3px var(--gold),0 0 0 calc(3px + var(--lv)*9px) rgba(154,106,28,.28),0 2px 8px rgba(0,0,0,.18)}
+.stg::after{content:'';position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 4px var(--gold);opacity:0;transition:opacity .2s;pointer-events:none;z-index:2}.st-speak::after{opacity:1}
+.me .mb{position:absolute;right:5px;bottom:4px;display:none;background:rgba(246,241,231,.93);border-radius:999px;padding:3px 5px}.me .mb .sbars{height:9px;gap:2px}.me .mb .sbars i{width:2.5px}
+@keyframes sbs{0%,100%{height:3px}50%{height:9px}}.me .mb .sbars i{animation-name:sbs}
+.st-listen .me .mb{display:block}.st-listen .me .yl{text-align:left;padding-left:7px}
+.me .mm{display:none;position:absolute;left:5px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;padding:3px}.me .mm svg{position:static;width:12px;height:12px}
 .muted .me .mm{display:block}.muted .me{box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .st-speak .ststat,.st-listen .ststat{display:flex}.st-listen .ststat{display:none}
 .callbar{display:none;justify-content:center;gap:18px;margin:16px 0 4px}
 body.rt .callbar{display:flex}body.rt .stbar .sbtn{display:none}
-.ctime{display:none;font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}body.rt .ctime{display:inline-flex;align-items:center;gap:6px}body.rt .ctime::before{content:'';width:7px;height:7px;border-radius:50%;background:#3fae6a}
+.ctime{display:none;font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}body.rt .ctime{display:inline-flex;align-items:center;gap:6px}body.rt .ctime::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .cb{width:56px;height:56px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:#fffaf1;color:var(--ink);display:grid;place-items:center;font-size:14px;font-weight:700}
 .cb svg{width:24px;height:24px}.cb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #muteBtn .sl{display:none}#muteBtn[aria-pressed=true] .sl{display:inline}
 .cb.hang{background:#c9442f;border-color:#c9442f;color:#fff}.cb.hang svg{width:28px;height:28px}
 .sdot{width:7px;height:7px;border-radius:50%;background:var(--gold)}.st-speak .sdot,.st-listen .sdot{display:none}
 .sbars{display:flex;align-items:center;gap:3px;height:16px}
-.sbars i{width:4px;height:5px;border-radius:2px;background:#b5462f;animation:sb .9s ease-in-out infinite}.st-listen .sbars i{background:var(--ink)}
+.sbars i{width:4px;height:5px;border-radius:2px;background:var(--gold);animation:sb .9s ease-in-out infinite}
 .sbars i:nth-child(2){animation-delay:.15s}.sbars i:nth-child(3){animation-delay:.3s}.sbars i:nth-child(4){animation-delay:.45s}
 @keyframes sb{0%,100%{height:5px}50%{height:16px}}
 .sbars i:nth-child(5){animation-delay:.6s}
@@ -442,7 +446,7 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
     <img class="desk" src="vc/desk-a.webp" alt="">
     <div class="lower" id="lower" hidden><b id="ltLabel">BETTER</b><div><div class="lt" id="ltBetter"></div><small id="ltSaid"></small></div></div>
     <div class="ring" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="me" id="meTile" aria-hidden="true"><img src="vc/me.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span>You</span><i class="mm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 9v3a3 3 0 0 0 5 2M15 10V5a3 3 0 0 0-6 0M3 3l18 18"/></svg></i></div>
+    <div class="me" id="meTile" aria-hidden="true"><img src="vc/me.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span class="yl">You</span><i class="mb"><span class="sbars"><i></i><i></i><i></i></span></i><i class="mm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 9v3a3 3 0 0 0 5 2M15 10V5a3 3 0 0 0-6 0M3 3l18 18"/></svg></i></div>
     <div class="ststat" aria-hidden="true" id="stBars"><span class="sbars"><i></i><i></i><i></i><i></i><i></i></span></div><span id="stStatus" class="sr-only" aria-live="polite">Jimmy</span>
    </div>
    <p class="subs" id="subs" aria-live="polite"></p>
@@ -1043,6 +1047,8 @@ $('#muteBtn').onclick=()=>{RT.mute(!RT.muted);$('#muteBtn').setAttribute('aria-p
 $('#ccBtn2').onclick=()=>{$('#ccBtn').click();$('#ccBtn2').setAttribute('aria-pressed',!!cfg.cc)};
 $('#trBtn2').onclick=()=>{$('#trBtn').click();$('#trBtn2').setAttribute('aria-pressed',document.body.classList.contains('trans'))};
 $('#hangBtn').onclick=()=>$('#end').click();
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!RT.on)return;const tr=RT.stream&&RT.stream.getAudioTracks()[0];const dead=!tr||tr.readyState==='ended'||!RT.pc||!['connected','connecting','new'].includes(RT.pc.connectionState);
+ if(dead){RT.stop();toast('Reconnecting …');goLive('resume')}else{try{RT.ac&&RT.ac.resume();RT.mac&&RT.mac.resume();RT.audio&&RT.audio.play()}catch(e){}}});
 setInterval(()=>{if(!RT.on)return;const s=Math.floor((Date.now()-RT.t0)/1000);$('#cTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000);
 $('#ccBtn').onclick=()=>{cfg.cc=!cfg.cc;LS.set('lne_cfg2',cfg);VC.lastText='';VC.apply()};
 $('#trBtn').onclick=()=>{const on=!document.body.classList.contains('trans');document.body.classList.toggle('trans',on);$('#trBtn').setAttribute('aria-pressed',on);if(on)toBottom(true)};
@@ -1103,7 +1109,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
    this.send({type:'session.update',session:{type:'realtime',instructions:RT_RULES(),tools:[RT_TOOL,RT_TOOL2],tool_choice:'auto',
     audio:{input:{transcription:{model:'gpt-4o-mini-transcribe',language:'en'},turn_detection:{type:'semantic_vad',eagerness:'medium'}},output:{voice:'ash',speed:0.92}}}});
    go()};
-  pc.onconnectionstatechange=()=>{if(['failed','disconnected'].includes(pc.connectionState)&&this.on){toast('The call dropped – tap Video again to reconnect.');this.stop()}};
+  pc.onconnectionstatechange=()=>{if(['failed','disconnected'].includes(pc.connectionState)&&this.on){this.stop();if(!document.hidden){toast('Reconnecting …');goLive('resume')}else this.on=true}};
   const offer=await pc.createOffer();await pc.setLocalDescription(offer);
   let answer=null,err='';
   for(const model of ['gpt-realtime-2.1-mini','gpt-realtime-mini']){
@@ -1305,7 +1311,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='95';
+const BUILD='96';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
