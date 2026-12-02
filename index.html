@@ -523,7 +523,7 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
   </div>
  <div class="bk"><b>Backup</b><p class="hint" style="margin:2px 0 8px">Your progress lives only on this phone. Save a backup file now and then – it never includes your OpenAI key.</p>
   <div id="dbx" class="dbx"><div id="dbxOff"><button id="dbxGo" class="pri">Connect Dropbox</button><p class="hint" style="margin:6px 0 0">Automatic backup after every show. Only the app's own folder, never your key.</p>
-   <div id="dbxCode" hidden style="margin-top:10px"><p class="hint" style="margin:0 0 6px">Dropbox opened in a new tab: tap “Allow”, copy the code it shows and paste it here.</p><input id="dbxIn" placeholder="Paste the Dropbox code" autocomplete="off" style="width:100%"><button id="dbxOk" class="pri" style="margin-top:8px">Connect</button></div></div>
+   <div id="dbxCode" hidden style="margin-top:10px"><p class="hint" style="margin:0 0 6px">In Dropbox tap “Allow”, copy the code it shows, come back here (“Done” / back) and paste it.</p><input id="dbxIn" placeholder="Paste the Dropbox code" autocomplete="off" style="width:100%"><button id="dbxOk" class="pri" style="margin-top:8px">Connect</button></div></div>
   <div id="dbxOn" hidden><p style="margin:0 0 8px"><b>Dropbox backup is on.</b> <span class="hint" id="dbxLast"></span></p><button id="dbxNow">Back up now</button> <button id="dbxGet">Restore from Dropbox</button> <button id="dbxOut" class="link">Disconnect</button></div></div>
   <details class="hint" style="margin-top:10px"><summary>Backup file instead</summary><button id="bkOut">Save backup</button> <button id="bkIn">Restore backup</button><input type="file" id="bkFile" accept=".json,application/json" hidden></details><p class="hint" id="bkMsg"></p></div>
  </details>
@@ -1344,7 +1344,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='105';
+const BUILD='106';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -1367,12 +1367,12 @@ $('#bkFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const
 const DBX_KEY='kqyla7a7anps03u';
 const DBX={get s(){return LS.get('lne_dbx',null)},set s(v){v?LS.set('lne_dbx',v):localStorage.removeItem('lne_dbx')},
  b64(a){return btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
- async begin(){if(!DBX_KEY){toast('Dropbox is not set up yet.');return}const v=this.b64(crypto.getRandomValues(new Uint8Array(48)));sessionStorage.setItem('lne_dbx_v',v);LS.set('lne_dbx_v',v);
-  const c=this.b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
-  window.open('https://www.dropbox.com/oauth2/authorize?'+new URLSearchParams({client_id:DBX_KEY,response_type:'code',code_challenge:c,code_challenge_method:'S256',token_access_type:'offline'}),'_blank');
-  $('#dbxCode').hidden=false;setTimeout(()=>$('#dbxIn').focus(),300)},
+ async prep(){if(this.url||!DBX_KEY)return;let v=LS.get('lne_dbx_v','');if(!v){v=this.b64(crypto.getRandomValues(new Uint8Array(48)));LS.set('lne_dbx_v',v)}
+  const c=this.b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));this.url='https://www.dropbox.com/oauth2/authorize?'+new URLSearchParams({client_id:DBX_KEY,response_type:'code',code_challenge:c,code_challenge_method:'S256',token_access_type:'offline'})},
+ begin(){if(!this.url){toast('One moment …');this.prep().then(()=>toast('Tap “Connect Dropbox” again.'));return}
+  LS.set('lne_dbx_wait',1);$('#dbxCode').hidden=false;const w=window.open(this.url,'_blank');if(!w)location.href=this.url},
  async finish(code){const v=LS.get('lne_dbx_v','');const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body:new URLSearchParams({code:code.trim(),grant_type:'authorization_code',code_verifier:v,client_id:DBX_KEY})});
-  const j=await r.json();if(!r.ok||!j.refresh_token)throw new Error(j.error_description||'code not accepted');localStorage.removeItem('lne_dbx_v');
+  const j=await r.json();if(!r.ok||!j.refresh_token)throw new Error(j.error_description||'code not accepted');localStorage.removeItem('lne_dbx_v');localStorage.removeItem('lne_dbx_wait');this.url=null;
   this.s={rt:j.refresh_token,at:j.access_token,exp:Date.now()+(j.expires_in-60)*1000,last:null};
   let remote=null;try{remote=await this.load()}catch(e){}
   if(remote&&remote.data&&(remote.data.lne?.shows||0)>(st.shows||0)&&confirm('Found a Dropbox backup from '+(remote.at||'').slice(0,10)+' with '+(remote.data.lne?.shows||0)+' episodes. Restore it on this phone?'))return this.apply(remote);
@@ -1387,7 +1387,7 @@ const DBX={get s(){return LS.get('lne_dbx',null)},set s(v){v?LS.set('lne_dbx',v)
   if(r.status===409)return null;if(!r.ok)throw new Error('download '+r.status);const d=JSON.parse(await r.text());return d.app==='late-night-english'?d:null},
  apply(d){const key=cfg.kO;for(const [k,v] of Object.entries(d.data)){if(k==='lne_cfg2'){v.kO=key}LS.set(k,v)}toast('Restored from Dropbox ✓');setTimeout(()=>location.reload(),700)}};
 let _dbxT;function dbxSoon(){clearTimeout(_dbxT);_dbxT=setTimeout(()=>DBX.save(),4000)}
-function dbxUI(){const s=DBX.s;if(!$('#dbx'))return;$('#dbx').hidden=!DBX_KEY;$('#dbxOff').hidden=!!s;$('#dbxOn').hidden=!s;
+function dbxUI(){const s=DBX.s;if(!$('#dbx'))return;if(!s){DBX.prep();if(LS.get('lne_dbx_wait',0))$('#dbxCode').hidden=false}$('#dbx').hidden=!DBX_KEY;$('#dbxOff').hidden=!!s;$('#dbxOn').hidden=!s;
  if(s)$('#dbxLast').textContent=s.last?'Last backup: '+new Date(s.last).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'No backup yet.'}
 $('#dbxGo').onclick=()=>DBX.begin();
 $('#dbxOk').onclick=async()=>{const c=$('#dbxIn').value;if(!c.trim())return;$('#dbxOk').disabled=true;try{await DBX.finish(c);$('#dbxIn').value='';$('#dbxCode').hidden=true;dbxUI()}catch(e){toast('Dropbox: '+e.message)}$('#dbxOk').disabled=false};
