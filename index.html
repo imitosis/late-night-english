@@ -146,12 +146,16 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 .wkcard{--onair:#e2622e;display:block;width:100%;text-align:left;margin:44px 0 22px;padding:18px 140px 18px 18px;border-radius:20px;background:#fffaf1;border:1px solid var(--line);color:var(--ink);cursor:pointer;position:relative;font:inherit;box-shadow:0 6px 16px rgba(43,40,37,.07);min-height:104px}
 .wkjim{position:absolute;right:4px;bottom:0;height:192px;width:auto;pointer-events:none;filter:drop-shadow(-3px 3px 4px rgba(43,40,37,.22));border-bottom-right-radius:20px}
 .wkbody{display:flex;flex-direction:column;gap:2px;min-width:0}.wkbody .lab{margin:0}.wkbody b{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.1}.wksub{font-size:13.5px;color:var(--mute);line-height:1.35}
+.wkcard{padding-bottom:70px!important}.wkdesk{position:absolute;left:0;right:0;bottom:0;height:22px;background:#8a5e3c;box-shadow:0 -3px 6px rgba(0,0,0,.15);border-radius:0 0 19px 19px;z-index:2}
+.wkdesk::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:#a77650;border-radius:2px}
+.wkdesk .oas{position:absolute;left:16px;bottom:18px;display:flex;gap:12px;margin:0}
+.wkjim{z-index:1}.wkcard .wkbody{position:relative;z-index:3}
+.wkconf{position:absolute;left:150px;top:10px;width:180px;height:60px;z-index:0}.wkconf i{position:absolute;width:9px;height:13px;border-radius:2px;box-shadow:1px 1px 1px rgba(0,0,0,.15);animation:cpop .6s cubic-bezier(.3,1.6,.5,1) both}
+.wkconf i:nth-child(2){animation-delay:.08s}.wkconf i:nth-child(3){animation-delay:.16s}.wkconf i:nth-child(4){animation-delay:.24s}.wkconf i:nth-child(5){animation-delay:.32s}
+@keyframes cpop{0%{opacity:0;translate:0 14px}100%{opacity:1;translate:0 0}}
 .oas{display:flex;gap:12px;margin-top:12px;padding-left:4px}.wkcard.wkdone{background:linear-gradient(160deg,#fffaf1 55%,#e6f2f8);border-color:#bcdcec;box-shadow:0 8px 22px rgba(74,163,204,.22)}.wkcard.wkdone .mug.on .stm{stroke:#4aa3cc}
-.wkstamp{position:absolute;left:176px;top:58px;width:58px;height:58px;border-radius:50%;border:2.5px solid #4aa3cc;color:#4aa3cc;display:grid;place-items:center;text-align:center;font-size:9px;font-weight:800;letter-spacing:.08em;line-height:1.15;transform:rotate(-14deg);background:rgba(255,250,241,.7);box-shadow:inset 0 0 0 3px rgba(255,250,241,.9),inset 0 0 0 4.5px #4aa3cc;animation:stampin .5s cubic-bezier(.3,1.6,.5,1) .3s both;z-index:1}
-.wkstamp b{display:block;font-size:17px;font-family:var(--serif);font-weight:400;letter-spacing:0}
-@keyframes stampin{0%{transform:rotate(-14deg) scale(1.8);opacity:0}100%{transform:rotate(-14deg) scale(1);opacity:1}}
 .bonus{display:flex;align-items:flex-end;gap:4px;margin-left:6px;padding-left:10px;border-left:1.5px dashed #d3c6b0}.bonus .mug{width:30px;height:30px}.bonus .mug svg{width:30px;height:30px}.bonus small{font-size:11px;font-weight:700;color:#4aa3cc;margin-left:2px}
-.shelf{display:block;height:7px;margin:-3px 0 8px;border-radius:4px;background:#b08a66;box-shadow:0 2px 0 rgba(90,60,30,.18)}.mug{width:50px;height:50px;transform:rotate(var(--r))}.mug svg{width:50px;height:50px;overflow:visible}
+.mug{width:50px;height:50px;transform:rotate(var(--r))}.mug svg{width:50px;height:50px;overflow:visible}
 .mug .cup,.mug .hdl{fill:none;stroke:#cdbfa8;stroke-width:1.8;stroke-dasharray:3 2.6;stroke-linejoin:round}.mug .stm{fill:none;stroke:transparent;stroke-width:1.6;stroke-linecap:round}
 .mug.on .cup{fill:#4aa3cc;stroke:#4aa3cc;stroke-dasharray:none}.mug.on .hdl{stroke:#4aa3cc;stroke-dasharray:none;stroke-width:3}.mug.on svg{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(1px 2px 2px rgba(30,70,95,.35))}.mug.on .stm{stroke:#b9ab95;animation:steam 2.4s ease-in-out infinite}
 @keyframes steam{0%,100%{opacity:.35;transform:translateY(1px)}50%{opacity:1;transform:translateY(-1px)}}
@@ -362,6 +366,11 @@ body.rt .callbar{display:flex;position:fixed;left:0;right:0;bottom:calc(22px + e
 .stg::before{content:'';position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 calc(3px + var(--a,0)*3px) rgba(255,255,255,.9);opacity:0;transition:opacity .2s;pointer-events:none;z-index:2}.st-speak::before{opacity:1}
 .st-listen .me{box-shadow:0 0 0 calc(3px + var(--lv)*3px) #fff,0 4px 12px rgba(0,0,0,.25)}
 .dbx input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fffaf1}.dbx .link{background:none;border:0;text-decoration:underline;color:var(--mute)}
+.cupland{margin:6px 0 16px}.cupdesk{position:relative;height:84px;border-radius:16px;background:#4aa3cc;overflow:hidden}.cupdesk::after{content:'';position:absolute;left:0;right:0;bottom:0;height:24px;background:#8a5e3c;box-shadow:0 -3px 6px rgba(0,0,0,.15)}
+.cupdesk .oas{position:absolute;left:18px;bottom:20px;z-index:1;margin:0;gap:14px}.cupdesk .mug .cup,.cupdesk .mug .hdl{stroke:rgba(255,255,255,.55)}.cupdesk .mug.on .cup{fill:#fbf7ef;stroke:#fbf7ef}.cupdesk .mug.on .hdl{stroke:#fbf7ef}.cupdesk .mug.on .stm{stroke:rgba(255,255,255,.85)}
+.cupdesk .mug.xb{width:38px;height:38px}.cupdesk .mug.xb svg{width:38px;height:38px}
+.mug.drop{animation:cupdrop .9s cubic-bezier(.3,1.5,.5,1) .5s both}@keyframes cupdrop{0%{transform:translateY(-90px) rotate(-25deg);opacity:0}60%{opacity:1}100%{transform:rotate(var(--r));opacity:1}}
+.cupt{margin:8px 2px 0;font-size:15px;color:var(--mute)}.cupt b{color:var(--ink)}
 .ms{background:var(--ink);color:var(--bg);border-radius:18px;padding:16px 18px;margin:4px 0 16px;display:flex;flex-direction:column;gap:2px;animation:msin .6s cubic-bezier(.3,1.4,.5,1) both .4s}.ms b{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}.ms span{opacity:.8;font-size:14px}
 @keyframes msin{0%{transform:translateY(12px) scale(.96);opacity:0}100%{transform:none;opacity:1}}
 .gami{margin-bottom:16px;display:flex;flex-direction:column;gap:10px}.grow{display:flex;align-items:center;gap:10px}.grow .lab{margin:0}.gnum{margin-left:auto;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
@@ -380,6 +389,8 @@ body.rt .callbar{display:flex;position:fixed;left:0;right:0;bottom:calc(22px + e
 .cb{width:56px;height:56px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:#fffaf1;color:var(--ink);display:grid;place-items:center;font-size:14px;font-weight:700}
 .cb svg{width:24px;height:24px}.cb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #muteBtn .sl{display:none}#muteBtn[aria-pressed=true] .sl{display:inline}
+.cb#spkBtn .x{display:none}.cb#spkBtn[aria-pressed=true] .x{display:inline}.cb#spkBtn[aria-pressed=true] .w{display:none}
+body.rt.trans #chat{position:fixed;left:12px;right:12px;bottom:calc(98px + env(safe-area-inset-bottom));max-height:46dvh;overflow:auto;background:rgba(246,241,231,.97);border:1px solid var(--line);border-radius:18px;padding:12px;z-index:4;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .cb.hang{background:#c9442f;border-color:#c9442f;color:#fff}.cb.hang svg{width:28px;height:28px}
 .sdot{width:7px;height:7px;border-radius:50%;background:var(--gold)}.st-speak .sdot,.st-listen .sdot{display:none}
 .sbars{display:flex;align-items:center;gap:3px;height:16px}
@@ -501,7 +512,7 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
    </div>
    <p class="subs" id="subs" aria-live="polite"></p>
    <div class="stbar"><span class="ctime" aria-label="Call time, goal 10 minutes"><svg class="gring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" class="gbg"/><circle cx="10" cy="10" r="8" class="gfg" id="gFg"/><path class="gok" d="M6.5 10.2l2.4 2.4 4.6-4.8"/></svg><span id="cTime">0:00</span><small class="ggoal">/ 10 min</small></span><button class="sbtn" id="ccBtn" aria-pressed="false">CC</button><button class="sbtn" id="trBtn" aria-pressed="false">Transcript</button></div>
-   <div class="callbar" id="callBar"><button class="cb" id="ccBtn2" aria-label="Subtitles">CC</button><button class="cb" id="trBtn2" aria-label="Show the chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/></svg></button><button class="cb hang" id="hangBtn" aria-label="End call"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-3.6 0-6.9 1.1-9.3 3-.5.4-.7 1-.5 1.6l.9 2.3c.3.7 1 1 1.7.8l3-1c.6-.2.9-.7.9-1.3v-1.6c1-.3 2.1-.5 3.3-.5s2.3.2 3.3.5v1.6c0 .6.4 1.1.9 1.3l3 1c.7.2 1.4-.1 1.7-.8l.9-2.3c.2-.6 0-1.2-.5-1.6C18.9 10.1 15.6 9 12 9z"/></svg></button></div>
+   <div class="callbar" id="callBar"><button class="cb" id="spkBtn" aria-pressed="false" aria-label="Mute Jimmy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button class="cb" id="ccBtn2" aria-label="Subtitles">CC</button><button class="cb" id="trBtn2" aria-label="Show the chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/></svg></button><button class="cb hang" id="hangBtn" aria-label="End call"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-3.6 0-6.9 1.1-9.3 3-.5.4-.7 1-.5 1.6l.9 2.3c.3.7 1 1 1.7.8l3-1c.6-.2.9-.7.9-1.3v-1.6c1-.3 2.1-.5 3.3-.5s2.3.2 3.3.5v1.6c0 .6.4 1.1.9 1.3l3 1c.7.2 1.4-.1 1.7-.8l.9-2.3c.2-.6 0-1.2-.5-1.6C18.9 10.1 15.6 9 12 9z"/></svg></button></div>
   </div>
   <div class="chat" id="chat" aria-live="polite"></div>
   <div class="dock" id="dock">
@@ -985,7 +996,8 @@ If there is such a mistake (only the most useful one): open your reply by pointi
 Conversation style: react to what the guest said like a real talk-show host: first share your own short take, a funny thought or a quick joke about the story (keep it original, never repeat jokes from real shows), then hand the mic back to him in the way the MOVE for this turn says (given below). Do NOT ask "What would you do?" and do not ask for his opinion unless the move says so. Opinion questions get boring fast.
 Reply: 2-4 short spoken sentences of natural American conversational English, ending with that ONE question. Plain text only, no emojis, no stage directions.
 After the reply write a new line with exactly ###TIP### and then JSON for the same mistake: {"said":"wrong part as said","better":"correct version","why":"max 15 words of very simple English explaining the rule"} or the word null if there was no mistake.`;
-let tbT=0;function toBottom(force){const now=Date.now();if(!force&&now-tbT<250)return;tbT=now;requestAnimationFrame(()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'}))}
+let tbT=0;function toBottom(f){try{if(document.body.classList.contains('rt')){const c=$('#chat');c.scrollTop=c.scrollHeight}}catch(e){}return _toBottom(f)}
+function _toBottom(force){const now=Date.now();if(!force&&now-tbT<250)return;tbT=now;requestAnimationFrame(()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'}))}
 const transcript=()=>hist.map(h=>(h.r==='host'?'HOST: ':'GUEST: ')+h.t).join('\n');
 function hostBubble(t){const w=document.createElement('div');w.className='hrow';w.innerHTML=`<span class="av" title="Jimmy">${JIMMY}</span><div class="msg host"><button class="ib sm" aria-label="Play again">${IC.spk}</button><span class="tx"></span></div>`;w.querySelector('.tx').textContent=t;w.querySelector('button').onclick=()=>speak(w.querySelector('.tx').textContent);$('#chat').append(w);toBottom(true);return w}
 function addMe(t){const p=$('#chat .me.pending');if(p){p.classList.remove('pending');p.textContent=t;toBottom(true);return}const d=document.createElement('div');d.className='msg me';d.textContent=t;$('#chat').append(d);toBottom(true)}
@@ -1102,6 +1114,7 @@ const _mb=$('#muteBtn');if(_mb)_mb.onclick=()=>{RT.mute(!RT.muted);$('#muteBtn')
 $('#ccBtn2').onclick=()=>{$('#ccBtn').click();$('#ccBtn2').setAttribute('aria-pressed',!!cfg.cc)};
 $('#trBtn2').onclick=()=>{$('#trBtn').click();$('#trBtn2').setAttribute('aria-pressed',document.body.classList.contains('trans'))};
 $('#hangBtn').onclick=()=>$('#end').click();
+$('#spkBtn').onclick=()=>{const m=!(RT.audio&&RT.audio.muted);if(RT.audio)RT.audio.muted=m;try{Voice.stop()}catch(e){}$('#spkBtn').setAttribute('aria-pressed',m);$('#spkBtn').setAttribute('aria-label',m?'Unmute Jimmy':'Mute Jimmy')};
 $('#backBtn').onclick=()=>$('#end').click();
 $('#stg').addEventListener('click',()=>RT.interrupt());
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!RT.on)return;const tr=RT.stream&&RT.stream.getAudioTracks()[0];const dead=!tr||tr.readyState==='ended'||!RT.pc||!['connected','connecting','new'].includes(RT.pc.connectionState);
@@ -1111,7 +1124,7 @@ setInterval(()=>{if(!RT.on||RT.conn)return;const s=Math.floor((Date.now()-RT.t0)
  const p=Math.min(1,s/GOAL);$('#gFg').style.strokeDashoffset=(50.27*(1-p)).toFixed(2);document.querySelector('.ctime').classList.toggle('done',p>=1);
  if(s>=GOAL-60&&!RT.finale){RT.finale=true;RT.send({type:'conversation.item.create',item:{type:'message',role:'system',content:[{type:'input_text',text:'About one minute left in tonight\'s show (10-minute goal). Over your next one or two turns: wrap up the debate, ask ONE final question, then react and say goodbye like a late-night host ("That\'s our show!"), praise one concrete thing he did well, and tell him he can hang up – or keep chatting if he likes. If he keeps talking, just carry on normally.'}]}})}},1000);
 $('#ccBtn').onclick=()=>{cfg.cc=!cfg.cc;LS.set('lne_cfg2',cfg);VC.lastText='';VC.apply()};
-$('#trBtn').onclick=()=>{const on=!document.body.classList.contains('trans');document.body.classList.toggle('trans',on);$('#trBtn').setAttribute('aria-pressed',on);if(on)toBottom(true)};
+$('#trBtn').onclick=()=>{const on=!document.body.classList.contains('trans');document.body.classList.toggle('trans',on);$('#trBtn').setAttribute('aria-pressed',on);if(on){toBottom(true);const c=$('#chat');c.scrollTop=c.scrollHeight;if(!c.children.length)c.innerHTML='<p class="hint" style="margin:4px">Your conversation will appear here.</p>'}};
 
 /* ===== live video call: OpenAI Realtime over WebRTC – Jimmy hears and speaks directly, no waiting for 3 separate steps ===== */
 const RT_TOOL={type:'function',name:'show_correction',description:'Show the correction as a caption on screen. Call it whenever you correct a real mistake of the guest, BEFORE you say the correction out loud.',
@@ -1388,15 +1401,17 @@ function gamiFor(n,wkBefore){
  const g=RT.gMs||0,j=RT.jMs||0,share=g+j>20000?Math.round(100*g/(g+j)):null;
  const seg=Array.from({length:SEASON},(_,i)=>`<i class="${i<ep-1?'on':i===ep-1?'new':''}"></i>`).join('');
  const dots=Array.from({length:WEEK_GOAL},(_,i)=>`<i class="${i<wkBefore?'on':i===wkBefore?'new':''}"></i>`).join('');
- const html=`${ms?`<div class="ms" role="status"><b>${ms[0]}</b><span>${ms[1]}</span></div>`:''}
+ const cups=Array.from({length:Math.max(WEEK_GOAL,wk)},(_,k)=>`<i class="mug on ${k===wk-1?'drop':''} ${k>=WEEK_GOAL?'xb':''}" style="--r:${[-4,3,-2,4,-3,2][k%6]}deg">${MUGSVG}</i>`).join('')+Array.from({length:Math.max(0,WEEK_GOAL-wk)},()=>`<i class="mug">${MUGSVG}</i>`).join('');
+ const html=`<div class="cupland"><div class="cupdesk"><span class="oas">${cups}</span></div><p class="cupt"><b>+1 coffee</b> ${wk>=WEEK_GOAL?(wk>WEEK_GOAL?`– ${wk} this week, ${wk-WEEK_GOAL} more than your goal!`:'– weekly goal reached!'):`– ${wk} of ${WEEK_GOAL} this week`}</p></div>
+${ms?`<div class="ms" role="status"><b>${ms[0]}</b><span>${ms[1]}</span></div>`:''}
 <div class="card gami">
  <div class="grow"><small class="lab">Coffee card${season>1?' '+season:''}</small><span class="gnum">${ep} of ${SEASON} coffees</span></div>
  <div class="seas" aria-label="${ep} of ${SEASON} coffees on your coffee card">${seg}</div>
  ${share!=null?`<div class="grow tshh"><small class="lab">Talk time</small><span class="gnum">You ${share}% · Jimmy ${100-share}%</span></div>
  <div class="tsh"><div class="bar"><b style="--w:${share}%"></b></div><p class="hint">${share>=60?'Great – you did most of the talking.':share>=45?'Nice balance. Next time try to talk a bit more.':'Jimmy talked a lot today – next time, answer with a bit more detail.'}</p></div>`:''}
- <div class="grow"><small class="lab">This week</small><span class="wkdots">${dots}</span><span class="gnum">${Math.min(wk,WEEK_GOAL)} of ${WEEK_GOAL}${wk>WEEK_GOAL?' + bonus':''}</span></div>
+
 </div>`;
- return {html,party:!!ms}}
+ return {html,party:true}}
 function confetti(host){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const box=document.createElement('div');box.className='cfx';box.setAttribute('aria-hidden','true');
  const cols=['var(--gold)','var(--ink)','#4aa3cc','#6b4a32','#e9a58c'];
  for(let i=0;i<34;i++){const p=document.createElement('i');p.style.cssText=`left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-delay:${(Math.random()*.5).toFixed(2)}s;--r:${Math.round(Math.random()*720-360)}deg;--x:${Math.round(Math.random()*80-40)}px;width:${6+Math.random()*6|0}px;height:${8+Math.random()*8|0}px`;box.append(p)}
@@ -1412,7 +1427,9 @@ function wkCardRender(w){const done=w>=WEEK_GOAL;
  const marks=Array.from({length:WEEK_GOAL},(_,k)=>`<i class="mug ${k<w?'on':''}" style="--r:${[-4,3,-2][k]}deg"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="stm" d="M14 9c-2-2 2-3 0-5M20 9c-2-2 2-3 0-5M26 9c-2-2 2-3 0-5"/><path class="cup" d="M8 13h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/><path class="hdl" d="M32 16h2.5a4.5 4.5 0 0 1 0 9H32"/></svg></i>`).join('');
  const extra=Math.max(0,w-WEEK_GOAL),bonus=extra?`<span class="bonus" aria-label="${extra} bonus">${Array.from({length:Math.min(extra,2)},()=>`<i class="mug on">${MUGSVG}</i>`).join('')}${extra>2?`<small>+${extra-2}</small>`:''}</span>`:'';
  $('#wkCard').classList.toggle('wkdone',done);
- $('#wkCard').innerHTML=`<span class="wkbody"><small class="lab">Coffee with Jimmy</small><b>${done?'Goal reached!':'Your weekly goal'}</b>${done?'<span class="wkstamp" aria-hidden="true"><span><b>✓</b>WEEK<br>DONE</span></span>':''}<span class="oas">${marks}</span><span class="shelf"></span><span class="wksub">${done?(w>WEEK_GOAL?w+' coffees · +'+(w-WEEK_GOAL)+' bonus!':'3 of 3 · see you next week'):w?w+' of '+WEEK_GOAL+' coffees · '+(WEEK_GOAL-w)+' to go':'One talk = one coffee'}</span></span><img class="wkjim" src="vc/peek.png" alt="">`}
+ const extraTxt=extra?w+' coffees this week – '+extra+' more than your goal!':'';
+ const conf=done?'<span class="wkconf" aria-hidden="true">'+[[18,14,-20,'#4aa3cc'],[64,8,25,'#b08a66'],[120,18,-35,'#d8b47a'],[150,6,15,'#4aa3cc'],[96,30,40,'#e9a58c']].map(([x,y,r,c])=>`<i style="left:${x}px;top:${y}px;transform:rotate(${r}deg);background:${c}"></i>`).join('')+'</span>':'';
+ $('#wkCard').innerHTML=`${conf}<span class="wkbody"><small class="lab">Coffee with Jimmy</small><b>${done?'Goal reached!':'Your weekly goal'}</b><span class="wksub">${done?(extra?extraTxt:'3 of 3 coffees – see you next week'):w?w+' of '+WEEK_GOAL+' coffees · '+(WEEK_GOAL-w)+' to go':'One talk = one coffee'}</span></span><img class="wkjim" src="vc/peek.png" alt=""><span class="wkdesk"><span class="oas">${marks}</span></span>`}
 function renderStats(){
  const w=((st.wk||{})[weekKey()]||{}).shows||0,ws=weekStreak(),p=Math.min(1,w/WEEK_GOAL);
  {const S=$('#stStreak');if(S){S.textContent=ws.n;$('#stShows').textContent=st.shows;$('#stPhr').textContent=st.saved.length}}
@@ -1424,7 +1441,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='125';
+const BUILD='126';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
