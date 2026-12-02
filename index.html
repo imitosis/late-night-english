@@ -1238,11 +1238,13 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
   VC.tick();
  }
 };
+function dayPart(){const d=new Date(),hr=d.getHours(),t=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});const p=hr<5?'night':hr<12?'morning':hr<18?'afternoon':hr<22?'evening':'night';
+ return `It is ${t} in Austria right now – ${p}. Greet accordingly (${p==='morning'?'"Good morning"':p==='afternoon'?'"Good afternoon"':p==='evening'?'"Good evening"':'something like "Up late, huh?"'}), never with a different time of day. `}
 function rtOpenPrompt(mode,opener,away){
- const g=away?'He has been away for a while: welcome him back warmly ("Welcome back! I saved your seat."), never guilt-trip. ':'';
+ const g=dayPart()+(away?'He has been away for a while: welcome him back warmly ("Welcome back! I saved your seat."), never guilt-trip. ':'');
  if(mode==='watch')return g+'Open with ONE short line: a quick greeting, then pick the juiciest topic from the monologue he just watched, give your cheeky one-line take on it and ask how he feels about it or whose side he is on. Never ask how he liked the monologue. Max 2 sentences.'+(gist?' What the monologue was about: '+gist.slice(0,600):'');
  if(mode==='resume')return 'You are now on video with him, continuing the same conversation (it is in your instructions). Say one short friendly line and pick up where you left off.';
- return g+'Open with ONE short line: a quick greeting that fits the time of day (e.g. "Goooood morning!") and right away name tonight\'s topic in a few words ("'+topic+'") then your cheeky one-line take on a concrete detail and one question that gets his opinion or emotion about it (happy, angry, worried?). Never ask about his day in general. Max 2 sentences, no summary.'+(gist?' The article: '+gist.slice(0,400):'')+(opener?` You can use this as inspiration: "${opener}"`:'');
+ return g+'Open with ONE short line: a quick greeting that fits the time of day and right away name tonight\'s topic in a few words ("'+topic+'") then your cheeky one-line take on a concrete detail and one question that gets his opinion or emotion about it (happy, angry, worried?). Never ask about his day in general. Max 2 sentences, no summary.'+(gist?' The article: '+gist.slice(0,400):'')+(opener?` You can use this as inspiration: "${opener}"`:'');
 }
 async function goLive(mode,opener,away){
  if(inClaude()||!cfg.kO){toast('Add your OpenAI key under Profile → Settings first');return false}
@@ -1469,7 +1471,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='149';
+const BUILD='150';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
