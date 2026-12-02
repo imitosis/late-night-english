@@ -368,6 +368,8 @@ body.rt .callbar{display:flex;position:fixed;left:0;right:0;bottom:calc(22px + e
 .cupdesk .mug.xb{width:38px;height:38px}.cupdesk .mug.xb svg{width:38px;height:38px}
 .mug.drop{animation:cupdrop .9s cubic-bezier(.3,1.5,.5,1) .5s both}@keyframes cupdrop{0%{transform:translateY(-90px) rotate(-25deg);opacity:0}60%{opacity:1}100%{transform:rotate(var(--r));opacity:1}}
 .cupt{margin:8px 2px 0;font-size:15px;color:var(--mute)}.cupt b{color:var(--ink)}
+.celin{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:6px}#cele{position:fixed;inset:0;z-index:45;background:var(--bg);padding:calc(48px + env(safe-area-inset-top)) 20px 30px;overflow:auto;animation:shin .35s ease both}#cele.out{opacity:0;transition:opacity .25s}
+#cele .ob-h{font-size:46px;margin:2px 0 0}#cele .wkcard{margin:56px 0 26px;cursor:default}#cele .lab{margin:0}
 .ms{background:var(--ink);color:var(--bg);border-radius:18px;padding:16px 18px;margin:4px 0 16px;display:flex;flex-direction:column;gap:2px;animation:msin .6s cubic-bezier(.3,1.4,.5,1) both .4s}.ms b{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}.ms span{opacity:.8;font-size:14px}
 @keyframes msin{0%{transform:translateY(12px) scale(.96);opacity:0}100%{transform:none;opacity:1}}
 .gami{margin-bottom:16px;display:flex;flex-direction:column;gap:10px}.grow{display:flex;align-items:center;gap:10px}.grow .lab{margin:0}.gnum{margin-left:auto;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
@@ -1136,6 +1138,7 @@ MOST IMPORTANT: he should talk at least 70% of the time – and he talks most wh
 - Good examples: "Honestly, a robot writing my jokes? That scares me a little. Should we be worried, or is it overhyped?" / "They spent HOW much on that? Does that make you angry or do you get it?" / "I'd love to see that in Vienna. Or would Austrians hate it?"
 - Bad, never do this: vague questions about feelings in general ("How did you like the monologue?", "How was your day?", "What do you think about it?").
 - When he gives an opinion, push back a little or play devil's advocate so he has to defend it, then let him win sometimes. On party politics, do not campaign for a side: tease both sides and challenge whatever he says, so it stays a fun argument.
+- If you are not sure which word he said (maybe pronunciation), just check naturally once, like a friend: "Flooded – did I get that right?" Never treat it as a mistake and never call a correction tool for it.
 - Be fair with corrections: if he corrects himself ("I think, I thought"), that is great, not a mistake – at most a quick "Nice self-correction!". If you are not sure you heard a small word right (were/are), don't correct it.
 - Speak clearly and a little slower than a native host, with everyday words (B1-B2). No fast slang, no long sentences.
 - If he did not understand ("Sorry?", "What?", "Can you repeat?", "Was heißt…", silence, a confused answer): say it again in different, simpler words and explain the tricky word briefly. Never just repeat the same sentence faster. Never make him feel bad about it.
@@ -1158,7 +1161,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
   const w=()=>{if(!this.on){t.style.setProperty('--lv',0);return}an.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));if(this.speaking&&!this.muted){n++;if(n<25)base=Math.max(base,m);else base=base*.98+m*.02;if(n>20&&m>base*1.7+9){if(++hot>=7){hot=0;n=0;base=0;this.interrupt()}}else hot=Math.max(0,hot-1)}else{n=0;base=0;hot=0}
    const x=(this.muted||this.gate)?0:Math.min(1,Math.max(0,(m-4)/40));lv=x>lv?x:lv*.85;t.style.setProperty('--lv',lv.toFixed(3));t.style.setProperty('--a',lv.toFixed(3));requestAnimationFrame(w)};w()}catch(e){}},
  async coach(t){if(t.split(/\s+/).length<4)return;const t0=Date.now();let r=null;
-  try{r=await ai(`An Austrian learner (B1-B2) said this in a spoken English chat (speech recognition, ignore punctuation and capitals): "${t}"\nBe fair: the text comes from speech recognition and can be wrong. If a word could simply be misheard (were/are, then/than, a/the, missing -s or -ed), assume he said it correctly. If he corrected himself ("I think, I thought", "he go, he goes"), that is NOT a mistake – the last version counts. Only if there is a clear, real grammar or word mistake, or a clearly German-sounding or clumsy phrase, give ONE improvement. Otherwise none.\nFormat: {"type":"fix"|"phrase"|"none","said":"the exact wrong or clumsy part, max 8 words","better":"natural version, max 12 words","de":"German meaning of the better version"}`)}catch(e){return}
+  try{r=await ai(`An Austrian learner (B1-B2) said this in a spoken English chat (speech recognition, ignore punctuation and capitals): "${t}"\nBe fair: the text comes from speech recognition and can be wrong. If a word could simply be misheard (were/are, then/than, a/the, missing -s or -ed), assume he said it correctly. If he corrected himself ("I think, I thought", "he go, he goes"), that is NOT a mistake – the last version counts. Never correct spelling – the spelling comes from the speech recognition, not from him; a strange or misspelled word (e.g. \"fludded\") simply means it was misheard: treat it as the correct word (\"flooded\"). Only if there is a clear, real grammar or word mistake, or a clearly German-sounding or clumsy phrase, give ONE improvement. Otherwise none.\nFormat: {"type":"fix"|"phrase"|"none","said":"the exact wrong or clumsy part, max 8 words","better":"natural version, max 12 words","de":"German meaning of the better version"}`)}catch(e){return}
   if(!this.on||!r||r.type==='none'||!r.better||(this.lastTool||0)>t0)return;
   if(Date.now()-(this.lastCap||0)<9000)return;this.lastCap=Date.now();
   if(r.type==='fix')addTip({said:r.said,better:r.better});else{keep(r.better,r.de||'');sessFix.push({said:r.said||'',better:r.better});VC.tip({better:r.better,sub:r.said?('instead of “'+r.said+'”'):'saved to your phrases'},'SAY IT')}
@@ -1287,7 +1290,7 @@ $('#end').onclick=async()=>{
  if(busy)return;setConvo(false);Voice.stop();
  if(!hist.some(h=>h.r==='me')){document.body.classList.remove('talking');$('#talk').hidden=true;$('#home').hidden=false;return}
  busy=true;$('#end').textContent='One sec …';
- let r=null;try{r=await ai(`An Austrian learner finished a spoken English practice chat with a late-night host about "${topic}".\nTranscript:\n${transcript()}\n\nFormat: {"praise":"one encouraging, specific sentence in simple English","phrases":[{"said":"what the guest actually said, copied word for word from the transcript (short, max 12 words), or empty if this is a new phrase","en":"natural phrase for this kind of chat, ideally an improved version of something they tried to say","de":"German meaning"}],"fixes":[{"said":"the guest's exact words with a mistake, copied from the transcript, max 12 words","better":"corrected version"}],"next":"one concrete speaking task for outside the app, simple English, max 25 words"} with exactly 3 phrases and up to 4 fixes (only real mistakes; empty list if none). The transcript comes from speech recognition: ignore anything that could just be misheard (were/are, then/than, a/the, missing endings), and never count self-corrections (\"I think, I thought\") as mistakes – the last version counts.`)}catch(e){}
+ let r=null;try{r=await ai(`An Austrian learner finished a spoken English practice chat with a late-night host about "${topic}".\nTranscript:\n${transcript()}\n\nFormat: {"praise":"one encouraging, specific sentence in simple English","phrases":[{"said":"what the guest actually said, copied word for word from the transcript (short, max 12 words), or empty if this is a new phrase","en":"natural phrase for this kind of chat, ideally an improved version of something they tried to say","de":"German meaning"}],"fixes":[{"said":"the guest's exact words with a mistake, copied from the transcript, max 12 words","better":"corrected version"}],"next":"one concrete speaking task for outside the app, simple English, max 25 words"} with exactly 3 phrases and up to 4 fixes (only real mistakes; empty list if none). The transcript comes from speech recognition: ignore anything that could just be misheard (were/are, then/than, a/the, missing endings), never correct spelling, and treat garbled or misspelled words as the correct word he meant, and never count self-corrections (\"I think, I thought\") as mistakes – the last version counts.`)}catch(e){}
  busy=false;$('#end').textContent='End show';const wkBefore=wkData(weekKey()).shows;st.shows++;wkData(weekKey()).shows++;wkData(weekKey()).mins=(wkData(weekKey()).mins||0)+Math.round((RT.gMs||0)/6e4*10)/10;mark();unlocks(true);dbxSoon();
  const G=gamiFor(st.shows,wkBefore);
  document.body.classList.remove('talking');$('#talk').hidden=true;const s=$('#summary');s.hidden=false;window.scrollTo(0,0);
@@ -1301,7 +1304,7 @@ ${ps.length?`<div class="card wrapc"><small class="lab">Saved to your phrases</s
 <button class="pri big" id="again">Back to the paper</button>`;
  setTimeout(()=>{const e=$('#epN');if(e){e.textContent=st.shows;e.classList.add('pop')}},500);
  setTimeout(()=>{s.querySelectorAll('.seas i.new,.tsh .bar b,.wkdots i.new').forEach(x=>x.classList.add('go'))},900);
- if(G.party)setTimeout(()=>confetti(s),700);
+ celebrate(G.wk,G.ms);
  s.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
  $('#again').onclick=()=>{s.hidden=true;$('#home').hidden=false;$('#topic').value=''};
 };
@@ -1398,17 +1401,14 @@ function gamiFor(n,wkBefore){
  const g=RT.gMs||0,j=RT.jMs||0,share=g+j>20000?Math.round(100*g/(g+j)):null;
  const seg=Array.from({length:SEASON},(_,i)=>`<i class="${i<ep-1?'on':i===ep-1?'new':''}"></i>`).join('');
  const dots=Array.from({length:WEEK_GOAL},(_,i)=>`<i class="${i<wkBefore?'on':i===wkBefore?'new':''}"></i>`).join('');
- const cups=Array.from({length:Math.max(WEEK_GOAL,wk)},(_,k)=>`<i class="mug on ${k===wk-1?'drop':''} ${k>=WEEK_GOAL?'xb':''}" style="--r:${[-4,3,-2,4,-3,2][k%6]}deg">${MUGSVG}</i>`).join('')+Array.from({length:Math.max(0,WEEK_GOAL-wk)},()=>`<i class="mug">${MUGSVG}</i>`).join('');
- const html=`<div class="cupland"><div class="cupdesk"><span class="oas">${cups}</span></div><p class="cupt"><b>+1 coffee</b> ${wk>=WEEK_GOAL?(wk>WEEK_GOAL?`– ${wk} this week, ${wk-WEEK_GOAL} more than your goal!`:'– weekly goal reached!'):`– ${wk} of ${WEEK_GOAL} this week`}</p></div>
-${ms?`<div class="ms" role="status"><b>${ms[0]}</b><span>${ms[1]}</span></div>`:''}
-<div class="card gami">
+ const html=`<div class="card gami">
  <div class="grow"><small class="lab">Coffee card${season>1?' '+season:''}</small><span class="gnum">${ep} of ${SEASON} coffees</span></div>
  <div class="seas" aria-label="${ep} of ${SEASON} coffees on your coffee card">${seg}</div>
  ${share!=null?`<div class="grow tshh"><small class="lab">Talk time</small><span class="gnum">You ${share}% · Jimmy ${100-share}%</span></div>
  <div class="tsh"><div class="bar"><b style="--w:${share}%"></b></div><p class="hint">${share>=60?'Great – you did most of the talking.':share>=45?'Nice balance. Next time try to talk a bit more.':'Jimmy talked a lot today – next time, answer with a bit more detail.'}</p></div>`:''}
 
 </div>`;
- return {html,party:true}}
+ return {html,party:false,ms,wk}}
 function confetti(host){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const box=document.createElement('div');box.className='cfx';box.setAttribute('aria-hidden','true');
  const cols=['var(--gold)','var(--ink)','#4aa3cc','#6b4a32','#e9a58c'];
  for(let i=0;i<34;i++){const p=document.createElement('i');p.style.cssText=`left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-delay:${(Math.random()*.5).toFixed(2)}s;--r:${Math.round(Math.random()*720-360)}deg;--x:${Math.round(Math.random()*80-40)}px;width:${6+Math.random()*6|0}px;height:${8+Math.random()*8|0}px`;box.append(p)}
@@ -1420,13 +1420,17 @@ function openSeason(){const n=st.shows||0,season=Math.floor(Math.max(0,n-1)/SEAS
 $('#wkCard').onclick=openSeason;$('#seasonX').onclick=()=>$('#season').hidden=true;$('#season').onclick=e=>{if(e.target.id==='season')$('#season').hidden=true};
 $('#obAgain2').onclick=()=>{document.querySelector('.tabs [data-v="home"]').click();setTimeout(obOpen,300)};
 const MUGSVG='<svg viewBox="0 0 40 40" aria-hidden="true"><path class="stm" d="M15.5 10.5c-2.6-1.8-.6-3.6.6-5.1c1-1.3.4-2.6-.4-3.4c3 .6 3.9 3 2.4 5c-1 1.3-1.2 2.4.1 3.5z"/><path class="stm" d="M22.5 10.5c-2.6-1.8-.6-3.6.6-5.1c1-1.3.4-2.6-.4-3.4c3 .6 3.9 3 2.4 5c-1 1.3-1.2 2.4.1 3.5z"/><path class="hdl" d="M31 16.5h2.5a4.5 4.5 0 0 1 0 9H31"/><path class="cup" d="M8 13h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/></svg>';
-function wkCardRender(w){const done=w>=WEEK_GOAL;
- const marks=Array.from({length:WEEK_GOAL},(_,k)=>`<i class="mug ${k<w?'on':''}" style="--r:${[-4,3,-2][k]}deg"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="stm" d="M15.5 10.5c-2.6-1.8-.6-3.6.6-5.1c1-1.3.4-2.6-.4-3.4c3 .6 3.9 3 2.4 5c-1 1.3-1.2 2.4.1 3.5z"/><path class="stm" d="M22.5 10.5c-2.6-1.8-.6-3.6.6-5.1c1-1.3.4-2.6-.4-3.4c3 .6 3.9 3 2.4 5c-1 1.3-1.2 2.4.1 3.5z"/><path class="hdl" d="M31 16.5h2.5a4.5 4.5 0 0 1 0 9H31"/><path class="cup" d="M8 13h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/></svg></i>`).join('');
- const extra=Math.max(0,w-WEEK_GOAL),bonus=extra?`<span class="bonus" aria-label="${extra} bonus">${Array.from({length:Math.min(extra,2)},()=>`<i class="mug on">${MUGSVG}</i>`).join('')}${extra>2?`<small>+${extra-2}</small>`:''}</span>`:'';
- $('#wkCard').classList.toggle('wkdone',done);
- const extraTxt=extra?w+' coffees this week – '+extra+' more than your goal!':'';
+function wkCardHTML(w,drop,head,sub){const done=w>=WEEK_GOAL,extra=Math.max(0,w-WEEK_GOAL);
+ const marks=Array.from({length:WEEK_GOAL},(_,k)=>`<i class="mug ${k<w?'on':''} ${drop&&k===Math.min(w,WEEK_GOAL)-1?'drop':''}" style="--r:${[-4,3,-2][k]}deg">${MUGSVG}</i>`).join('');
  const conf=done?'<span class="wkconf" aria-hidden="true">'+[[18,14,-20,'#4aa3cc'],[64,8,25,'#b08a66'],[120,18,-35,'#d8b47a'],[150,4,15,'#4aa3cc'],[96,30,40,'#e9a58c'],[178,40,-15,'#d8b47a'],[40,44,30,'#e9a58c'],[200,14,50,'#b08a66']].map(([x,y,r,c])=>`<i style="left:${x}px;top:${y}px;transform:rotate(${r}deg);background:${c}"></i>`).join('')+'</span>':'';
- $('#wkCard').innerHTML=`${conf}<span class="wkbody"><small class="lab">Coffee with Jimmy</small><b>${done?'Goal reached!':'Your weekly goal'}</b><span class="oas">${marks}</span><span class="wksub">${done?(extra?extraTxt:'3 of 3 – see you next week'):w?w+' of '+WEEK_GOAL+' coffees · '+(WEEK_GOAL-w)+' to go':'One talk = one coffee'}</span></span><img class="wkjim ${done?'yay':''}" src="vc/peek${done?2:w?1:0}.png" alt="">`}
+ const st2=done?(extra?w+' coffees this week – '+extra+' more than your goal!':'3 of 3 – see you next week'):w?w+' of '+WEEK_GOAL+' coffees · '+(WEEK_GOAL-w)+' to go':'One talk = one coffee';
+ return `${conf}<span class="wkbody"><small class="lab">Coffee with Jimmy</small><b>${head||(done?'Goal reached!':'Your weekly goal')}</b><span class="oas">${marks}</span><span class="wksub">${sub||st2}</span></span><img class="wkjim ${done?'yay':''}" src="vc/peek${done?2:w?1:0}.png" alt="">`}
+function wkCardRender(w){$('#wkCard').classList.toggle('wkdone',w>=WEEK_GOAL);$('#wkCard').innerHTML=wkCardHTML(w)}
+/* celebration screen after every coffee, before the summary */
+function celebrate(w,ms){const d=document.createElement('div');d.id='cele';d.setAttribute('role','dialog');d.setAttribute('aria-label','New coffee');
+ d.innerHTML=`<div class="celin"><small class="lab">Coffee No. ${st.shows}</small><h2 class="ob-h">${ms?ms[0]:'+1 coffee!'}</h2><p class="ob-p">${ms?ms[1]:'Nice talk. Your cup is on the table.'}</p>
+  <div class="wkcard cele ${w>=WEEK_GOAL?'wkdone':''}">${wkCardHTML(w,true)}</div><button class="pri big" id="celeGo">See what you said</button></div>`;
+ document.body.append(d);setTimeout(()=>confetti(d),900);$('#celeGo').onclick=()=>{d.classList.add('out');setTimeout(()=>d.remove(),250)}}
 function renderStats(){
  const w=((st.wk||{})[weekKey()]||{}).shows||0,ws=weekStreak(),p=Math.min(1,w/WEEK_GOAL);
  {const S=$('#stStreak');if(S){S.textContent=ws.n;$('#stShows').textContent=st.shows;$('#stPhr').textContent=st.saved.length}}
@@ -1438,7 +1442,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='132';
+const BUILD='133';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
