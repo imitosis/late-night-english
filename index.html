@@ -656,7 +656,7 @@ const FALLBACK=[
 
 /* ---------- state ---------- */
 let cfg=Object.assign({kO:'',voice:'openai',rem:'07:30',rate:1.3},LS.get('lne_cfg2',{}));
-{const m=location.hash.match(/^#gift=(.+)$/);if(m){try{const k=decodeURIComponent(m[1]).trim();if(/^sk-[\w-]{20,}$/.test(k)){cfg.kO=k;LS.set('lne_cfg2',cfg);LS.set('lne_gift',1)}}catch(e){}history.replaceState(null,'',location.pathname)}}
+{const m=location.hash.match(/^#gift=(.+)$/);if(m){try{const k=decodeURIComponent(m[1]).trim();if(/^sk-[\w-]{20,}$/.test(k)){cfg.kO=k;LS.set('lne_cfg2',cfg);LS.set('lne_gift',1);LS.set('lne_owner','main')}}catch(e){}history.replaceState(null,'',location.pathname)}}
 let st=LS.get('lne',{days:[],saved:[],missions:{},shows:0});
 let dbRef=null,DB=null;
 function save(){LS.set('lne',st);if(dbRef)dbRef.set(st).catch(()=>{})}
@@ -1462,7 +1462,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='147';
+const BUILD='148';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -1482,6 +1482,7 @@ $('#bkFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const
  const key=cfg.kO;for(const [k,v] of Object.entries(d.data)){if(k==='lne_cfg2'){v.kO=key}LS.set(k,v)}location.reload()}catch(x){$('#bkMsg').textContent='That file is not a Late Night English backup.'}};
 /* ---- Dropbox backup (PKCE, no secret; app folder only; key never leaves the phone) ---- */
 const DBX_KEY='kqyla7a7anps03u';
+const DBX_FILE=()=>LS.get('lne_owner','')==='main'?'/lne-backup.json':'/lne-backup-test.json';
 const DBX={get s(){return LS.get('lne_dbx',null)},set s(v){v?LS.set('lne_dbx',v):localStorage.removeItem('lne_dbx')},
  b64(a){return btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
  async prep(){if(this.url||!DBX_KEY)return;let v=LS.get('lne_dbx_v','');if(!v){v=this.b64(crypto.getRandomValues(new Uint8Array(48)));LS.set('lne_dbx_v',v)}
@@ -1492,15 +1493,15 @@ const DBX={get s(){return LS.get('lne_dbx',null)},set s(v){v?LS.set('lne_dbx',v)
   const j=await r.json();if(!r.ok||!j.refresh_token)throw new Error(j.error_description||'code not accepted');localStorage.removeItem('lne_dbx_v');localStorage.removeItem('lne_dbx_wait');this.url=null;
   this.s={rt:j.refresh_token,at:j.access_token,exp:Date.now()+(j.expires_in-60)*1000,last:null};
   let remote=null;try{remote=await this.load()}catch(e){}
-  if(remote&&remote.data&&(remote.data.lne?.shows||0)>(st.shows||0)&&confirm('Found a Dropbox backup from '+(remote.at||'').slice(0,10)+' with '+(remote.data.lne?.shows||0)+' episodes. Restore it on this phone?'))return this.apply(remote);
+  if(LS.get('lne_owner','')!=='main'&&remote&&remote.data&&(remote.data.lne?.shows||0)>(st.shows||0)&&confirm('Found a Dropbox backup from '+(remote.at||'').slice(0,10)+' with '+(remote.data.lne?.shows||0)+' episodes. Restore it on this phone?'))return this.apply(remote);
   await this.save(true)},
  async token(){const s=this.s;if(!s)throw new Error('not connected');if(s.at&&Date.now()<s.exp)return s.at;
   const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body:new URLSearchParams({grant_type:'refresh_token',refresh_token:s.rt,client_id:DBX_KEY})});const j=await r.json();
   if(!r.ok){if(j.error==='invalid_grant'){this.s=null;dbxUI()}throw new Error('Dropbox: '+(j.error||r.status))}this.s=Object.assign(s,{at:j.access_token,exp:Date.now()+(j.expires_in-60)*1000});return j.access_token},
  async save(loud){if(!this.s||!DBX_KEY)return;try{const t=await this.token();
-  const r=await fetch('https://content.dropboxapi.com/2/files/upload',{method:'POST',headers:{Authorization:'Bearer '+t,'Content-Type':'application/octet-stream','Dropbox-API-Arg':JSON.stringify({path:'/lne-backup.json',mode:'overwrite',mute:true})},body:JSON.stringify(backupData())});
+  const r=await fetch('https://content.dropboxapi.com/2/files/upload',{method:'POST',headers:{Authorization:'Bearer '+t,'Content-Type':'application/octet-stream','Dropbox-API-Arg':JSON.stringify({path:DBX_FILE(),mode:'overwrite',mute:true})},body:JSON.stringify(backupData())});
   if(!r.ok)throw new Error('upload '+r.status);this.s=Object.assign(this.s,{last:Date.now()});dbxUI();if(loud)toast('Backed up to Dropbox ✓')}catch(e){if(loud)toast('Dropbox backup failed – '+e.message)}},
- async load(){const t=await this.token();const r=await fetch('https://content.dropboxapi.com/2/files/download',{method:'POST',headers:{Authorization:'Bearer '+t,'Dropbox-API-Arg':JSON.stringify({path:'/lne-backup.json'})}});
+ async load(){const t=await this.token();const r=await fetch('https://content.dropboxapi.com/2/files/download',{method:'POST',headers:{Authorization:'Bearer '+t,'Dropbox-API-Arg':JSON.stringify({path:DBX_FILE()})}});
   if(r.status===409)return null;if(!r.ok)throw new Error('download '+r.status);const d=JSON.parse(await r.text());return d.app==='late-night-english'?d:null},
  apply(d){const key=cfg.kO;for(const [k,v] of Object.entries(d.data)){if(k==='lne_cfg2'){v.kO=key}LS.set(k,v)}toast('Restored from Dropbox ✓');setTimeout(()=>location.reload(),700)}};
 let _dbxT;function dbxSoon(){clearTimeout(_dbxT);_dbxT=setTimeout(()=>DBX.save(),4000)}
@@ -1539,7 +1540,7 @@ const TOUR=[
  {t:'#news .lead,#news .post',s:"And this is today's paper – fresh every morning, from Austria and the world. Pick any story and I'll call you about it."},
  {t:'#wkCard',s:"Every talk with me is one coffee – about ten minutes. Three coffees a week is the goal: talking a little, but regularly, is what really makes your English better. Twelve coffees fill your coffee card – tap here to see it. Missed a day? No problem."},
  {t:'.tabs [data-v="gym"]',s:"Your phrase notebook. Every better way to say something that I suggest during a show lands here – read it, listen to it, and try it in your next show."},
- {t:'.tabs [data-v="me"]',s:"And here are your settings and your backup."}];
+ {t:'.tabs [data-v="me"]',s:"And here are your settings – and your backup: connect Dropbox once, and your coffees and phrases are safe, even on a new phone."}];
 let tourI=-1,instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
 function tourStart(){tourI=-1;let T=$('#tour');if(!T){T=document.createElement('div');T.id='tour';T.innerHTML='<div class="thole"></div><div class="tbub" role="dialog" aria-live="polite"><div class="tbh"><span class="av">'+JIMMY+'</span><p id="tTx"></p></div><div class="tbf"><button class="link" id="tSkip">Skip</button><button class="pri" id="tNext">Next</button></div></div>';document.body.append(T);
   $('#tNext').onclick=tourNext;$('#tSkip').onclick=tourEnd}
