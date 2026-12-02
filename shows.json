@@ -1,6 +1,55 @@
 {
- "updated": "2026-12-01T15:48Z",
+ "updated": "2026-12-02T07:48Z",
  "items": [
+  {
+   "show": "Jimmy Kimmel Live!",
+   "host": "Jimmy Kimmel",
+   "title": "Trump’s Deep Ties to Nvidia Exposed, He Blames the Scandal on Biden & the MAGA-Verse's Newest Star",
+   "id": "QWYH78SCHcM",
+   "published": "2026-12-02T04:35:35+00:00",
+   "desc": "LA got hit with a major rainstorm today and everything was closed because of it, we're experiencing what is considered a “Level 4” storm, Trump is privately floating the idea of letting the U.S. government buy a stake in Nvidia, CEO Jensen Huang spent his Giving Tuesday in Washington giving testimony before the China Select and House Foreign Affairs committees, Trump met with the President of Azerbaijan, Congressman-elect Anthony Constantino of New York is trying to bring gay voters into the GOP, Chuck Schumer has been named Senate Majority Leader once again, and our nation’s newscasters can’t believe it’s December!",
+   "recap": {
+    "topics": [
+     "Trump’s proposed government stake in Nvidia",
+     "Jensen Huang’s congressional testimony",
+     "Trump’s meeting with Azerbaijan’s president",
+     "Anthony Constantino’s bid to attract gay voters to the GOP",
+     "Newscasters reacting to December"
+    ],
+    "jokes": [
+     "The title frames Trump’s Nvidia ties as a scandal—and says he blames Biden for it.",
+     "The title teases the MAGA-Verse’s newest star, without naming them in the description.",
+     "The description jokes that newscasters can’t believe December has arrived."
+    ],
+    "questions": [
+     "What company might the U.S. government buy a stake in?",
+     "Which Nvidia executive testified before congressional committees?",
+     "What month did newscasters react to arriving?"
+    ]
+   }
+  },
+  {
+   "show": "The Tonight Show",
+   "host": "Jimmy Fallon",
+   "title": "Trump Receives Rug with His Face on It, Chuck Schumer Reelected as Senate Majority Leader",
+   "id": "V5YbgVwkWvU",
+   "published": "2026-12-02T04:35:01+00:00",
+   "desc": "Jimmy addresses the latest news, like Donald Trump Jr. appearing on a podcast with a giant gash on his forehead, Pantone unveiling 2027's Color of the Year and the president of Azerbaijan gifting Trump a rug with his face on it.\n\nThe Tonight Show Starring Jimmy Fallon. Stream now on Peacock:",
+   "recap": {
+    "topics": [
+     "Trump receives a rug featuring his face",
+     "Chuck Schumer’s Senate leadership reelection",
+     "Donald Trump Jr.’s forehead injury",
+     "Pantone’s 2027 Color of the Year"
+    ],
+    "jokes": [],
+    "questions": [
+     "What unusual gift did Azerbaijan’s president give Trump?",
+     "What did Pantone unveil for 2027?",
+     "What was notable about Donald Trump Jr.’s appearance on a podcast?"
+    ]
+   }
+  },
   {
    "show": "Late Night",
    "host": "Seth Meyers",
@@ -19,59 +68,6 @@
      "Who is the focus of Seth Meyers’s segment?",
      "What role is Pete Hegseth discussed in connection with?",
      "Does the description frame Hegseth’s nomination as uncontroversial or controversial?"
-    ]
-   }
-  },
-  {
-   "show": "The Tonight Show",
-   "host": "Jimmy Fallon",
-   "title": "Trump Sparks Concern with Sweaty Thanksgiving Photo, Melania's Hologram Christmas Tree Chaos",
-   "id": "CSNVnJevOlo",
-   "published": "2026-12-01T04:36:21+00:00",
-   "desc": "Jimmy addresses the latest news, like JD Vance flying to Florida to play a round of golf with Trump, NVIDIA CEO Jensen Huang being scheduled to testify before three House committees and a projection showing that Americans could potentially spend $15.7B on Cyber Monday.\n\nThe Tonight Show Starring Jimmy Fallon. Stream now on Peacock:",
-   "recap": {
-    "topics": [
-     "JD Vance flying to Florida to golf with Trump",
-     "Trump’s sweaty Thanksgiving photo",
-     "Melania’s hologram Christmas tree",
-     "Jensen Huang’s scheduled testimony before House committees",
-     "Projected Cyber Monday spending"
-    ],
-    "jokes": [
-     "The segment’s title teases concern over Trump’s sweaty Thanksgiving photo and chaos around Melania’s hologram Christmas tree.",
-     "The description says Jimmy also addressed Vance flying to Florida to golf with Trump, Huang’s upcoming testimony and Cyber Monday spending."
-    ],
-    "questions": [
-     "Who was reported to be flying to Florida to play golf with Trump?",
-     "What unusual kind of Christmas tree is mentioned in the title?",
-     "How much could Americans potentially spend on Cyber Monday, according to the description?"
-    ]
-   }
-  },
-  {
-   "show": "Jimmy Kimmel Live!",
-   "host": "Jimmy Kimmel",
-   "title": "Trump Pressures Nvidia to Reinstate CEO Jensen Huang & He Tries to Explain Calling Putin His Friend",
-   "id": "Qll1Uo7J49E",
-   "published": "2026-11-24T04:35:35+00:00",
-   "desc": "The board of NVIDIA voted to reinstate their former CEO Jensen Huang, Trump called the board personally to harangue them, the stock shot up 30% today, Melania’s new series dropped on Amazon Prime this weekend, Trump gave a doozy of a press conference starting with an explanation of why he went out of his way to call Vladmir Putin his friend, he took some time to praise his new Chief of Staff Stephen Miller, and another briefing from Trump’s new White House Press Secretary!",
-   "recap": {
-    "topics": [
-     "Trump pressuring Nvidia to reinstate Jensen Huang",
-     "Trump explaining why he called Vladimir Putin his friend",
-     "Melania Trump’s new Amazon Prime series",
-     "Trump praising Stephen Miller and a White House press briefing"
-    ],
-    "jokes": [
-     "Kimmel mocked Trump for personally leaning on Nvidia’s board to bring Huang back.",
-     "He poked fun at Trump’s explanation for calling Putin his friend.",
-     "He joked about Trump praising Stephen Miller.",
-     "He made jokes about Melania’s new series and another White House press briefing."
-    ],
-    "questions": [
-     "Who did Trump reportedly pressure Nvidia’s board to reinstate as CEO?",
-     "Which Russian leader did Trump explain calling his friend?",
-     "Who did Trump praise as his new chief of staff?"
     ]
    }
   }
