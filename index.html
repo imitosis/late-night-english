@@ -143,10 +143,10 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 .sheet{position:fixed;inset:0;z-index:35;background:rgba(31,26,21,.45);display:flex;align-items:flex-end}.sheet[hidden]{display:none}.sheetin{position:relative;width:100%;max-height:88dvh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;animation:shin .3s cubic-bezier(.3,1,.4,1)}
 @keyframes shin{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}.sclose{position:absolute;right:14px;top:12px;background:none;border:0;font-size:20px;color:var(--mute)}#season .ob-h{font-size:34px;margin:0}
 #stats{display:none!important}#v-me [hidden]{display:none!important}.pt{font-family:var(--serif);font-weight:400;font-size:24px;margin:0 0 8px}#v-me .card{margin-bottom:14px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.wkcard{--onair:#e2622e;display:block;width:100%;text-align:left;margin:40px 0 22px;padding:18px 150px 18px 18px;border-radius:20px;background:#fffaf1;border:1px solid var(--line);color:var(--ink);cursor:pointer;position:relative;font:inherit;box-shadow:0 6px 16px rgba(43,40,37,.07);min-height:104px}
-.wkjim{position:absolute;right:2px;bottom:0;height:calc(100% + 26px);width:auto;pointer-events:none;filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(-3px 4px 4px rgba(43,40,37,.25));border-bottom-right-radius:20px}
-.wkbody{display:flex;flex-direction:column;gap:2px;min-width:0}.wkbody .lab{margin:0}.wkbody b{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}.wksub{font-size:13.5px;color:var(--mute);line-height:1.35}
-.oas{display:flex;gap:6px;margin-top:8px}.mug{width:36px;height:36px;transform:rotate(var(--r))}.mug svg{width:36px;height:36px;overflow:visible}
+.wkcard{--onair:#e2622e;display:block;width:100%;text-align:left;margin:44px 0 22px;padding:18px 140px 18px 18px;border-radius:20px;background:#fffaf1;border:1px solid var(--line);color:var(--ink);cursor:pointer;position:relative;font:inherit;box-shadow:0 6px 16px rgba(43,40,37,.07);min-height:104px}
+.wkjim{position:absolute;right:4px;bottom:0;height:192px;width:auto;pointer-events:none;filter:drop-shadow(-3px 3px 4px rgba(43,40,37,.22));border-bottom-right-radius:20px}
+.wkbody{display:flex;flex-direction:column;gap:2px;min-width:0}.wkbody .lab{margin:0}.wkbody b{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1}.wksub{font-size:13.5px;color:var(--mute);line-height:1.35}
+.oas{display:flex;gap:12px;margin-top:12px;order:3}.mug{width:50px;height:50px;transform:rotate(var(--r))}.mug svg{width:50px;height:50px;overflow:visible}
 .mug .cup,.mug .hdl{fill:none;stroke:#cdbfa8;stroke-width:1.8;stroke-dasharray:3 2.6;stroke-linejoin:round}.mug .stm{fill:none;stroke:transparent;stroke-width:1.6;stroke-linecap:round}
 .mug.on .cup{fill:#4aa3cc;stroke:#4aa3cc;stroke-dasharray:none}.mug.on .hdl{stroke:#4aa3cc;stroke-dasharray:none;stroke-width:3}.mug.on svg{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(1px 2px 2px rgba(30,70,95,.35))}.mug.on .stm{stroke:#b9ab95;animation:steam 2.4s ease-in-out infinite}
 @keyframes steam{0%,100%{opacity:.35;transform:translateY(1px)}50%{opacity:1;transform:translateY(-1px)}}
@@ -563,7 +563,7 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
  <div class="ob-body" id="obBody"></div>
  <div class="ob-foot"><button class="pri big" id="obNext">Let's go</button></div>
 </div>
-<div id="season" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="seasonT"><div class="sheetin"><button class="link sclose" id="seasonX" aria-label="Close">✕</button><small class="lab" id="seasonL">Season 1</small><h2 id="seasonT" class="ob-h">Your season</h2><div class="seas" id="seasonBar"></div><p class="hint" id="seasonTxt"></p>
+<div id="season" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="seasonT"><div class="sheetin"><button class="link sclose" id="seasonX" aria-label="Close">✕</button><small class="lab" id="seasonL">Season 1</small><h2 id="seasonT" class="ob-h">Your coffee card</h2><div class="seas" id="seasonBar"></div><p class="hint" id="seasonTxt"></p>
  <div class="statrow"><div class="stile"><b id="stStreak">0</b><span>weeks in a row</span></div><div class="stile"><b id="stShows">0</b><span>episodes</span></div><div class="stile"><b id="stPhr">0</b><span>phrases</span></div></div>
  <div class="card"><h3>Last 14 days</h3><div class="days" id="days"></div><p class="hint" id="meTxt" style="margin-bottom:0"></p></div>
 </div></div>
@@ -1225,7 +1225,7 @@ async function goLive(mode,opener,away){
 }
 function startShow(t,g,opener,mode){
  topic=t;gist=g;hist=[];sessFix=[];RT.secs=0;RT.gMs=0;RT.jMs=0;$('#chat').innerHTML='';VC.lastText='';$('#subs').textContent='';$('#lower').hidden=true;document.body.classList.remove('trans');$('#trBtn').setAttribute('aria-pressed',false);VC.apply();
- document.body.classList.add('talking');$('#home').hidden=true;$('#summary').hidden=true;$('#talk').hidden=false;$('#talkTopic').textContent='Episode '+((st.shows||0)+1)+' · '+t;scrollTo(0,0);
+ document.body.classList.add('talking');$('#home').hidden=true;$('#summary').hidden=true;$('#talk').hidden=false;$('#talkTopic').textContent='Coffee No. '+((st.shows||0)+1)+' · '+t;scrollTo(0,0);
  const lastDay=st.days.slice().sort().pop(),away=lastDay&&lastDay!==today()&&(new Date(today())-new Date(lastDay))/864e5>=7;
  if(inClaude()){startShowChat(opener,mode,away);return}
  if(!cfg.kO){$('#end').click();toast('Add your OpenAI key under Profile first.');const p=document.querySelector('.tabs [data-v="me"]');if(p)p.click();return}
@@ -1278,7 +1278,7 @@ $('#end').onclick=async()=>{
  document.body.classList.remove('talking');$('#talk').hidden=true;const s=$('#summary');s.hidden=false;window.scrollTo(0,0);
  const ps=(r&&r.phrases)||[];ps.forEach(p=>keep(p.en,p.de));
  const fx=[];const seen=new Set();for(const f of [...((r&&r.fixes)||[]),...sessFix]){const k=(f.better||'').toLowerCase().replace(/[^a-z ]/g,'');if(!f.better||seen.has(k))continue;seen.add(k);if(!f.said){const m=(r&&r.fixes||[]).find(x=>x.better&&x.better.toLowerCase()===f.better.toLowerCase());if(m)f.said=m.said}fx.push(f)}fx.splice(5);
- s.innerHTML=`<div class="sec wraphead"><small class="lab">That's a wrap!</small><h2 class="epn">Episode <span id="epN">${Math.max(0,st.shows-1)}</span></h2><p class="epmeta">${RT.secs?`<b>✓ ${Math.max(1,Math.round(RT.secs/60))} min</b> · `:''}${esc(topic)}</p></div>
+ s.innerHTML=`<div class="sec wraphead"><small class="lab">Thanks for the coffee!</small><h2 class="epn">Coffee No. <span id="epN">${Math.max(0,st.shows-1)}</span></h2><p class="epmeta">${RT.secs?`<b>✓ ${Math.max(1,Math.round(RT.secs/60))} min</b> · `:''}${esc(topic)}</p></div>
 ${G.html}
 <div class="wrapq"><span class="av">${JIMMY}</span><div><small class="lab">Jimmy says</small><p>${esc((r&&r.praise)||'Nice work – every show counts.')}</p></div></div>
 ${fx.length?`<div class="card wrapc"><small class="lab">What you said → better</small>${fx.map(f=>`<div class="fx">${f.said?`<s>${esc(f.said)}</s>`:''}<b>${esc(f.better)}</b></div>`).join('')}</div>`:''}
@@ -1377,16 +1377,16 @@ $('#misDone').onclick=()=>{const d=today();if(st.missions[d])delete st.missions[
 const SEASON=12;
 function gamiFor(n,wkBefore){
  const season=Math.floor((n-1)/SEASON)+1,ep=((n-1)%SEASON)+1,wk=wkBefore+1;
- const MS={1:['Your pilot just aired!','Every great show starts with episode 1.'],3:['Three episodes in!','You are building a habit.'],5:['Five episodes!','Halfway through the season soon.'],8:['Episode 8!','The finale is in sight.'],10:['Ten episodes!','That is real practice time.']};
- let ms=null;if(ep===SEASON)ms=['Season '+season+' finale!','A whole season of English – take a bow.'];else if(MS[ep]&&season===1)ms=MS[ep];else if(ep===1&&season>1)ms=['Season '+season+' premiere!','Welcome back to the studio.'];
- const goal=wk===WEEK_GOAL;if(!ms&&goal)ms=['Weekly goal done!',WEEK_GOAL+' shows this week. Everything extra is a bonus.'];
+ const MS={1:['Your first coffee with Jimmy!','Many more to come.'],3:['Three coffees in!','You are building a habit.'],5:['Five coffees!','Your coffee card is filling up.'],8:['Coffee No. 8!','Almost a full card.'],10:['Ten coffees!','That is real practice time.']};
+ let ms=null;if(ep===SEASON)ms=['Coffee card full!',SEASON+' coffees of English – take a bow.'];else if(MS[ep]&&season===1)ms=MS[ep];else if(ep===1&&season>1)ms=['A fresh coffee card!','Here is to the next '+SEASON+'.'];
+ const goal=wk===WEEK_GOAL;if(!ms&&goal)ms=['Three coffees this week!','Everything extra is a bonus.'];
  const g=RT.gMs||0,j=RT.jMs||0,share=g+j>20000?Math.round(100*g/(g+j)):null;
  const seg=Array.from({length:SEASON},(_,i)=>`<i class="${i<ep-1?'on':i===ep-1?'new':''}"></i>`).join('');
  const dots=Array.from({length:WEEK_GOAL},(_,i)=>`<i class="${i<wkBefore?'on':i===wkBefore?'new':''}"></i>`).join('');
  const html=`${ms?`<div class="ms" role="status"><b>${ms[0]}</b><span>${ms[1]}</span></div>`:''}
 <div class="card gami">
- <div class="grow"><small class="lab">Season ${season}</small><span class="gnum">Episode ${ep} of ${SEASON}</span></div>
- <div class="seas" aria-label="Episode ${ep} of ${SEASON} in season ${season}">${seg}</div>
+ <div class="grow"><small class="lab">Coffee card${season>1?' '+season:''}</small><span class="gnum">${ep} of ${SEASON} coffees</span></div>
+ <div class="seas" aria-label="${ep} of ${SEASON} coffees on your coffee card">${seg}</div>
  ${share!=null?`<div class="grow tshh"><small class="lab">Talk time</small><span class="gnum">You ${share}% · Jimmy ${100-share}%</span></div>
  <div class="tsh"><div class="bar"><b style="--w:${share}%"></b></div><p class="hint">${share>=60?'Great – you did most of the talking.':share>=45?'Nice balance. Next time try to talk a bit more.':'Jimmy talked a lot today – next time, answer with a bit more detail.'}</p></div>`:''}
  <div class="grow"><small class="lab">This week</small><span class="wkdots">${dots}</span><span class="gnum">${Math.min(wk,WEEK_GOAL)} of ${WEEK_GOAL}${wk>WEEK_GOAL?' + bonus':''}</span></div>
@@ -1396,8 +1396,8 @@ function confetti(host){if(matchMedia('(prefers-reduced-motion: reduce)').matche
  const cols=['var(--gold)','var(--ink)','#4aa3cc','#6b4a32','#e9a58c'];
  for(let i=0;i<34;i++){const p=document.createElement('i');p.style.cssText=`left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-delay:${(Math.random()*.5).toFixed(2)}s;--r:${Math.round(Math.random()*720-360)}deg;--x:${Math.round(Math.random()*80-40)}px;width:${6+Math.random()*6|0}px;height:${8+Math.random()*8|0}px`;box.append(p)}
  document.body.append(box);setTimeout(()=>box.remove(),3200)}
-function openSeason(){const n=st.shows||0,season=Math.floor(Math.max(0,n-1)/SEASON)+1,ep=n?((n-1)%SEASON)+1:0;$('#seasonL').textContent='Season '+season;
- $('#seasonBar').innerHTML=Array.from({length:SEASON},(_,i)=>`<i class="${i<ep?'on':''}"></i>`).join('');$('#seasonTxt').textContent=ep?`Episode ${ep} of ${SEASON}. ${SEASON-ep?SEASON-ep+' more to the season finale.':'Season finale – well done!'}`:'Your first episode is waiting.';
+function openSeason(){const n=st.shows||0,season=Math.floor(Math.max(0,n-1)/SEASON)+1,ep=n?((n-1)%SEASON)+1:0;$('#seasonL').textContent='Coffee with Jimmy'+(season>1?' · card '+season:'');
+ $('#seasonBar').innerHTML=Array.from({length:SEASON},(_,i)=>`<i class="${i<ep?'on':''}"></i>`).join('');$('#seasonTxt').textContent=ep?`${ep} of ${SEASON} coffees. ${SEASON-ep?SEASON-ep+' more to a full card.':'Card full – well done!'}`:'Your first coffee is waiting.';
  const m=((st.wk||{})[weekKey()]||{}).mins||0;$('#seasonTxt').textContent+=m?` This week you talked ${Math.round(m)} min.`:'';
  $('#season').hidden=false}
 $('#wkCard').onclick=openSeason;$('#seasonX').onclick=()=>$('#season').hidden=true;$('#season').onclick=e=>{if(e.target.id==='season')$('#season').hidden=true};
@@ -1405,7 +1405,7 @@ $('#obAgain2').onclick=()=>{document.querySelector('.tabs [data-v="home"]').clic
 function wkCardRender(w){const done=w>=WEEK_GOAL;
  const marks=Array.from({length:WEEK_GOAL},(_,k)=>`<i class="mug ${k<w?'on':''}" style="--r:${[-4,3,-2][k]}deg"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="stm" d="M14 9c-2-2 2-3 0-5M20 9c-2-2 2-3 0-5M26 9c-2-2 2-3 0-5"/><path class="cup" d="M8 13h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/><path class="hdl" d="M32 16h2.5a4.5 4.5 0 0 1 0 9H32"/></svg></i>`).join('');
  $('#wkCard').classList.toggle('wkdone',done);
- $('#wkCard').innerHTML=`<span class="wkbody"><small class="lab">This week</small><b>${done?'Week done!':w+' of '+WEEK_GOAL+' talks'}</b><span class="wksub">${done?(w>WEEK_GOAL?'+'+(w-WEEK_GOAL)+' bonus – impressive.':'See you next week.'):w?'Nice! Little and often.':'Three coffees a week.'}</span><span class="oas">${marks}</span></span><img class="wkjim" src="vc/peek.png" alt="">`}
+ $('#wkCard').innerHTML=`<span class="wkbody"><small class="lab">Coffee with Jimmy</small><b>${done?'Week done!':w+' of '+WEEK_GOAL+' coffees'}</b><span class="wksub">${done?(w>WEEK_GOAL?'+'+(w-WEEK_GOAL)+' bonus – impressive.':'See you next week.'):w?'Nice! Little and often.':'One talk = one coffee.'}</span><span class="oas">${marks}</span></span><img class="wkjim" src="vc/peek.png" alt="">`}
 function renderStats(){
  const w=((st.wk||{})[weekKey()]||{}).shows||0,ws=weekStreak(),p=Math.min(1,w/WEEK_GOAL);
  {const S=$('#stStreak');if(S){S.textContent=ws.n;$('#stShows').textContent=st.shows;$('#stPhr').textContent=st.saved.length}}
@@ -1417,7 +1417,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='122';
+const BUILD='123';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -1488,11 +1488,11 @@ const LEVELS=[['stuck','I often get stuck','Jimmy speaks a bit slower and only f
 let ob={step:0,goals:new Set(cfg.goals||[]),level:cfg.level||'',heard:'',done:false};
 const OB_STEPS=1;
 if(!cfg.goals||!cfg.goals.length){cfg.goals=['Meetings','Phone & video calls','Small talk with colleagues'];cfg.level=cfg.level||'ok';LS.set('lne_cfg2',cfg)}
-const TOUR_HI="Hi, I'm Jimmy! Here, you don't scroll the news – you talk it through. Every night I watch Kimmel, Fallon and Meyers and read the news from Austria and the world. Then you pick a topic and we take a deep dive together, on a video call, in English. And along the way, we polish the phrases that make you sound natural.";
+const TOUR_HI="Hi, I'm Jimmy! Here, you don't scroll the news – you talk it through. Every night I watch Kimmel, Fallon and Meyers and read the news from Austria and the world. Then you pick a topic and we take a deep dive together – like a coffee with me, on a video call, in English. And along the way, we polish the phrases that make you sound natural.";
 const TOUR=[
  {t:'#lastNight',s:"This is “Last night on TV”: the newest monologue from your favorites. Watch it right here, then tap “Watch & talk” – I'll call you and we chat about it."},
  {t:'#news .lead,#news .post',s:"And this is today's paper – fresh every morning, from Austria and the world. Pick any story and I'll call you about it."},
- {t:'#wkCard',s:"Your goal: three talks a week – about as long as a coffee with me. Talking a little, but regularly, is what really makes your English better. Every talk counts as an episode – twelve make a season. Tap here to see yours. Missed a day? No problem."},
+ {t:'#wkCard',s:"Every talk with me is one coffee – about ten minutes. Three coffees a week is the goal: talking a little, but regularly, is what really makes your English better. Twelve coffees fill your coffee card – tap here to see it. Missed a day? No problem."},
  {t:'.tabs [data-v="gym"]',s:"Your phrase notebook. Every better way to say something that I suggest during a show lands here – read it, listen to it, and try it in your next show."},
  {t:'.tabs [data-v="me"]',s:"And here are your settings and your backup."}];
 let tourI=-1,instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
@@ -1585,7 +1585,7 @@ function giftCard(){const d=document.createElement('div');d.id='gift';d.innerHTM
   g.save();g.beginPath();g.arc(W/2,300,170,0,7);g.clip();try{g.drawImage(img,W/2-170,130,340,340)}catch(e){}g.restore();
   g.textAlign='center';g.fillStyle='#9a6a1c';g.font='600 34px "Instrument Sans", sans-serif';g.fillText('L A T E   N I G H T   E N G L I S H',W/2,560);
   g.fillStyle='#1f1a15';g.font='96px "Instrument Serif", serif';g.fillText('Stop scrolling.',W/2,680);g.fillText('Start talking.',W/2,780);
-  g.font='italic 46px "Instrument Serif", serif';g.fillStyle='#7d7366';g.fillText('Deep dives into the news with Jimmy – in English.',W/2,860);
+  g.font='italic 46px "Instrument Serif", serif';g.fillStyle='#7d7366';g.fillText('Coffee with Jimmy – deep dives into the news, in English.',W/2,860);
   const s=Math.floor(560/(n+8)),q=(W-s*(n+8))/2,y0=930;g.fillStyle='#fff';g.fillRect(q,y0,s*(n+8),s*(n+8));g.fillStyle='#1f1a15';
   for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])g.fillRect(q+(x+4)*s,y0+(y+4)*s,s,s);
   g.fillStyle='#7d7366';g.font='500 36px "Instrument Sans", sans-serif';g.fillText('Scan with your camera · open in Chrome',W/2,y0+s*(n+8)+80);
