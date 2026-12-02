@@ -305,7 +305,7 @@ body.rt .stg{box-shadow:0 10px 24px rgba(43,40,37,.16);border-color:var(--line);
 .stg .jim{transition:transform .35s ease}
 .st-listen .jim{transform:rotate(1.5deg)}
 .st-think .jim{transform:rotate(-3deg)}
-.st-think .eyes{transform:translate(9px,-5px)}
+.st-think .eyes{transform:translate(2px,-3px)}
 .st-think .brows{transform:translateY(-5px)}
 .stg .lids{animation:vLid 3.4s infinite}
 .stg .mo{display:none}.stg .mo.on{display:inline}
@@ -447,7 +447,7 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
    <div class="stg st-idle" id="stg">
     <img class="bg ba" src="vc/bg-a.webp" alt=""><img class="bg bb" src="vc/bg-b.webp" alt="">
     <div class="jim"><img class="ja" src="vc/jim-a.webp" alt=""><img class="jb" src="vc/jim-b.webp" alt=""><svg class="face" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<g class="eyes"><ellipse cx="174" cy="194" rx="9" ry="13" fill="#1e1612"/><ellipse cx="226" cy="194" rx="9" ry="13" fill="#1e1612"/></g>
+<g class="whites"><ellipse cx="174" cy="194" rx="10.5" ry="12.5" fill="#fbf7ef"/><ellipse cx="226" cy="194" rx="10.5" ry="12.5" fill="#fbf7ef"/></g><g class="eyes"><circle cx="175" cy="196" r="6.8" fill="#5a3a26"/><circle cx="227" cy="196" r="6.8" fill="#5a3a26"/><circle cx="175" cy="196" r="3.3" fill="#1e1612"/><circle cx="227" cy="196" r="3.3" fill="#1e1612"/><circle cx="177.5" cy="193" r="1.8" fill="#fff"/><circle cx="229.5" cy="193" r="1.8" fill="#fff"/></g>
 <g class="lids"><rect x="162" y="180" width="24" height="28" rx="12" fill="#f2cba9"/><rect x="214" y="180" width="24" height="28" rx="12" fill="#f2cba9"/><path d="M164 196 h20 M216 196 h20" stroke="#1e1612" stroke-width="3" stroke-linecap="round"/></g>
 <g class="brows"><path d="M156 172 q16 -14 34 -6 q-16 0 -34 10z" fill="#6b4a32" stroke="#6b4a32" stroke-width="5" stroke-linejoin="round"/><path d="M210 166 q18 -8 34 6 q-18 -6 -34 0z" fill="#6b4a32" stroke="#6b4a32" stroke-width="5" stroke-linejoin="round"/></g>
 <g class="mo m0"><path d="M180 236 Q200 256 220 236 Q200 244 180 236Z" fill="#7a3a2c"/></g>
@@ -1340,7 +1340,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='102';
+const BUILD='103';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
