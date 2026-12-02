@@ -146,12 +146,17 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 .wkcard{--onair:#e2622e;display:block;width:100%;text-align:left;margin:44px 0 22px;padding:18px 140px 18px 18px;border-radius:20px;background:#fffaf1;border:1px solid var(--line);color:var(--ink);cursor:pointer;position:relative;font:inherit;box-shadow:0 6px 16px rgba(43,40,37,.07);min-height:104px}
 .wkjim{position:absolute;right:4px;bottom:0;height:192px;width:auto;pointer-events:none;filter:drop-shadow(-3px 3px 4px rgba(43,40,37,.22));border-bottom-right-radius:20px}
 .wkbody{display:flex;flex-direction:column;gap:2px;min-width:0}.wkbody .lab{margin:0}.wkbody b{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.1}.wksub{font-size:13.5px;color:var(--mute);line-height:1.35}
-.oas{display:flex;gap:12px;margin-top:12px;padding-left:4px}.shelf{display:block;height:7px;margin:-3px 0 8px;border-radius:4px;background:#b08a66;box-shadow:0 2px 0 rgba(90,60,30,.18)}.wkcard.wkdone .shelf{background:rgba(251,247,239,.55)}.mug{width:50px;height:50px;transform:rotate(var(--r))}.mug svg{width:50px;height:50px;overflow:visible}
+.oas{display:flex;gap:12px;margin-top:12px;padding-left:4px}.wkcard.wkdone{background:linear-gradient(160deg,#fffaf1 55%,#e6f2f8);border-color:#bcdcec;box-shadow:0 8px 22px rgba(74,163,204,.22)}.wkcard.wkdone .mug.on .stm{stroke:#4aa3cc}
+.wkstamp{position:absolute;left:176px;top:58px;width:58px;height:58px;border-radius:50%;border:2.5px solid #4aa3cc;color:#4aa3cc;display:grid;place-items:center;text-align:center;font-size:9px;font-weight:800;letter-spacing:.08em;line-height:1.15;transform:rotate(-14deg);background:rgba(255,250,241,.7);box-shadow:inset 0 0 0 3px rgba(255,250,241,.9),inset 0 0 0 4.5px #4aa3cc;animation:stampin .5s cubic-bezier(.3,1.6,.5,1) .3s both;z-index:1}
+.wkstamp b{display:block;font-size:17px;font-family:var(--serif);font-weight:400;letter-spacing:0}
+@keyframes stampin{0%{transform:rotate(-14deg) scale(1.8);opacity:0}100%{transform:rotate(-14deg) scale(1);opacity:1}}
+.bonus{display:flex;align-items:flex-end;gap:4px;margin-left:6px;padding-left:10px;border-left:1.5px dashed #d3c6b0}.bonus .mug{width:30px;height:30px}.bonus .mug svg{width:30px;height:30px}.bonus small{font-size:11px;font-weight:700;color:#4aa3cc;margin-left:2px}
+.shelf{display:block;height:7px;margin:-3px 0 8px;border-radius:4px;background:#b08a66;box-shadow:0 2px 0 rgba(90,60,30,.18)}.mug{width:50px;height:50px;transform:rotate(var(--r))}.mug svg{width:50px;height:50px;overflow:visible}
 .mug .cup,.mug .hdl{fill:none;stroke:#cdbfa8;stroke-width:1.8;stroke-dasharray:3 2.6;stroke-linejoin:round}.mug .stm{fill:none;stroke:transparent;stroke-width:1.6;stroke-linecap:round}
 .mug.on .cup{fill:#4aa3cc;stroke:#4aa3cc;stroke-dasharray:none}.mug.on .hdl{stroke:#4aa3cc;stroke-dasharray:none;stroke-width:3}.mug.on svg{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(1px 2px 2px rgba(30,70,95,.35))}.mug.on .stm{stroke:#b9ab95;animation:steam 2.4s ease-in-out infinite}
 @keyframes steam{0%,100%{opacity:.35;transform:translateY(1px)}50%{opacity:1;transform:translateY(-1px)}}
-.wkcard.wkdone{background:#4aa3cc;border-color:#4aa3cc;color:#fbf7ef;box-shadow:0 8px 20px rgba(30,70,95,.25)}.wkcard.wkdone .lab{color:#fbf7ef;opacity:.85}.wkcard.wkdone .wksub{color:rgba(251,247,239,.88)}
-.wkcard.wkdone .mug.on .cup{fill:#fbf7ef;stroke:#fbf7ef}.wkcard.wkdone .mug.on .hdl{stroke:#fbf7ef}.wkcard.wkdone .mug.on .stm{stroke:rgba(251,247,239,.8)}.wkcard.wkdone .mug.on svg{filter:drop-shadow(1.5px 0 0 #2f7fa6) drop-shadow(-1.5px 0 0 #2f7fa6) drop-shadow(0 -1.5px 0 #2f7fa6) drop-shadow(0 1.5px 0 #2f7fa6) drop-shadow(1px 2px 2px rgba(0,0,0,.25))}
+
+
 .ob-hero{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin:8px 0 18px}.ob-hero .ob-av{width:120px;height:120px;border-radius:50%;background:none;box-shadow:0 8px 20px rgba(43,40,37,.15)}.ob-hero .ob-av img{width:100%;height:100%;display:block}#onb .ob-h{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.05;margin:0 0 10px}#onb .ob-p{font-size:17px;line-height:1.5;color:var(--ink)}
 .ob-av{width:96px;height:96px;border-radius:50%;overflow:hidden;background:#24164a}.ob-av svg{width:100%;height:100%;display:block}
 .ob-opts{display:grid;gap:10px}
@@ -1402,10 +1407,12 @@ function openSeason(){const n=st.shows||0,season=Math.floor(Math.max(0,n-1)/SEAS
  $('#season').hidden=false}
 $('#wkCard').onclick=openSeason;$('#seasonX').onclick=()=>$('#season').hidden=true;$('#season').onclick=e=>{if(e.target.id==='season')$('#season').hidden=true};
 $('#obAgain2').onclick=()=>{document.querySelector('.tabs [data-v="home"]').click();setTimeout(obOpen,300)};
+const MUGSVG='<svg viewBox="0 0 40 40" aria-hidden="true"><path class="stm" d="M14 9c-2-2 2-3 0-5M20 9c-2-2 2-3 0-5M26 9c-2-2 2-3 0-5"/><path class="cup" d="M8 13h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/><path class="hdl" d="M32 16h2.5a4.5 4.5 0 0 1 0 9H32"/></svg>';
 function wkCardRender(w){const done=w>=WEEK_GOAL;
  const marks=Array.from({length:WEEK_GOAL},(_,k)=>`<i class="mug ${k<w?'on':''}" style="--r:${[-4,3,-2][k]}deg"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="stm" d="M14 9c-2-2 2-3 0-5M20 9c-2-2 2-3 0-5M26 9c-2-2 2-3 0-5"/><path class="cup" d="M8 13h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/><path class="hdl" d="M32 16h2.5a4.5 4.5 0 0 1 0 9H32"/></svg></i>`).join('');
+ const extra=Math.max(0,w-WEEK_GOAL),bonus=extra?`<span class="bonus" aria-label="${extra} bonus">${Array.from({length:Math.min(extra,2)},()=>`<i class="mug on">${MUGSVG}</i>`).join('')}${extra>2?`<small>+${extra-2}</small>`:''}</span>`:'';
  $('#wkCard').classList.toggle('wkdone',done);
- $('#wkCard').innerHTML=`<span class="wkbody"><small class="lab">Coffee with Jimmy</small><b>${done?'Goal reached!':'Your weekly goal'}</b><span class="oas">${marks}</span><span class="shelf"></span><span class="wksub">${done?(w>WEEK_GOAL?'+'+(w-WEEK_GOAL)+' bonus coffee – impressive.':'3 of 3 · see you next week'):w?w+' of '+WEEK_GOAL+' coffees · '+(WEEK_GOAL-w)+' to go':'One talk = one coffee'}</span></span><img class="wkjim" src="vc/peek.png" alt="">`}
+ $('#wkCard').innerHTML=`<span class="wkbody"><small class="lab">Coffee with Jimmy</small><b>${done?'Goal reached!':'Your weekly goal'}</b>${done?'<span class="wkstamp" aria-hidden="true"><span><b>✓</b>WEEK<br>DONE</span></span>':''}<span class="oas">${marks}</span><span class="shelf"></span><span class="wksub">${done?(w>WEEK_GOAL?w+' coffees · +'+(w-WEEK_GOAL)+' bonus!':'3 of 3 · see you next week'):w?w+' of '+WEEK_GOAL+' coffees · '+(WEEK_GOAL-w)+' to go':'One talk = one coffee'}</span></span><img class="wkjim" src="vc/peek.png" alt="">`}
 function renderStats(){
  const w=((st.wk||{})[weekKey()]||{}).shows||0,ws=weekStreak(),p=Math.min(1,w/WEEK_GOAL);
  {const S=$('#stStreak');if(S){S.textContent=ws.n;$('#stShows').textContent=st.shows;$('#stPhr').textContent=st.saved.length}}
@@ -1417,7 +1424,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='124';
+const BUILD='125';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
