@@ -150,14 +150,12 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 .wkconf{position:absolute;left:140px;top:6px;width:220px;height:70px;z-index:2}.wkconf i{position:absolute;width:9px;height:13px;border-radius:2px;box-shadow:1px 1px 1px rgba(0,0,0,.15);animation:cpop .6s cubic-bezier(.3,1.6,.5,1) both}
 .wkconf i:nth-child(2){animation-delay:.08s}.wkconf i:nth-child(3){animation-delay:.16s}.wkconf i:nth-child(4){animation-delay:.24s}.wkconf i:nth-child(5){animation-delay:.32s}
 @keyframes cpop{0%{opacity:0;translate:0 14px}100%{opacity:1;translate:0 0}}
-.mug .sh,.mug .band,.mug .rim{display:none}.mug.on .sh{display:block;fill:#2c7aa3;opacity:.9}.mug.on .band{display:block;fill:#f3ead9;opacity:.9}.mug.on .rim{display:block;fill:#7fc0de}
-.cupdesk .mug.on .sh{fill:#c9bca6}.cupdesk .mug.on .band{fill:#4aa3cc;opacity:.85}.cupdesk .mug.on .rim{fill:#fff}
 .oas{display:flex;gap:12px;margin:10px 0 6px;padding-left:4px}.wkcard.wkdone{background:linear-gradient(160deg,#fffaf1 55%,#e6f2f8);border-color:#bcdcec;box-shadow:0 8px 22px rgba(74,163,204,.22)}
 .bonus{display:flex;align-items:flex-end;gap:4px;margin-left:6px;padding-left:10px;border-left:1.5px dashed #d3c6b0}.bonus .mug{width:30px;height:30px}.bonus .mug svg{width:30px;height:30px}.bonus small{font-size:11px;font-weight:700;color:#4aa3cc;margin-left:2px}
 .mug{width:50px;height:50px;transform:rotate(var(--r))}.mug svg{width:50px;height:50px;overflow:visible}
-.mug .cup,.mug .hdl{fill:none;stroke:#cdbfa8;stroke-width:1.8;stroke-dasharray:3 2.6;stroke-linejoin:round}.mug .stm{fill:none;stroke:transparent;stroke-width:1.6;stroke-linecap:round}
-.mug.on .cup{fill:#4aa3cc;stroke:#4aa3cc;stroke-dasharray:none}.mug.on .hdl{stroke:#4aa3cc;stroke-dasharray:none;stroke-width:3}.mug.on svg{filter:drop-shadow(0 1px 1px rgba(30,60,80,.25))}.mug.on .stm{stroke:#c4b49c;animation:steam 2.4s ease-in-out infinite}
-@keyframes steam{0%,100%{opacity:.35;transform:translateY(1px)}50%{opacity:1;transform:translateY(-1px)}}
+.mug .cup,.mug .hdl{fill:none;stroke:#cdbfa8;stroke-width:1.8;stroke-dasharray:3 2.6;stroke-linejoin:round}.mug .stm,.mug .shd{display:none}
+.mug.on .cup{fill:#4aa3cc;stroke:none}.mug.on .hdl{fill:none;stroke:#3b8db5;stroke-width:3.4;stroke-dasharray:none}.mug.on .shd{display:block;fill:rgba(43,40,37,.16)}.mug.on .stm{display:block;fill:#efe6d6;stroke:#e0d4c0;stroke-width:.6;animation:steam 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}.mug.on .stm+.stm{animation-delay:1.1s}
+@keyframes steam{0%,100%{opacity:.55;transform:translateY(1px) scaleY(.92)}50%{opacity:1;transform:translateY(-1.5px) scaleY(1.05)}}
 
 
 .ob-hero{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin:8px 0 18px}.ob-hero .ob-av{width:120px;height:120px;border-radius:50%;background:none;box-shadow:0 8px 20px rgba(43,40,37,.15)}.ob-hero .ob-av img{width:100%;height:100%;display:block}#onb .ob-h{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.05;margin:0 0 10px}#onb .ob-p{font-size:17px;line-height:1.5;color:var(--ink)}
@@ -366,7 +364,7 @@ body.rt .callbar{display:flex;position:fixed;left:0;right:0;bottom:calc(22px + e
 .st-listen .me{box-shadow:0 0 0 calc(3px + var(--lv)*3px) #fff,0 4px 12px rgba(0,0,0,.25)}
 .dbx input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fffaf1}.dbx .link{background:none;border:0;text-decoration:underline;color:var(--mute)}
 .cupland{margin:6px 0 16px}.cupdesk{position:relative;height:84px;border-radius:16px;background:#4aa3cc;overflow:hidden}.cupdesk::after{content:'';position:absolute;left:0;right:0;bottom:0;height:24px;background:#8a5e3c;box-shadow:0 -3px 6px rgba(0,0,0,.15)}
-.cupdesk .oas{position:absolute;left:18px;bottom:20px;z-index:1;margin:0;gap:14px}.cupdesk .mug .cup,.cupdesk .mug .hdl{stroke:rgba(255,255,255,.55)}.cupdesk .mug.on .cup{fill:#fbf7ef;stroke:#fbf7ef}.cupdesk .mug.on .hdl{stroke:#fbf7ef}.cupdesk .mug.on .stm{stroke:rgba(255,255,255,.85)}
+.cupdesk .oas{position:absolute;left:18px;bottom:20px;z-index:1;margin:0;gap:14px}.cupdesk .mug .cup,.cupdesk .mug .hdl{stroke:rgba(255,255,255,.55)}.cupdesk .mug.on .cup{fill:#fbf7ef}.cupdesk .mug.on .hdl{stroke:#e8dfcf}.cupdesk .mug.on .stm{fill:#fbf7ef;stroke:none;opacity:.9}
 .cupdesk .mug.xb{width:38px;height:38px}.cupdesk .mug.xb svg{width:38px;height:38px}
 .mug.drop{animation:cupdrop .9s cubic-bezier(.3,1.5,.5,1) .5s both}@keyframes cupdrop{0%{transform:translateY(-90px) rotate(-25deg);opacity:0}60%{opacity:1}100%{transform:rotate(var(--r));opacity:1}}
 .cupt{margin:8px 2px 0;font-size:15px;color:var(--mute)}.cupt b{color:var(--ink)}
@@ -1421,9 +1419,9 @@ function openSeason(){const n=st.shows||0,season=Math.floor(Math.max(0,n-1)/SEAS
  $('#season').hidden=false}
 $('#wkCard').onclick=openSeason;$('#seasonX').onclick=()=>$('#season').hidden=true;$('#season').onclick=e=>{if(e.target.id==='season')$('#season').hidden=true};
 $('#obAgain2').onclick=()=>{document.querySelector('.tabs [data-v="home"]').click();setTimeout(obOpen,300)};
-const MUGSVG='<svg viewBox="0 0 40 40" aria-hidden="true"><path class="stm" d="M14 9c-2-2 2-3 0-5M20 9c-2-2 2-3 0-5M26 9c-2-2 2-3 0-5"/><path class="sh" d="M9.5 15h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/><path class="cup" d="M8 13h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/><path class="band" d="M8 18.5h24v3.5H8z"/><path class="rim" d="M8 13h24v2.2H8z"/><path class="hdl" d="M32 16h2.5a4.5 4.5 0 0 1 0 9H32"/></svg>';
+const MUGSVG='<svg viewBox="0 0 40 40" aria-hidden="true"><path class="stm" d="M15.5 10.5c-2.6-1.8-.6-3.6.6-5.1c1-1.3.4-2.6-.4-3.4c3 .6 3.9 3 2.4 5c-1 1.3-1.2 2.4.1 3.5z"/><path class="stm" d="M22.5 10.5c-2.6-1.8-.6-3.6.6-5.1c1-1.3.4-2.6-.4-3.4c3 .6 3.9 3 2.4 5c-1 1.3-1.2 2.4.1 3.5z"/><ellipse class="shd" cx="20" cy="36.5" rx="12" ry="2.2"/><path class="hdl" d="M31 16.5h2.5a4.5 4.5 0 0 1 0 9H31"/><path class="cup" d="M8 13h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/></svg>';
 function wkCardRender(w){const done=w>=WEEK_GOAL;
- const marks=Array.from({length:WEEK_GOAL},(_,k)=>`<i class="mug ${k<w?'on':''}" style="--r:${[-4,3,-2][k]}deg"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="stm" d="M14 9c-2-2 2-3 0-5M20 9c-2-2 2-3 0-5M26 9c-2-2 2-3 0-5"/><path class="sh" d="M9.5 15h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/><path class="cup" d="M8 13h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/><path class="band" d="M8 18.5h24v3.5H8z"/><path class="rim" d="M8 13h24v2.2H8z"/><path class="hdl" d="M32 16h2.5a4.5 4.5 0 0 1 0 9H32"/></svg></i>`).join('');
+ const marks=Array.from({length:WEEK_GOAL},(_,k)=>`<i class="mug ${k<w?'on':''}" style="--r:${[-4,3,-2][k]}deg"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="stm" d="M15.5 10.5c-2.6-1.8-.6-3.6.6-5.1c1-1.3.4-2.6-.4-3.4c3 .6 3.9 3 2.4 5c-1 1.3-1.2 2.4.1 3.5z"/><path class="stm" d="M22.5 10.5c-2.6-1.8-.6-3.6.6-5.1c1-1.3.4-2.6-.4-3.4c3 .6 3.9 3 2.4 5c-1 1.3-1.2 2.4.1 3.5z"/><ellipse class="shd" cx="20" cy="36.5" rx="12" ry="2.2"/><path class="hdl" d="M31 16.5h2.5a4.5 4.5 0 0 1 0 9H31"/><path class="cup" d="M8 13h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/></svg></i>`).join('');
  const extra=Math.max(0,w-WEEK_GOAL),bonus=extra?`<span class="bonus" aria-label="${extra} bonus">${Array.from({length:Math.min(extra,2)},()=>`<i class="mug on">${MUGSVG}</i>`).join('')}${extra>2?`<small>+${extra-2}</small>`:''}</span>`:'';
  $('#wkCard').classList.toggle('wkdone',done);
  const extraTxt=extra?w+' coffees this week – '+extra+' more than your goal!':'';
@@ -1440,7 +1438,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='129';
+const BUILD='130';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
