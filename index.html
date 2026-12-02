@@ -339,7 +339,7 @@ body.rt .callbar{display:flex;position:fixed;left:0;right:0;bottom:calc(22px + e
 .dbx input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fffaf1}.dbx .link{background:none;border:0;text-decoration:underline;color:var(--mute)}
 .gring{width:20px;height:20px;transform:rotate(-90deg)}.gring circle{fill:none;stroke-width:2.6}.gbg{stroke:var(--line)}.gfg{stroke:var(--ink);stroke-dasharray:50.27;stroke-dashoffset:50.27;stroke-linecap:round;transition:stroke-dashoffset .9s linear}
 .gok{fill:none;stroke:var(--bg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:none;transform:rotate(90deg);transform-origin:10px 10px}.ctime.done .gfg{fill:var(--ink)}.ctime.done .gok{display:block}
-body.rt #end,body.rt #viewBtn{display:none}body.rt .chathead{justify-content:flex-start;gap:10px}
+#viewBtn{display:none!important}body.rt #end{display:none}body.rt .chathead{justify-content:flex-start;gap:10px}
 .ggoal{font-size:12px;color:var(--mute);font-weight:500}.ctime.done .ggoal{display:none}
 .ctime{display:none;font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}body.rt .ctime{display:inline-flex;align-items:center;gap:6px}
 .cb{width:56px;height:56px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:#fffaf1;color:var(--ink);display:grid;place-items:center;font-size:14px;font-weight:700}
@@ -1042,7 +1042,7 @@ SHOW PLAN: 1) Ask ONE easy listening question (one at a time; if he's unsure, gi
 
 /* ===== video call view (beta): Jimmy on stage, states from voice/mic/busy ===== */
 const VC={timer:null,mouthT:0,lastText:'',
- on(){return cfg.view!=='chat'},
+ on(){return !inClaude()},
  apply(){document.body.classList.toggle('vcall',this.on());$('#stage').hidden=!this.on();$('#viewBtn').textContent=this.on()?'Chat':'Video';
   $('#ccBtn').setAttribute('aria-pressed',!!cfg.cc);$('#subs').hidden=!cfg.cc;
   clearInterval(this.timer);if(this.on())this.timer=setInterval(()=>this.tick(),150);this.tick()},
@@ -1194,8 +1194,9 @@ function startShow(t,g,opener,mode){
  topic=t;gist=g;hist=[];sessFix=[];RT.secs=0;$('#chat').innerHTML='';VC.lastText='';$('#subs').textContent='';$('#lower').hidden=true;document.body.classList.remove('trans');$('#trBtn').setAttribute('aria-pressed',false);VC.apply();
  document.body.classList.add('talking');$('#home').hidden=true;$('#summary').hidden=true;$('#talk').hidden=false;$('#talkTopic').textContent='Episode '+((st.shows||0)+1)+' · '+t;scrollTo(0,0);
  const lastDay=st.days.slice().sort().pop(),away=lastDay&&lastDay!==today()&&(new Date(today())-new Date(lastDay))/864e5>=7;
- if(VC.on()&&!inClaude()&&cfg.kO){goLive(mode,opener,away).then(ok=>{if(!ok)startShowChat(opener,mode,away)});return}
- startShowChat(opener,mode,away)}
+ if(inClaude()){startShowChat(opener,mode,away);return}
+ if(!cfg.kO){$('#end').click();toast('Add your OpenAI key under Profile first.');const p=document.querySelector('.tabs [data-v="me"]');if(p)p.click();return}
+ goLive(mode,opener,away).then(ok=>{if(!ok){hist=[];$('#end').click();toast('Jimmy could not be reached – please try again.')}});return}
 function startShowChat(opener,mode,away){
  if(opener&&away){const o='Welcome back! I saved your seat. '+opener;hist.push({r:'host',t:o});hostBubble(o);speak(o)}
  else if(opener){const G=['Goooood evening!!!','Goooood evening, everybody!','Hey hey hey, look who\'s here!','Look who\'s back!','Welcome back to the show!','Oh, there you are!'];const hr=new Date().getHours(),g0=hr<12?'Goooood morning!!!':hr<17?'Goooood afternoon!!!':G[Math.floor(Math.random()*G.length)];const o=`${Math.random()<.5?g0:G[Math.floor(Math.random()*G.length)].replace('Goooood evening',hr<17?(hr<12?'Goooood morning':'Goooood afternoon'):'Goooood evening')} ${opener}`;hist.push({r:'host',t:o});hostBubble(o);speak(o)}
@@ -1344,7 +1345,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='108';
+const BUILD='109';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
