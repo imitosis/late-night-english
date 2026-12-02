@@ -147,8 +147,8 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 .wkjim{position:absolute;right:4px;bottom:0;height:192px;width:auto;pointer-events:none;filter:drop-shadow(-3px 3px 4px rgba(43,40,37,.22));border-bottom-right-radius:20px}
 .wkbody{display:flex;flex-direction:column;gap:2px;min-width:0}.wkbody .lab{margin:0}.wkbody b{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.1}.wksub{font-size:13.5px;color:var(--mute);line-height:1.35}
 .wkjim{z-index:2}.wkjim.yay{animation:yay .7s cubic-bezier(.3,1.6,.5,1) .2s both;transform-origin:50% 100%}@keyframes yay{0%{transform:translateY(14px) scale(.96)}60%{transform:translateY(-6px)}100%{transform:none}}.wkcard .wkbody{position:relative;z-index:3}
-.wkcard{isolation:isolate}.wkconf{position:absolute;inset:0;z-index:1;pointer-events:none}.wkconf i{position:absolute;width:9px;height:13px;border-radius:2px;box-shadow:1px 1px 1px rgba(0,0,0,.15)}#cele .wkconf i{animation:cpop .6s cubic-bezier(.3,1.6,.5,1) both}
-#cele .wkconf i:nth-child(2){animation-delay:.08s}.wkconf i:nth-child(3){animation-delay:.16s}.wkconf i:nth-child(4){animation-delay:.24s}.wkconf i:nth-child(5){animation-delay:.32s}
+.wkcard{isolation:isolate}.wkconf{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:visible}.wkconf i{position:absolute;right:62px;top:56px;width:9px;height:13px;border-radius:2px;box-shadow:1px 1px 1px rgba(0,0,0,.15);opacity:0;animation:wkburst 1.5s cubic-bezier(.2,.7,.3,1) both}@keyframes wkburst{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.6)}15%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(var(--tx),var(--ty)) rotate(var(--rr)) scale(1)}}
+.wkconf i:nth-child(3){animation-delay:.16s}.wkconf i:nth-child(4){animation-delay:.24s}.wkconf i:nth-child(5){animation-delay:.32s}
 @keyframes cpop{0%{opacity:0;translate:0 14px}100%{opacity:1;translate:0 0}}
 .oas{display:flex;gap:12px;margin:10px 0 6px;padding-left:4px}.wkcard.wkdone{background:linear-gradient(160deg,#fffaf1 55%,#e6f2f8);border-color:#bcdcec;box-shadow:0 8px 22px rgba(74,163,204,.22)}
 .bonus{display:flex;align-items:flex-end;gap:4px;margin-left:6px;padding-left:10px;border-left:1.5px dashed #d3c6b0}.bonus .mug{width:30px;height:30px}.bonus .mug svg{width:30px;height:30px}.bonus small{font-size:11px;font-weight:700;color:#4aa3cc;margin-left:2px}
@@ -1436,13 +1436,13 @@ function coffeeCardHTML(n,fresh){const card=Math.floor(Math.max(0,n-1)/SEASON)+1
  <p class="cchint">${ep===SEASON?'Card full – Jimmy celebrates with you, and your next coffee starts a fresh card.':`Every talk earns a stamp. ${SEASON} stamps fill the card – then Jimmy celebrates with you and you get a fresh one.`}</p></div>`}
 function wkCardHTML(w,drop,head,sub){const done=w>=WEEK_GOAL,extra=Math.max(0,w-WEEK_GOAL);
  const marks=Array.from({length:WEEK_GOAL},(_,k)=>`<i class="mug ${k<w?'on':''} ${drop&&k===Math.min(w,WEEK_GOAL)-1?'drop':''}" style="--r:${[-4,3,-2][k]}deg">${MUGSVG}</i>`).join('');
- const conf='';
+ let conf='';if(done&&!head&&!window._wkBurst){window._wkBurst=1;conf='<span class="wkconf" aria-hidden="true">'+[[-150,-40,-20,'#4aa3cc'],[-120,-80,25,'#b08a66'],[-60,-95,-35,'#d8b47a'],[0,-100,15,'#4aa3cc'],[50,-70,40,'#e9a58c'],[70,-20,-15,'#d8b47a'],[-140,20,30,'#e9a58c'],[60,40,-25,'#b08a66'],[-95,-15,50,'#4aa3cc']].map(([x,y,r,c],i)=>`<i style="--tx:${x}px;--ty:${y}px;--rr:${r*4}deg;background:${c};animation-delay:${(i%4)*.05+.35}s"></i>`).join('')+'</span>'}
  const st2=done?(extra?w+' coffees this week – '+extra+' more than your goal!':'3 of 3 – see you next week'):w?w+' of '+WEEK_GOAL+' coffees · '+(WEEK_GOAL-w)+' to go':'One talk = one coffee';
  return `${conf}<span class="wkbody"><small class="lab">Coffee with Jimmy</small><b>${head||(done?'Goal reached!':'Your weekly goal')}</b><span class="oas">${marks}</span><span class="wksub">${sub||st2}</span></span><img class="wkjim ${done?'yay':''}" src="vc/peek${done?2:w?1:0}.png" alt="">`}
 function wkCardRender(w){$('#wkCard').classList.toggle('wkdone',w>=WEEK_GOAL);$('#wkCard').innerHTML=wkCardHTML(w)}
 /* celebration screen after every coffee, before the summary */
 function celeReady(){const b=$('#celeGo');if(b){b.disabled=false;b.textContent='See what you said'}}
-function celebrate(w,ms,wait){const d=document.createElement('div');d.id='cele';d.setAttribute('role','dialog');d.setAttribute('aria-label','New coffee');
+function celebrate(w,ms,wait){window._wkBurst=0;const d=document.createElement('div');d.id='cele';d.setAttribute('role','dialog');d.setAttribute('aria-label','New coffee');
  d.innerHTML=`<div class="celin"><small class="lab">Coffee No. ${st.shows}</small><h2 class="ob-h">${ms?ms[0]:'+1 coffee!'}</h2><p class="ob-p">${ms?ms[1]:'Nice talk. Your cup is on the table.'}</p>
   <div class="wkcard cele ${w>=WEEK_GOAL?'wkdone':''}">${wkCardHTML(w,true)}</div>${coffeeCardHTML(st.shows,true)}<button class="pri big" id="celeGo" style="margin-top:18px" ${wait?'disabled':''}>${wait?'<span class="spin"></span> Jimmy is writing your notes …':'See what you said'}</button></div>`;
  document.body.append(d);setTimeout(()=>confetti(d),900);$('#celeGo').onclick=()=>{d.classList.add('out');setTimeout(()=>d.remove(),250)}}
@@ -1457,7 +1457,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='140';
+const BUILD='141';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
