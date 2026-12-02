@@ -369,7 +369,7 @@ body.rt .callbar{display:flex;position:fixed;left:0;right:0;bottom:calc(22px + e
 .mug.drop{animation:cupdrop .9s cubic-bezier(.3,1.5,.5,1) .5s both}@keyframes cupdrop{0%{transform:translateY(-90px) rotate(-25deg);opacity:0}60%{opacity:1}100%{transform:rotate(var(--r));opacity:1}}
 .cupt{margin:8px 2px 0;font-size:15px;color:var(--mute)}.cupt b{color:var(--ink)}
 .celin{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:6px}#cele{position:fixed;inset:0;z-index:45;background:var(--bg);padding:calc(48px + env(safe-area-inset-top)) 20px 30px;overflow:auto;animation:shin .35s ease both}#cele.out{opacity:0;transition:opacity .25s}
-#cele .ob-h{font-size:46px;margin:2px 0 0}#cele .wkcard{margin:56px 0 26px;cursor:default}#cele .lab{margin:0}
+#cele .ob-h{font-size:46px;margin:2px 0 0}#cele .wkcard{margin:52px 0 16px;cursor:default}#cele .lab{margin:0}
 .ccard{background:#fbf3e4;border:1.5px solid #e4d5bb;border-radius:16px;padding:14px 14px 12px;box-shadow:0 2px 0 #eadcc4, 0 8px 16px rgba(43,40,37,.08);position:relative}
 .ccard::before{content:'';position:absolute;inset:6px;border:1px dashed #e0cfb2;border-radius:11px;pointer-events:none}
 .cchead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;position:relative}.cct{font-family:var(--serif);font-size:22px}.ccn{font-weight:700;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -1410,7 +1410,7 @@ function gamiFor(n,wkBefore){
  const seg=Array.from({length:SEASON},(_,i)=>`<i class="${i<ep-1?'on':i===ep-1?'new':''}"></i>`).join('');
  const dots=Array.from({length:WEEK_GOAL},(_,i)=>`<i class="${i<wkBefore?'on':i===wkBefore?'new':''}"></i>`).join('');
  const html=`<div class="card gami">
- ${coffeeCardHTML(n,true)}
+ 
  ${share!=null?`<div class="grow tshh"><small class="lab">Talk time</small><span class="gnum">You ${share}% · Jimmy ${100-share}%</span></div>
  <div class="tsh"><div class="bar"><b style="--w:${share}%"></b></div><p class="hint">${share>=60?'Great – you did most of the talking.':share>=45?'Nice balance. Next time try to talk a bit more.':'Jimmy talked a lot today – next time, answer with a bit more detail.'}</p></div>`:''}
 
@@ -1440,7 +1440,7 @@ function wkCardRender(w){$('#wkCard').classList.toggle('wkdone',w>=WEEK_GOAL);$(
 /* celebration screen after every coffee, before the summary */
 function celebrate(w,ms){const d=document.createElement('div');d.id='cele';d.setAttribute('role','dialog');d.setAttribute('aria-label','New coffee');
  d.innerHTML=`<div class="celin"><small class="lab">Coffee No. ${st.shows}</small><h2 class="ob-h">${ms?ms[0]:'+1 coffee!'}</h2><p class="ob-p">${ms?ms[1]:'Nice talk. Your cup is on the table.'}</p>
-  <div class="wkcard cele ${w>=WEEK_GOAL?'wkdone':''}">${wkCardHTML(w,true)}</div><button class="pri big" id="celeGo">See what you said</button></div>`;
+  <div class="wkcard cele ${w>=WEEK_GOAL?'wkdone':''}">${wkCardHTML(w,true)}</div>${coffeeCardHTML(st.shows,true)}<button class="pri big" id="celeGo" style="margin-top:18px">See what you said</button></div>`;
  document.body.append(d);setTimeout(()=>confetti(d),900);$('#celeGo').onclick=()=>{d.classList.add('out');setTimeout(()=>d.remove(),250)}}
 function renderStats(){
  const w=((st.wk||{})[weekKey()]||{}).shows||0,ws=weekStreak(),p=Math.min(1,w/WEEK_GOAL);
@@ -1453,7 +1453,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='135';
+const BUILD='136';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
