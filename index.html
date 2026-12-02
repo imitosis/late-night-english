@@ -336,6 +336,7 @@ body.rt .callbar{display:flex;position:fixed;left:0;right:0;bottom:calc(22px + e
 .backb{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:#fffaf1;color:var(--ink);display:grid;place-items:center;flex:none;margin-right:4px}.backb svg{width:20px;height:20px}
 .stg::before{content:'';position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 calc(3px + var(--a,0)*3px) rgba(255,255,255,.9);opacity:0;transition:opacity .2s;pointer-events:none;z-index:2}.st-speak::before{opacity:1}
 .st-listen .me{box-shadow:0 0 0 calc(3px + var(--lv)*3px) #fff,0 4px 12px rgba(0,0,0,.25)}
+.dbx input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fffaf1}.dbx .link{background:none;border:0;text-decoration:underline;color:var(--mute)}
 .gring{width:20px;height:20px;transform:rotate(-90deg)}.gring circle{fill:none;stroke-width:2.6}.gbg{stroke:var(--line)}.gfg{stroke:var(--ink);stroke-dasharray:50.27;stroke-dashoffset:50.27;stroke-linecap:round;transition:stroke-dashoffset .9s linear}
 .gok{fill:none;stroke:var(--bg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:none;transform:rotate(90deg);transform-origin:10px 10px}.ctime.done .gfg{fill:var(--ink)}.ctime.done .gok{display:block}
 body.rt #end,body.rt #viewBtn{display:none}body.rt .chathead{justify-content:flex-start;gap:10px}
@@ -521,7 +522,10 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
    <p class="hint" id="setMsg"></p>
   </div>
  <div class="bk"><b>Backup</b><p class="hint" style="margin:2px 0 8px">Your progress lives only on this phone. Save a backup file now and then – it never includes your OpenAI key.</p>
-  <button id="bkOut">Save backup</button> <button id="bkIn">Restore backup</button><input type="file" id="bkFile" accept=".json,application/json" hidden><p class="hint" id="bkMsg"></p></div>
+  <div id="dbx" class="dbx"><div id="dbxOff"><button id="dbxGo" class="pri">Connect Dropbox</button><p class="hint" style="margin:6px 0 0">Automatic backup after every show. Only the app's own folder, never your key.</p>
+   <div id="dbxCode" hidden style="margin-top:10px"><p class="hint" style="margin:0 0 6px">Dropbox opened in a new tab: tap “Allow”, copy the code it shows and paste it here.</p><input id="dbxIn" placeholder="Paste the Dropbox code" autocomplete="off" style="width:100%"><button id="dbxOk" class="pri" style="margin-top:8px">Connect</button></div></div>
+  <div id="dbxOn" hidden><p style="margin:0 0 8px"><b>Dropbox backup is on.</b> <span class="hint" id="dbxLast"></span></p><button id="dbxNow">Back up now</button> <button id="dbxGet">Restore from Dropbox</button> <button id="dbxOut" class="link">Disconnect</button></div></div>
+  <details class="hint" style="margin-top:10px"><summary>Backup file instead</summary><button id="bkOut">Save backup</button> <button id="bkIn">Restore backup</button><input type="file" id="bkFile" accept=".json,application/json" hidden></details><p class="hint" id="bkMsg"></p></div>
  </details>
 </section>
 </main>
@@ -1235,7 +1239,7 @@ $('#end').onclick=async()=>{
  if(!hist.some(h=>h.r==='me')){document.body.classList.remove('talking');$('#talk').hidden=true;$('#home').hidden=false;return}
  busy=true;$('#end').textContent='One sec …';
  let r=null;try{r=await ai(`An Austrian learner finished a spoken English practice chat with a late-night host about "${topic}".\nTranscript:\n${transcript()}\n\nFormat: {"praise":"one encouraging, specific sentence in simple English","phrases":[{"said":"what the guest actually said, copied word for word from the transcript (short, max 12 words), or empty if this is a new phrase","en":"natural phrase for this kind of chat, ideally an improved version of something they tried to say","de":"German meaning"}],"fixes":[{"said":"the guest's exact words with a mistake, copied from the transcript, max 12 words","better":"corrected version"}],"next":"one concrete speaking task for outside the app, simple English, max 25 words"} with exactly 3 phrases and up to 4 fixes (only real mistakes; empty list if none). The transcript comes from speech recognition: ignore anything that could just be misheard (were/are, then/than, a/the, missing endings), and never count self-corrections (\"I think, I thought\") as mistakes – the last version counts.`)}catch(e){}
- busy=false;$('#end').textContent='End show';st.shows++;wkData(weekKey()).shows++;mark();unlocks(true);
+ busy=false;$('#end').textContent='End show';st.shows++;wkData(weekKey()).shows++;mark();unlocks(true);dbxSoon();
  document.body.classList.remove('talking');$('#talk').hidden=true;const s=$('#summary');s.hidden=false;window.scrollTo(0,0);
  const ps=(r&&r.phrases)||[];ps.forEach(p=>keep(p.en,p.de));
  const fx=[];const seen=new Set();for(const f of [...((r&&r.fixes)||[]),...sessFix]){const k=(f.better||'').toLowerCase().replace(/[^a-z ]/g,'');if(!f.better||seen.has(k))continue;seen.add(k);if(!f.said){const m=(r&&r.fixes||[]).find(x=>x.better&&x.better.toLowerCase()===f.better.toLowerCase());if(m)f.said=m.said}fx.push(f)}fx.splice(5);
@@ -1340,7 +1344,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='104';
+const BUILD='105';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -1359,6 +1363,39 @@ $('#bkIn').onclick=()=>$('#bkFile').click();
 $('#bkFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='late-night-english'||!d.data)throw 0;
  if(!confirm('Replace the progress on this phone with the backup from '+(d.at||'').slice(0,10)+'?'))return;
  const key=cfg.kO;for(const [k,v] of Object.entries(d.data)){if(k==='lne_cfg2'){v.kO=key}LS.set(k,v)}location.reload()}catch(x){$('#bkMsg').textContent='That file is not a Late Night English backup.'}};
+/* ---- Dropbox backup (PKCE, no secret; app folder only; key never leaves the phone) ---- */
+const DBX_KEY='kqyla7a7anps03u';
+const DBX={get s(){return LS.get('lne_dbx',null)},set s(v){v?LS.set('lne_dbx',v):localStorage.removeItem('lne_dbx')},
+ b64(a){return btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
+ async begin(){if(!DBX_KEY){toast('Dropbox is not set up yet.');return}const v=this.b64(crypto.getRandomValues(new Uint8Array(48)));sessionStorage.setItem('lne_dbx_v',v);LS.set('lne_dbx_v',v);
+  const c=this.b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+  window.open('https://www.dropbox.com/oauth2/authorize?'+new URLSearchParams({client_id:DBX_KEY,response_type:'code',code_challenge:c,code_challenge_method:'S256',token_access_type:'offline'}),'_blank');
+  $('#dbxCode').hidden=false;setTimeout(()=>$('#dbxIn').focus(),300)},
+ async finish(code){const v=LS.get('lne_dbx_v','');const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body:new URLSearchParams({code:code.trim(),grant_type:'authorization_code',code_verifier:v,client_id:DBX_KEY})});
+  const j=await r.json();if(!r.ok||!j.refresh_token)throw new Error(j.error_description||'code not accepted');localStorage.removeItem('lne_dbx_v');
+  this.s={rt:j.refresh_token,at:j.access_token,exp:Date.now()+(j.expires_in-60)*1000,last:null};
+  let remote=null;try{remote=await this.load()}catch(e){}
+  if(remote&&remote.data&&(remote.data.lne?.shows||0)>(st.shows||0)&&confirm('Found a Dropbox backup from '+(remote.at||'').slice(0,10)+' with '+(remote.data.lne?.shows||0)+' episodes. Restore it on this phone?'))return this.apply(remote);
+  await this.save(true)},
+ async token(){const s=this.s;if(!s)throw new Error('not connected');if(s.at&&Date.now()<s.exp)return s.at;
+  const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body:new URLSearchParams({grant_type:'refresh_token',refresh_token:s.rt,client_id:DBX_KEY})});const j=await r.json();
+  if(!r.ok){if(j.error==='invalid_grant'){this.s=null;dbxUI()}throw new Error('Dropbox: '+(j.error||r.status))}this.s=Object.assign(s,{at:j.access_token,exp:Date.now()+(j.expires_in-60)*1000});return j.access_token},
+ async save(loud){if(!this.s||!DBX_KEY)return;try{const t=await this.token();
+  const r=await fetch('https://content.dropboxapi.com/2/files/upload',{method:'POST',headers:{Authorization:'Bearer '+t,'Content-Type':'application/octet-stream','Dropbox-API-Arg':JSON.stringify({path:'/lne-backup.json',mode:'overwrite',mute:true})},body:JSON.stringify(backupData())});
+  if(!r.ok)throw new Error('upload '+r.status);this.s=Object.assign(this.s,{last:Date.now()});dbxUI();if(loud)toast('Backed up to Dropbox ✓')}catch(e){if(loud)toast('Dropbox backup failed – '+e.message)}},
+ async load(){const t=await this.token();const r=await fetch('https://content.dropboxapi.com/2/files/download',{method:'POST',headers:{Authorization:'Bearer '+t,'Dropbox-API-Arg':JSON.stringify({path:'/lne-backup.json'})}});
+  if(r.status===409)return null;if(!r.ok)throw new Error('download '+r.status);const d=JSON.parse(await r.text());return d.app==='late-night-english'?d:null},
+ apply(d){const key=cfg.kO;for(const [k,v] of Object.entries(d.data)){if(k==='lne_cfg2'){v.kO=key}LS.set(k,v)}toast('Restored from Dropbox ✓');setTimeout(()=>location.reload(),700)}};
+let _dbxT;function dbxSoon(){clearTimeout(_dbxT);_dbxT=setTimeout(()=>DBX.save(),4000)}
+function dbxUI(){const s=DBX.s;if(!$('#dbx'))return;$('#dbx').hidden=!DBX_KEY;$('#dbxOff').hidden=!!s;$('#dbxOn').hidden=!s;
+ if(s)$('#dbxLast').textContent=s.last?'Last backup: '+new Date(s.last).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'No backup yet.'}
+$('#dbxGo').onclick=()=>DBX.begin();
+$('#dbxOk').onclick=async()=>{const c=$('#dbxIn').value;if(!c.trim())return;$('#dbxOk').disabled=true;try{await DBX.finish(c);$('#dbxIn').value='';$('#dbxCode').hidden=true;dbxUI()}catch(e){toast('Dropbox: '+e.message)}$('#dbxOk').disabled=false};
+$('#dbxNow').onclick=()=>DBX.save(true);
+$('#dbxGet').onclick=async()=>{try{const d=await DBX.load();if(!d)return toast('No backup in Dropbox yet.');if(confirm('Replace the progress on this phone with the Dropbox backup from '+(d.at||'').slice(0,10)+'?'))DBX.apply(d)}catch(e){toast('Dropbox: '+e.message)}};
+$('#dbxOut').onclick=()=>{if(confirm('Stop backing up to Dropbox on this phone? The backup in Dropbox stays.')){DBX.s=null;dbxUI()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&DBX.s)DBX.save()});
+dbxUI();
 function toast(t){let d=$('#toast');if(!d){d=document.createElement('div');d.id='toast';d.setAttribute('role','status');document.body.append(d)}d.textContent=t;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove('on'),2600)}
 function diag(){$('#diag').textContent='Mode: '+(inClaude()?'test in Claude':'standalone')+' · Mic: '+(Mic.ok()?(Mic.useCloud()?'iPhone recording':'available'):'not available')+' · Voice: '+(C.tts?'Claude':Voice.useOA()?'OpenAI':'phone')+(!inClaude()?' · Key: '+(cfg.kO?'added':'missing'):'')}
 function rateLbl(){$('#rateV').textContent=Math.round($('#rate').value*100)+' %'}
