@@ -146,9 +146,9 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 .wkcard{--onair:#e2622e;display:block;width:100%;text-align:left;margin:44px 0 22px;padding:18px 140px 18px 18px;border-radius:20px;background:#fffaf1;border:1px solid var(--line);color:var(--ink);cursor:pointer;position:relative;font:inherit;box-shadow:0 6px 16px rgba(43,40,37,.07);min-height:104px}
 .wkjim{position:absolute;right:4px;bottom:0;height:192px;width:auto;pointer-events:none;filter:drop-shadow(-3px 3px 4px rgba(43,40,37,.22));border-bottom-right-radius:20px}
 .wkbody{display:flex;flex-direction:column;gap:2px;min-width:0}.wkbody .lab{margin:0}.wkbody b{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.1}.wksub{font-size:13.5px;color:var(--mute);line-height:1.35}
-.wkjim{z-index:1}.wkjim.yay{animation:yay .7s cubic-bezier(.3,1.6,.5,1) .2s both;transform-origin:50% 100%}@keyframes yay{0%{transform:translateY(14px) scale(.96)}60%{transform:translateY(-6px)}100%{transform:none}}.wkcard .wkbody{position:relative;z-index:3}
-.wkconf{position:absolute;inset:0;z-index:0;pointer-events:none}.wkconf i{position:absolute;width:9px;height:13px;border-radius:2px;box-shadow:1px 1px 1px rgba(0,0,0,.15);animation:cpop .6s cubic-bezier(.3,1.6,.5,1) both}
-.wkconf i:nth-child(2){animation-delay:.08s}.wkconf i:nth-child(3){animation-delay:.16s}.wkconf i:nth-child(4){animation-delay:.24s}.wkconf i:nth-child(5){animation-delay:.32s}
+.wkjim{z-index:2}.wkjim.yay{animation:yay .7s cubic-bezier(.3,1.6,.5,1) .2s both;transform-origin:50% 100%}@keyframes yay{0%{transform:translateY(14px) scale(.96)}60%{transform:translateY(-6px)}100%{transform:none}}.wkcard .wkbody{position:relative;z-index:3}
+.wkcard{isolation:isolate}.wkconf{position:absolute;inset:0;z-index:1;pointer-events:none}.wkconf i{position:absolute;width:9px;height:13px;border-radius:2px;box-shadow:1px 1px 1px rgba(0,0,0,.15)}#cele .wkconf i{animation:cpop .6s cubic-bezier(.3,1.6,.5,1) both}
+#cele .wkconf i:nth-child(2){animation-delay:.08s}.wkconf i:nth-child(3){animation-delay:.16s}.wkconf i:nth-child(4){animation-delay:.24s}.wkconf i:nth-child(5){animation-delay:.32s}
 @keyframes cpop{0%{opacity:0;translate:0 14px}100%{opacity:1;translate:0 0}}
 .oas{display:flex;gap:12px;margin:10px 0 6px;padding-left:4px}.wkcard.wkdone{background:linear-gradient(160deg,#fffaf1 55%,#e6f2f8);border-color:#bcdcec;box-shadow:0 8px 22px rgba(74,163,204,.22)}
 .bonus{display:flex;align-items:flex-end;gap:4px;margin-left:6px;padding-left:10px;border-left:1.5px dashed #d3c6b0}.bonus .mug{width:30px;height:30px}.bonus .mug svg{width:30px;height:30px}.bonus small{font-size:11px;font-weight:700;color:#4aa3cc;margin-left:2px}
@@ -1453,7 +1453,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='136';
+const BUILD='137';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
