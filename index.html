@@ -1436,7 +1436,7 @@ function coffeeCardHTML(n,fresh){const card=Math.floor(Math.max(0,n-1)/SEASON)+1
  <p class="cchint">${ep===SEASON?'Card full – Jimmy celebrates with you, and your next coffee starts a fresh card.':`Every talk earns a stamp. ${SEASON} stamps fill the card – then Jimmy celebrates with you and you get a fresh one.`}</p></div>`}
 function wkCardHTML(w,drop,head,sub){const done=w>=WEEK_GOAL,extra=Math.max(0,w-WEEK_GOAL);
  const marks=Array.from({length:WEEK_GOAL},(_,k)=>`<i class="mug ${k<w?'on':''} ${drop&&k===Math.min(w,WEEK_GOAL)-1?'drop':''}" style="--r:${[-4,3,-2][k]}deg">${MUGSVG}</i>`).join('');
- const conf=done?'<span class="wkconf" aria-hidden="true">'+[[null,'left:188px;top:12px',-20,'#4aa3cc'],[null,'left:204px;top:44px',25,'#b08a66'],[null,'left:176px;top:70px',-35,'#d8b47a'],[null,'left:196px;top:98px',15,'#e9a58c'],[null,'right:10px;top:112px',40,'#4aa3cc'],[null,'right:132px;top:120px',-15,'#d8b47a']].map(([_,p,r,c])=>`<i style="${p};transform:rotate(${r}deg);background:${c}"></i>`).join('')+'</span>':'';
+ const conf='';
  const st2=done?(extra?w+' coffees this week – '+extra+' more than your goal!':'3 of 3 – see you next week'):w?w+' of '+WEEK_GOAL+' coffees · '+(WEEK_GOAL-w)+' to go':'One talk = one coffee';
  return `${conf}<span class="wkbody"><small class="lab">Coffee with Jimmy</small><b>${head||(done?'Goal reached!':'Your weekly goal')}</b><span class="oas">${marks}</span><span class="wksub">${sub||st2}</span></span><img class="wkjim ${done?'yay':''}" src="vc/peek${done?2:w?1:0}.png" alt="">`}
 function wkCardRender(w){$('#wkCard').classList.toggle('wkdone',w>=WEEK_GOAL);$('#wkCard').innerHTML=wkCardHTML(w)}
@@ -1445,7 +1445,7 @@ function celeReady(){const b=$('#celeGo');if(b){b.disabled=false;b.textContent='
 function celebrate(w,ms,wait){const d=document.createElement('div');d.id='cele';d.setAttribute('role','dialog');d.setAttribute('aria-label','New coffee');
  d.innerHTML=`<div class="celin"><small class="lab">Coffee No. ${st.shows}</small><h2 class="ob-h">${ms?ms[0]:'+1 coffee!'}</h2><p class="ob-p">${ms?ms[1]:'Nice talk. Your cup is on the table.'}</p>
   <div class="wkcard cele ${w>=WEEK_GOAL?'wkdone':''}">${wkCardHTML(w,true)}</div>${coffeeCardHTML(st.shows,true)}<button class="pri big" id="celeGo" style="margin-top:18px" ${wait?'disabled':''}>${wait?'<span class="spin"></span> Jimmy is writing your notes …':'See what you said'}</button></div>`;
- document.body.append(d);$('#celeGo').onclick=()=>{d.classList.add('out');setTimeout(()=>d.remove(),250)}}
+ document.body.append(d);setTimeout(()=>confetti(d),900);$('#celeGo').onclick=()=>{d.classList.add('out');setTimeout(()=>d.remove(),250)}}
 function renderStats(){
  const w=((st.wk||{})[weekKey()]||{}).shows||0,ws=weekStreak(),p=Math.min(1,w/WEEK_GOAL);
  {const S=$('#stStreak');if(S){S.textContent=ws.n;$('#stShows').textContent=st.shows;$('#stPhr').textContent=st.saved.length}}
@@ -1457,7 +1457,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='139';
+const BUILD='140';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
