@@ -293,7 +293,8 @@ svg.studio{display:none!important}
 /* ===== video call view (beta) ===== */
 #stage{margin:4px 0 0}
 .stg{position:relative;aspect-ratio:400/420;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#4aa3cc}
-.stg img,.stg .face{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stg img,.stg .face{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 100%}
+body.rt .stg{box-shadow:0 10px 24px rgba(43,40,37,.16);border-color:var(--line);aspect-ratio:3/4;max-height:calc(100dvh - 215px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:360px;margin:0 auto}
 .stg .jim{position:absolute;inset:0;transform-origin:50% 72%}
 @keyframes vbA{0%,49.9%{opacity:1}50%,100%{opacity:0}}@keyframes vbB{0%,49.9%{opacity:0}50%,100%{opacity:1}}
 .stg .bb,.stg .jb{display:none}
@@ -318,24 +319,26 @@ svg.studio{display:none!important}
 .ring span:nth-child(2){animation-delay:.8s}.ring span:nth-child(3){animation-delay:1.6s}
 @keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
 .stg{border-color:transparent;box-shadow:0 0 0 5px #fff,0 0 0 6px var(--line),0 10px 24px rgba(43,40,37,.16)}
-.me{position:absolute;z-index:4;right:12px;top:12px;width:62px;height:82px;border-radius:14px;background:#2b2520;border:2px solid #f6f1e7;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:box-shadow .2s}
+.me{position:absolute;z-index:4;right:12px;top:12px;width:74px;height:98px;border-radius:14px;background:#2b2520;border:2px solid #f6f1e7;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:box-shadow .2s}
 .me svg{position:absolute;left:12px;bottom:20px;width:38px;height:38px}.me .yl{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:10px;font-weight:600;color:#f6f1e7;letter-spacing:.04em}
 .me{--lv:0;transform:scale(calc(1 + var(--lv)*.07));transition:transform .08s linear}
 
 
 
 .me .mb{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:none;background:var(--ink);border-radius:999px;padding:4px 7px}.me .mb .sbars{height:9px;gap:2px}.me .mb .sbars i{width:2.5px}
-@keyframes sbs{0%,100%{height:3px}50%{height:9px}}.me .mb .sbars i{animation-name:sbs}
+.me .mb .sbars i{height:calc(3px + var(--a)*var(--k)*8px)}
 .st-listen .me .mb{display:block}.st-listen .me .yl{display:none}
 .me .mm{display:none;position:absolute;left:5px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;padding:3px}.me .mm svg{position:static;width:12px;height:12px}
 .muted .me .mm{display:block}.muted .me{box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .st-speak .ststat,.st-listen .ststat{display:flex}.st-listen .ststat{display:none}
 .callbar{display:none;justify-content:center;gap:18px;margin:16px 0 4px}
-body.rt .callbar{display:flex}body.rt .stbar .sbtn{display:none}
+body.rt .callbar{display:flex;position:fixed;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));margin:0;z-index:5}body.rt .stbar .sbtn{display:none}
 .backb{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:#fffaf1;color:var(--ink);display:grid;place-items:center;flex:none;margin-right:4px}.backb svg{width:20px;height:20px}
+.stg::before{content:'';position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 calc(3px + var(--a,0)*3px) rgba(255,255,255,.9);opacity:0;transition:opacity .2s;pointer-events:none;z-index:2}.st-speak::before{opacity:1}
+.st-listen .me{box-shadow:0 0 0 calc(3px + var(--lv)*3px) #fff,0 4px 12px rgba(0,0,0,.25)}
 .gring{width:20px;height:20px;transform:rotate(-90deg)}.gring circle{fill:none;stroke-width:2.6}.gbg{stroke:var(--line)}.gfg{stroke:var(--ink);stroke-dasharray:50.27;stroke-dashoffset:50.27;stroke-linecap:round;transition:stroke-dashoffset .9s linear}
 .gok{fill:none;stroke:var(--bg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:none;transform:rotate(90deg);transform-origin:10px 10px}.ctime.done .gfg{fill:var(--ink)}.ctime.done .gok{display:block}
-body.rt #end{display:none}
+body.rt #end,body.rt #viewBtn{display:none}body.rt .chathead{justify-content:flex-start;gap:10px}
 .ggoal{font-size:12px;color:var(--mute);font-weight:500}.ctime.done .ggoal{display:none}
 .ctime{display:none;font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}body.rt .ctime{display:inline-flex;align-items:center;gap:6px}
 .cb{width:56px;height:56px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:#fffaf1;color:var(--ink);display:grid;place-items:center;font-size:14px;font-weight:700}
@@ -344,7 +347,7 @@ body.rt #end{display:none}
 .cb.hang{background:#c9442f;border-color:#c9442f;color:#fff}.cb.hang svg{width:28px;height:28px}
 .sdot{width:7px;height:7px;border-radius:50%;background:var(--gold)}.st-speak .sdot,.st-listen .sdot{display:none}
 .sbars{display:flex;align-items:center;gap:3px;height:16px}
-.sbars i{width:4px;height:5px;border-radius:2px;background:var(--bg);animation:sb .9s ease-in-out infinite}
+.sbars i{width:4px;height:calc(4px + var(--a)*var(--k)*14px);max-height:100%;border-radius:2px;background:var(--bg);transition:height .07s linear;--k:.6}.sbars i:nth-child(2){--k:1}.sbars i:nth-child(3){--k:.8}.sbars i:nth-child(4){--k:1.1}.sbars i:nth-child(5){--k:.55}
 .sbars i:nth-child(2){animation-delay:.15s}.sbars i:nth-child(3){animation-delay:.3s}.sbars i:nth-child(4){animation-delay:.45s}
 @keyframes sb{0%,100%{height:5px}50%{height:16px}}
 .sbars i:nth-child(5){animation-delay:.6s}
@@ -364,7 +367,7 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 @media (prefers-reduced-motion:reduce){.stg *{animation:none!important}}
 
 .lab{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.wraphead{display:block!important}.wraphead .lab{color:var(--gold)}.wraphead h2{margin:4px 0 0;font-size:40px}
+.wraphead{display:block!important}.epn{font-size:44px!important}.epn span{display:inline-block}.epn span.pop{animation:epop .6s cubic-bezier(.3,1.6,.5,1)}@keyframes epop{0%{transform:translateY(40%);opacity:0}100%{transform:none;opacity:1}}.epmeta{margin:2px 0 0;color:var(--mute);font-size:15px}.epmeta b{color:var(--ink);font-weight:600}.wraphead .lab{color:var(--gold)}.wraphead h2{margin:4px 0 0;font-size:40px}
 .wrapc .ph .en{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.15}.wrapc .ph s.was{margin-top:2px}
 .wrapq{display:flex;gap:12px;align-items:flex-start;margin:6px 0 20px}.wrapq .av{width:44px;height:44px;flex:none}.wrapq p{margin:4px 0 0;font-family:var(--serif);font-size:22px;line-height:1.2}
 .wrapc{margin-bottom:14px}.wrapc .lab{margin-bottom:4px}.wrapc .fx:first-of-type,.wrapc .ph:first-of-type{border-top:0}
@@ -443,7 +446,7 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
   <div id="stage" hidden>
    <div class="stg st-idle" id="stg">
     <img class="bg ba" src="vc/bg-a.webp" alt=""><img class="bg bb" src="vc/bg-b.webp" alt="">
-    <div class="jim"><img class="ja" src="vc/jim-a.webp" alt=""><img class="jb" src="vc/jim-b.webp" alt=""><svg class="face" viewBox="0 0 400 420" aria-hidden="true">
+    <div class="jim"><img class="ja" src="vc/jim-a.webp" alt=""><img class="jb" src="vc/jim-b.webp" alt=""><svg class="face" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <g class="eyes"><ellipse cx="174" cy="194" rx="9" ry="13" fill="#1e1612"/><ellipse cx="226" cy="194" rx="9" ry="13" fill="#1e1612"/></g>
 <g class="lids"><rect x="162" y="180" width="24" height="28" rx="12" fill="#f2cba9"/><rect x="214" y="180" width="24" height="28" rx="12" fill="#f2cba9"/><path d="M164 196 h20 M216 196 h20" stroke="#1e1612" stroke-width="3" stroke-linecap="round"/></g>
 <g class="brows"><path d="M156 172 q16 -14 34 -6 q-16 0 -34 10z" fill="#6b4a32" stroke="#6b4a32" stroke-width="5" stroke-linejoin="round"/><path d="M210 166 q18 -8 34 6 q-18 -6 -34 0z" fill="#6b4a32" stroke="#6b4a32" stroke-width="5" stroke-linejoin="round"/></g>
@@ -456,12 +459,12 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
     <img class="desk" src="vc/desk-a.webp" alt="">
     <div class="lower" id="lower" hidden><b id="ltLabel">BETTER</b><div><div class="lt" id="ltBetter"></div><small id="ltSaid"></small></div></div>
     <div class="ring" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="me" id="meTile" aria-hidden="true"><img src="vc/me.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span class="yl">You</span><i class="mb"><span class="sbars"><i></i><i></i><i></i></span></i><i class="mm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 9v3a3 3 0 0 0 5 2M15 10V5a3 3 0 0 0-6 0M3 3l18 18"/></svg></i></div>
+    <div class="me" id="meTile" aria-hidden="true"><img src="vc/me.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><i class="mb"><span class="sbars"><i></i><i></i><i></i></span></i><i class="mm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 9v3a3 3 0 0 0 5 2M15 10V5a3 3 0 0 0-6 0M3 3l18 18"/></svg></i></div>
     <div class="ststat" aria-hidden="true" id="stBars"><span class="sbars"><i></i><i></i><i></i><i></i><i></i></span></div><span id="stStatus" class="sr-only" aria-live="polite">Jimmy</span>
    </div>
    <p class="subs" id="subs" aria-live="polite"></p>
    <div class="stbar"><span class="ctime" aria-label="Call time, goal 10 minutes"><svg class="gring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" class="gbg"/><circle cx="10" cy="10" r="8" class="gfg" id="gFg"/><path class="gok" d="M6.5 10.2l2.4 2.4 4.6-4.8"/></svg><span id="cTime">0:00</span><small class="ggoal">/ 10 min</small></span><button class="sbtn" id="ccBtn" aria-pressed="false">CC</button><button class="sbtn" id="trBtn" aria-pressed="false">Transcript</button></div>
-   <div class="callbar" id="callBar"><button class="cb" id="muteBtn" aria-pressed="false" aria-label="Mute microphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/><path class="sl" d="M3 3l18 18"/></svg></button><button class="cb" id="ccBtn2" aria-label="Subtitles">CC</button><button class="cb" id="trBtn2" aria-label="Transcript"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button><button class="cb hang" id="hangBtn" aria-label="End call"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-3.6 0-6.9 1.1-9.3 3-.5.4-.7 1-.5 1.6l.9 2.3c.3.7 1 1 1.7.8l3-1c.6-.2.9-.7.9-1.3v-1.6c1-.3 2.1-.5 3.3-.5s2.3.2 3.3.5v1.6c0 .6.4 1.1.9 1.3l3 1c.7.2 1.4-.1 1.7-.8l.9-2.3c.2-.6 0-1.2-.5-1.6C18.9 10.1 15.6 9 12 9z"/></svg></button></div>
+   <div class="callbar" id="callBar"><button class="cb" id="ccBtn2" aria-label="Subtitles">CC</button><button class="cb" id="trBtn2" aria-label="Show the chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/></svg></button><button class="cb hang" id="hangBtn" aria-label="End call"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-3.6 0-6.9 1.1-9.3 3-.5.4-.7 1-.5 1.6l.9 2.3c.3.7 1 1 1.7.8l3-1c.6-.2.9-.7.9-1.3v-1.6c1-.3 2.1-.5 3.3-.5s2.3.2 3.3.5v1.6c0 .6.4 1.1.9 1.3l3 1c.7.2 1.4-.1 1.7-.8l.9-2.3c.2-.6 0-1.2-.5-1.6C18.9 10.1 15.6 9 12 9z"/></svg></button></div>
   </div>
   <div class="chat" id="chat" aria-live="polite"></div>
   <div class="dock" id="dock">
@@ -1053,7 +1056,7 @@ const VC={timer:null,mouthT:0,lastText:'',
 };
 $('#viewBtn').onclick=async()=>{cfg.view=VC.on()?'chat':'call';LS.set('lne_cfg2',cfg);VC.apply();
  if(!VC.on()){RT.stop();toBottom(true)}else if(document.body.classList.contains('talking')&&!busy){Voice.stop();setConvo(false);await goLive('resume')}};
-$('#muteBtn').onclick=()=>{RT.mute(!RT.muted);$('#muteBtn').setAttribute('aria-pressed',RT.muted);$('#muteBtn').setAttribute('aria-label',RT.muted?'Unmute microphone':'Mute microphone')};
+const _mb=$('#muteBtn');if(_mb)_mb.onclick=()=>{RT.mute(!RT.muted);$('#muteBtn').setAttribute('aria-pressed',RT.muted);$('#muteBtn').setAttribute('aria-label',RT.muted?'Unmute microphone':'Mute microphone')};
 $('#ccBtn2').onclick=()=>{$('#ccBtn').click();$('#ccBtn2').setAttribute('aria-pressed',!!cfg.cc)};
 $('#trBtn2').onclick=()=>{$('#trBtn').click();$('#trBtn2').setAttribute('aria-pressed',document.body.classList.contains('trans'))};
 $('#hangBtn').onclick=()=>$('#end').click();
@@ -1081,6 +1084,7 @@ MOST IMPORTANT: he should talk at least 70% of the time – and he talks most wh
 - Good examples: "Honestly, a robot writing my jokes? That scares me a little. Should we be worried, or is it overhyped?" / "They spent HOW much on that? Does that make you angry or do you get it?" / "I'd love to see that in Vienna. Or would Austrians hate it?"
 - Bad, never do this: vague questions about feelings in general ("How did you like the monologue?", "How was your day?", "What do you think about it?").
 - When he gives an opinion, push back a little or play devil's advocate so he has to defend it, then let him win sometimes. On party politics, do not campaign for a side: tease both sides and challenge whatever he says, so it stays a fun argument.
+- Be fair with corrections: if he corrects himself ("I think, I thought"), that is great, not a mistake – at most a quick "Nice self-correction!". If you are not sure you heard a small word right (were/are), don't correct it.
 - Speak clearly and a little slower than a native host, with everyday words (B1-B2). No fast slang, no long sentences.
 - If he did not understand ("Sorry?", "What?", "Can you repeat?", "Was heißt…", silence, a confused answer): say it again in different, simpler words and explain the tricky word briefly. Never just repeat the same sentence faster. Never make him feel bad about it.
 - If he starts talking while you speak, stop at once and let him talk. Keep it short so he gets the word quickly.
@@ -1099,10 +1103,10 @@ function spokenFix(t){/* Jimmy corrected out loud but forgot the tool: find the 
  if(!b||b.split(/\s+/).length>12||b.split(/\s+/).length<2)return null;return b}
 const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listening:false,thinking:false,bubble:null,txt:'',pendingCall:false,toolUsed:false,muted:false,t0:0,
  meter(){try{const AC=window.AudioContext||window.webkitAudioContext,ac=this.mac=new AC(),an=ac.createAnalyser();an.fftSize=512;let src=this.stream;try{this.probe=this.stream.getAudioTracks()[0].clone();this.probe.enabled=true;src=new MediaStream([this.probe])}catch(e){}ac.createMediaStreamSource(src).connect(an);const d=new Uint8Array(512),t=$('#meTile');ac.resume().catch(()=>{});let lv=0,base=0,n=0,hot=0;
-  const w=()=>{if(!this.on){t.style.setProperty('--lv',0);return}an.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));if(this.speaking&&!this.muted){n++;if(n<25)base=Math.max(base,m);else base=base*.98+m*.02;if(n>25&&m>base*2.2+14){if(++hot>=12){hot=0;n=0;base=0;this.interrupt()}}else hot=Math.max(0,hot-1)}else{n=0;base=0;hot=0}
-   const x=(this.muted||this.gate)?0:Math.min(1,Math.max(0,(m-4)/40));lv=x>lv?x:lv*.85;t.style.setProperty('--lv',lv.toFixed(3));requestAnimationFrame(w)};w()}catch(e){}},
+  const w=()=>{if(!this.on){t.style.setProperty('--lv',0);return}an.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));if(this.speaking&&!this.muted){n++;if(n<25)base=Math.max(base,m);else base=base*.98+m*.02;if(n>20&&m>base*1.7+9){if(++hot>=7){hot=0;n=0;base=0;this.interrupt()}}else hot=Math.max(0,hot-1)}else{n=0;base=0;hot=0}
+   const x=(this.muted||this.gate)?0:Math.min(1,Math.max(0,(m-4)/40));lv=x>lv?x:lv*.85;t.style.setProperty('--lv',lv.toFixed(3));t.style.setProperty('--a',lv.toFixed(3));requestAnimationFrame(w)};w()}catch(e){}},
  async coach(t){if(t.split(/\s+/).length<4)return;const t0=Date.now();let r=null;
-  try{r=await ai(`An Austrian learner (B1-B2) said this in a spoken English chat (speech recognition, ignore punctuation and capitals): "${t}"\nIf there is a real grammar or word mistake, or a clearly German-sounding or clumsy phrase, give ONE improvement. Otherwise none.\nFormat: {"type":"fix"|"phrase"|"none","said":"the exact wrong or clumsy part, max 8 words","better":"natural version, max 12 words","de":"German meaning of the better version"}`)}catch(e){return}
+  try{r=await ai(`An Austrian learner (B1-B2) said this in a spoken English chat (speech recognition, ignore punctuation and capitals): "${t}"\nBe fair: the text comes from speech recognition and can be wrong. If a word could simply be misheard (were/are, then/than, a/the, missing -s or -ed), assume he said it correctly. If he corrected himself ("I think, I thought", "he go, he goes"), that is NOT a mistake – the last version counts. Only if there is a clear, real grammar or word mistake, or a clearly German-sounding or clumsy phrase, give ONE improvement. Otherwise none.\nFormat: {"type":"fix"|"phrase"|"none","said":"the exact wrong or clumsy part, max 8 words","better":"natural version, max 12 words","de":"German meaning of the better version"}`)}catch(e){return}
   if(!this.on||!r||r.type==='none'||!r.better||(this.lastTool||0)>t0)return;
   if(Date.now()-(this.lastCap||0)<9000)return;this.lastCap=Date.now();
   if(r.type==='fix')addTip({said:r.said,better:r.better});else{keep(r.better,r.de||'');sessFix.push({said:r.said||'',better:r.better});VC.tip({better:r.better,sub:r.said?('instead of “'+r.said+'”'):'saved to your phrases'},'SAY IT')}
@@ -1119,7 +1123,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
   let ready=0;const go=()=>{if(++ready===2)setTimeout(()=>this.on&&this.send({type:'response.create',response:{instructions:openPrompt}}),400)};
   pc.ontrack=e=>{a.srcObject=e.streams[0];a.play().then(go,go);
    try{const AC=window.AudioContext||window.webkitAudioContext,ac=this.ac=new AC(),an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(e.streams[0]).connect(an);const d=new Uint8Array(an.fftSize);
-    const w=()=>{if(!this.on||!this.conn)return;an.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));if(m>6){this.conn=false;VC.tick();return}requestAnimationFrame(w)};ac.resume().catch(()=>{});w()}catch(x){}};
+    this.jan=an;let jl=0;const st=$('#stg');const w=()=>{if(!this.on)return;an.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));if(this.conn&&m>6){this.conn=false;VC.tick()}const x=Math.min(1,Math.max(0,(m-3)/45));jl=x>jl?x:jl*.82;st.style.setProperty('--a',jl.toFixed(3));requestAnimationFrame(w)};ac.resume().catch(()=>{});w()}catch(x){}};
   setTimeout(()=>{if(ready<2){ready=1;go()}},5000);
   const ms=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});this.stream=ms;
   pc.addTrack(ms.getAudioTracks()[0],ms);this.meter();
@@ -1127,7 +1131,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
   dc.onmessage=e=>{try{this.ev(JSON.parse(e.data))}catch(x){}};
   dc.onopen=()=>{
    this.send({type:'session.update',session:{type:'realtime',instructions:RT_RULES(),tools:[RT_TOOL,RT_TOOL2],tool_choice:'auto',
-    audio:{input:{noise_reduction:{type:'far_field'},transcription:{model:'gpt-4o-mini-transcribe',language:'en'},turn_detection:{type:'semantic_vad',eagerness:'medium'}},output:{voice:'ash',speed:0.92}}}});
+    audio:{input:{noise_reduction:{type:'far_field'},transcription:{model:'gpt-4o-transcribe',language:'en',prompt:'An Austrian speaks English. Write exactly what he says, word for word, including his grammar mistakes, false starts and self-corrections (e.g. "I think, I thought"). Never fix his grammar.'},turn_detection:{type:'semantic_vad',eagerness:'medium'}},output:{voice:'ash'}}}});
    go()};
   pc.onconnectionstatechange=()=>{if(['failed','disconnected'].includes(pc.connectionState)&&this.on){this.stop();if(!document.hidden){toast('Reconnecting …');goLive('resume')}else this.on=true}};
   const offer=await pc.createOffer();await pc.setLocalDescription(offer);
@@ -1230,16 +1234,17 @@ $('#end').onclick=async()=>{
  if(busy)return;setConvo(false);Voice.stop();
  if(!hist.some(h=>h.r==='me')){document.body.classList.remove('talking');$('#talk').hidden=true;$('#home').hidden=false;return}
  busy=true;$('#end').textContent='One sec …';
- let r=null;try{r=await ai(`An Austrian learner finished a spoken English practice chat with a late-night host about "${topic}".\nTranscript:\n${transcript()}\n\nFormat: {"praise":"one encouraging, specific sentence in simple English","phrases":[{"said":"what the guest actually said, copied word for word from the transcript (short, max 12 words), or empty if this is a new phrase","en":"natural phrase for this kind of chat, ideally an improved version of something they tried to say","de":"German meaning"}],"fixes":[{"said":"the guest's exact words with a mistake, copied from the transcript, max 12 words","better":"corrected version"}],"next":"one concrete speaking task for outside the app, simple English, max 25 words"} with exactly 3 phrases and up to 4 fixes (only real mistakes; empty list if none).`)}catch(e){}
+ let r=null;try{r=await ai(`An Austrian learner finished a spoken English practice chat with a late-night host about "${topic}".\nTranscript:\n${transcript()}\n\nFormat: {"praise":"one encouraging, specific sentence in simple English","phrases":[{"said":"what the guest actually said, copied word for word from the transcript (short, max 12 words), or empty if this is a new phrase","en":"natural phrase for this kind of chat, ideally an improved version of something they tried to say","de":"German meaning"}],"fixes":[{"said":"the guest's exact words with a mistake, copied from the transcript, max 12 words","better":"corrected version"}],"next":"one concrete speaking task for outside the app, simple English, max 25 words"} with exactly 3 phrases and up to 4 fixes (only real mistakes; empty list if none). The transcript comes from speech recognition: ignore anything that could just be misheard (were/are, then/than, a/the, missing endings), and never count self-corrections (\"I think, I thought\") as mistakes – the last version counts.`)}catch(e){}
  busy=false;$('#end').textContent='End show';st.shows++;wkData(weekKey()).shows++;mark();unlocks(true);
- document.body.classList.remove('talking');$('#talk').hidden=true;const s=$('#summary');s.hidden=false;
+ document.body.classList.remove('talking');$('#talk').hidden=true;const s=$('#summary');s.hidden=false;window.scrollTo(0,0);
  const ps=(r&&r.phrases)||[];ps.forEach(p=>keep(p.en,p.de));
  const fx=[];const seen=new Set();for(const f of [...((r&&r.fixes)||[]),...sessFix]){const k=(f.better||'').toLowerCase().replace(/[^a-z ]/g,'');if(!f.better||seen.has(k))continue;seen.add(k);if(!f.said){const m=(r&&r.fixes||[]).find(x=>x.better&&x.better.toLowerCase()===f.better.toLowerCase());if(m)f.said=m.said}fx.push(f)}fx.splice(5);
- s.innerHTML=`<div class="sec wraphead"><small class="lab">Episode ${st.shows}${RT.secs?` · ${Math.max(1,Math.round(RT.secs/60))} min`:''} · ${esc(topic)}</small><h2>That's a wrap!</h2></div>
+ s.innerHTML=`<div class="sec wraphead"><small class="lab">That's a wrap!</small><h2 class="epn">Episode <span id="epN">${Math.max(0,st.shows-1)}</span></h2><p class="epmeta">${RT.secs?`<b>✓ ${Math.max(1,Math.round(RT.secs/60))} min</b> · `:''}${esc(topic)}</p></div>
 <div class="wrapq"><span class="av">${JIMMY}</span><div><small class="lab">Jimmy says</small><p>${esc((r&&r.praise)||'Nice work – every show counts.')}</p></div></div>
 ${fx.length?`<div class="card wrapc"><small class="lab">What you said → better</small>${fx.map(f=>`<div class="fx">${f.said?`<s>${esc(f.said)}</s>`:''}<b>${esc(f.better)}</b></div>`).join('')}</div>`:''}
 ${ps.length?`<div class="card wrapc"><small class="lab">Saved to your phrases</small>${ps.map(p=>`<div class="ph">${p.said?`<s class="was">${esc(p.said)}</s>`:''}<div class="en">${esc(p.en)}</div><div class="de">${esc(p.de)}</div><div class="acts"><button class="ib" data-say="${esc(p.en)}" aria-label="Listen">${IC.spk}</button></div></div>`).join('')}</div>`:''}
 <button class="pri big" id="again">Back to the paper</button>`;
+ setTimeout(()=>{const e=$('#epN');if(e){e.textContent=st.shows;e.classList.add('pop')}},500);
  s.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
  $('#again').onclick=()=>{s.hidden=true;$('#home').hidden=false;$('#topic').value=''};
 };
@@ -1335,7 +1340,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='101';
+const BUILD='102';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
