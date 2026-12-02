@@ -1462,7 +1462,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='146';
+const BUILD='147';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -1634,7 +1634,7 @@ function giftCard(){const d=document.createElement('div');d.id='gift';d.innerHTM
   const s=Math.floor(560/(n+8)),q=(W-s*(n+8))/2,y0=930;g.fillStyle='#fff';g.fillRect(q,y0,s*(n+8),s*(n+8));g.fillStyle='#1f1a15';
   for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])g.fillRect(q+(x+4)*s,y0+(y+4)*s,s,s);
   g.fillStyle='#7d7366';g.font='500 36px "Instrument Sans", sans-serif';g.fillText('Scan with your camera',W/2,y0+s*(n+8)+80);
-  g.font='500 30px "Instrument Sans", sans-serif';g.fillText('Jimmy shows you around – and onto your home screen.',W/2,y0+s*(n+8)+130);
+  g.font='500 30px "Instrument Sans", sans-serif';g.fillText('Jimmy will show you around.',W/2,y0+s*(n+8)+130);
   const png=c.toDataURL('image/png');$('#gOut').innerHTML=`<img src="${png}" alt="Gift card" style="width:100%;border-radius:12px;margin:14px 0;box-shadow:0 6px 18px rgba(0,0,0,.12)"><a class="pri big" download="late-night-english-gift.png" href="${png}" style="display:block;text-align:center">Save the card</a><p class="hint">Print it or keep it as an image (long-press to save on iPhone). Treat it like a voucher: whoever scans it can use the key. If it gets lost, delete the key at platform.openai.com.</p>`;$('#gKey').value=''}}
 function obOpen(){LS.set('lne_onb',1);ob.step=0;document.body.classList.add('ob-open');$('#onb').hidden=false;obRender()}
 function obClose(){const tourNext=!$('#onb').hidden;LS.set('lne_onb',1);setTimeout(()=>{if(tourNext)tourStart()},350);if(ob.goals&&ob.goals.size)cfg.goals=[...ob.goals];if(ob.level){cfg.level=ob.level;if(!LS.get('lne_rate_set',0))cfg.rate=ob.level==='stuck'?1.15:ob.level==='polish'?1.4:1.3}LS.set('lne_cfg2',cfg);fillSettings();if(Mic.on)Mic.stop();Voice.stop();$('#onb').hidden=true;document.body.classList.remove('ob-open')}
