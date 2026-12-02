@@ -1248,7 +1248,7 @@ async function goLive(mode,opener,away){
  if(inClaude()||!cfg.kO){toast('Add your OpenAI key under Profile → Settings first');return false}
  const ctx=hist.length?`\nConversation so far:\n${transcript()}`:'';
  try{$('#stStatus').textContent='Connecting …';await RT.start(rtOpenPrompt(mode,opener,away)+ctx);return true}
- catch(e){RT.stop();toast('Video call failed ('+String(e.message||e).slice(0,60)+') – using chat this time.');return false}
+ catch(e){RT.stop();const m=String(e.message||e);RT.why=/^401/.test(m)?'key':/insufficient_quota|billing|^402|quota/i.test(m)?'credit':/NotAllowed|Permission|denied/i.test(m)?'mic':/^429/.test(m)?'busy':'other';return false}
 }
 function startShow(t,g,opener,mode){
  topic=t;gist=g;hist=[];sessFix=[];RT.secs=0;RT.gMs=0;RT.jMs=0;$('#chat').innerHTML='';VC.lastText='';$('#subs').textContent='';$('#lower').hidden=true;document.body.classList.remove('trans');$('#trBtn').setAttribute('aria-pressed',false);VC.apply();
@@ -1256,7 +1256,7 @@ function startShow(t,g,opener,mode){
  const lastDay=st.days.slice().sort().pop(),away=lastDay&&lastDay!==today()&&(new Date(today())-new Date(lastDay))/864e5>=7;
  if(inClaude()){startShowChat(opener,mode,away);return}
  if(!cfg.kO){$('#end').click();toast('Add your OpenAI key under Profile first.');const p=document.querySelector('.tabs [data-v="me"]');if(p)p.click();return}
- goLive(mode,opener,away).then(ok=>{if(!ok){hist=[];$('#end').click();toast('Jimmy could not be reached – please try again.')}});return}
+ goLive(mode,opener,away).then(ok=>{if(!ok){hist=[];$('#end').click();callTrouble(RT.why)}});return}
 function startShowChat(opener,mode,away){
  if(opener&&away){const o='Welcome back! I saved your seat. '+opener;hist.push({r:'host',t:o});hostBubble(o);speak(o)}
  else if(opener){const G=['Goooood evening!!!','Goooood evening, everybody!','Hey hey hey, look who\'s here!','Look who\'s back!','Welcome back to the show!','Oh, there you are!'];const hr=new Date().getHours(),g0=hr<12?'Goooood morning!!!':hr<17?'Goooood afternoon!!!':G[Math.floor(Math.random()*G.length)];const o=`${Math.random()<.5?g0:G[Math.floor(Math.random()*G.length)].replace('Goooood evening',hr<17?(hr<12?'Goooood morning':'Goooood afternoon'):'Goooood evening')} ${opener}`;hist.push({r:'host',t:o});hostBubble(o);speak(o)}
@@ -1446,6 +1446,13 @@ function wkCardHTML(w,drop,head,sub){const done=w>=WEEK_GOAL,extra=Math.max(0,w-
  return `${conf}<span class="wkbody"><small class="lab">Coffee with Jimmy</small><b>${head||(done?'Goal reached!':'Your weekly goal')}</b><span class="oas">${marks}</span><span class="wksub">${sub||st2}</span></span><img class="wkjim ${done?'yay':''}" src="vc/peek${done?2:w?1:0}.png" alt="">`}
 function wkCardRender(w){$('#wkCard').classList.toggle('wkdone',w>=WEEK_GOAL);$('#wkCard').innerHTML=wkCardHTML(w)}
 /* celebration screen after every coffee, before the summary */
+function callTrouble(w){const T={key:['Jimmy can\'t get through','The OpenAI key doesn\'t work anymore. Open Profile → Your key and paste a new one.'],
+ credit:['Jimmy is out of coffee money','The OpenAI credit is used up. Top it up at platform.openai.com → Billing – then Jimmy is back.'],
+ mic:['Jimmy can\'t hear you','The microphone is blocked. Allow it in the phone settings for this app, then try again.'],
+ busy:['The line is busy','Too many calls right now. Wait a minute and try again.'],
+ other:['Jimmy could not be reached','Check the internet connection and try again.']}[w||'other'];
+ const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div class="sheetin"><small class="lab">Call didn't start</small><h2 class="ob-h" style="font-size:32px;margin:0">${T[0]}</h2><p class="ob-p" style="margin:4px 0 10px">${T[1]}</p><button class="pri big">OK</button>${w==='key'?'<button class="link" style="background:none;border:0;text-decoration:underline;color:var(--mute)">Open Profile</button>':''}</div>`;
+ document.body.append(d);d.querySelector('.pri').onclick=()=>d.remove();const l=d.querySelector('.link');if(l)l.onclick=()=>{d.remove();document.querySelector('.tabs [data-v="me"]').click()}}
 function celeReady(){const b=$('#celeGo');if(b){b.disabled=false;b.textContent='See what you said'}}
 function celebrate(w,ms,wait){const d=document.createElement('div');d.id='cele';d.setAttribute('role','dialog');d.setAttribute('aria-label','New coffee');
  d.innerHTML=`<div class="celin"><small class="lab">Coffee No. ${st.shows}</small><h2 class="ob-h">${ms?ms[0]:'+1 coffee!'}</h2><p class="ob-p">${ms?ms[1]:'Nice talk. Your cup is on the table.'}</p>
@@ -1462,7 +1469,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='148';
+const BUILD='149';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
