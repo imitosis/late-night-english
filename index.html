@@ -133,6 +133,8 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 .ob-skip{background:none;border:0;color:var(--mute);font-weight:600;min-height:44px;padding:0 4px}
 .ob-body{flex:1;overflow:auto;padding:18px 0}
 .ob-body h2{font-size:26px;line-height:1.15;margin:14px 0 8px}.ob-body p{margin:0 0 18px;color:var(--mute);font-size:15px}
+#v-gym .seg{display:none}
+.ob-hero{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin:8px 0 18px}.ob-hero .ob-av{width:120px;height:120px;border-radius:50%;background:none;box-shadow:0 8px 20px rgba(43,40,37,.15)}.ob-hero .ob-av img{width:100%;height:100%;display:block}#onb .ob-h{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.05;margin:0 0 10px}#onb .ob-p{font-size:17px;line-height:1.5;color:var(--ink)}
 .ob-av{width:96px;height:96px;border-radius:50%;overflow:hidden;background:#24164a}.ob-av svg{width:100%;height:100%;display:block}
 .ob-opts{display:grid;gap:10px}
 .ob-opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:54px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);padding:12px 16px;font-weight:600;font-size:15px}
@@ -496,7 +498,7 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 
 <section id="v-gym" class="view">
  
- <div class="seg" role="tablist"><button data-g="phr" aria-selected="true">Phrases</button><button data-g="acc" aria-selected="false">Accent coach</button></div>
+ <div class="seg" role="tablist"><button data-g="phr" aria-selected="true">Phrases</button></div>
  <div id="gPhr">
  <div class="nbhead"><p class="hint" style="margin:0">Your phrase notebook. Learn them, then use them in your shows – Jimmy notices.</p><button class="wchip" id="quiz" aria-pressed="false">Test me</button></div>
  <div id="tonight"></div><div id="mine"></div><div id="phr"></div>
@@ -1384,7 +1386,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='111';
+const BUILD='112';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -1466,27 +1468,16 @@ function obRender(){
  $('#obDots').innerHTML=Array.from({length:OB_STEPS},(_,i)=>`<i class="${i<=ob.step?'on':''}"></i>`).join('');
  const B=$('#obBody'),N=$('#obNext');N.disabled=false;$('#obSkip').hidden=ob.step===0;
  if(ob.step===0){
-  B.innerHTML=`<div class="biglogo" aria-label="Late Night English"><span class="stampw grain">ENGLISH</span><span class="ln">Late Night</span></div><div class="ob-av" style="margin-top:28px">${JIMMY}</div><h2 id="onbT">Hey, I'm Jimmy!</h2><p>Five minutes a day, we chat about the news – in English. I'll help you sound natural, and I'll tease you a little when you slip up.</p>`;N.textContent="Let's go";
+  B.innerHTML=`<div class="ob-hero"><div class="ob-av">${JIMMY}</div><small class="lab">Late Night English</small></div><h2 id="onbT" class="ob-h">Hey, I'm Jimmy!</h2><p class="ob-p">Welcome to my show. We talk about the news and last night's TV – in English, on a video call. You do most of the talking, I ask the questions and help you sound natural.</p>`;N.textContent="Let's go";
  }else if(ob.step===1){
-  B.innerHTML=`<h2 id="onbT">Your daily show</h2><p>Three ways in – pick whatever you feel like today.</p><div class="ob-tour">
-  <div class="ob-t"><span class="ob-n">1</span><div><b>Last night on TV</b><small>Watch the newest monologue from Kimmel, Fallon or Meyers right in the app. Then tell Jimmy what you saw – he checks what you understood.</small></div></div>
-  <div class="ob-t"><span class="ob-n">2</span><div><b>Today's news</b><small>Instead of scrolling the paper: short stories from Austria and the world. Tap <i>Talk with Jimmy</i> and chat with Jimmy.</small></div></div>
-  <div class="ob-t"><span class="ob-n">3</span><div><b>Talk, don't type</b><small>Just speak. Jimmy answers out loud and only corrects real mistakes – with a joke, never mean.</small></div></div></div>`;N.textContent='Next';
+  B.innerHTML=`<h2 id="onbT" class="ob-h">How a show works</h2><div class="ob-tour">
+  <div class="ob-t"><span class="ob-n">1</span><div><b>Pick a story</b><small>Last night's monologue from Kimmel, Fallon or Meyers – or one of today's news stories from Austria and the world.</small></div></div>
+  <div class="ob-t"><span class="ob-n">2</span><div><b>Jimmy calls you</b><small>A real video call: just talk. Better ways to say something pop up as captions – and are saved for you.</small></div></div>
+  <div class="ob-t"><span class="ob-n">3</span><div><b>About 10 minutes = one episode</b><small>Three episodes a week is the goal, twelve make a season. Missed a day? No problem.</small></div></div></div>`;N.textContent='Next';
  }else if(ob.step===2){
-  B.innerHTML=`<h2 id="onbT">Say hi to Jimmy!</h2><p>Tap the mic and introduce yourself in one or two sentences. Your phone will ask for microphone access – please allow it.</p><button class="ob-mic" id="obMic" aria-label="Talk">${IC.mic}</button><div class="ob-say" id="obSay">${esc(ob.heard)}</div><div id="obReply"></div>`;
-  N.textContent='Next';
-  $('#obMic').onclick=()=>{
-   if(!Mic.ok()){$('#obSay').textContent='The mic is not available here. You can still use the keyboard mic later.';return}
-   let txt='';
-   Mic.toggle(x=>{txt=(txt+' '+x).trim();$('#obSay').textContent='“'+txt+'”'},p=>{$('#obSay').textContent=p},async()=>{
-    if(!txt){$('#obSay').textContent='Didn\'t catch that – tap and try again.';return}
-    ob.heard='“'+txt+'”';
-    const rep=$('#obReply');rep.innerHTML=`<div class="ob-reply"><span class="av">${JIMMY}</span><div class="msg host"><span class="tx">…</span></div></div>`;
-    let line='Great to meet you! See you on the show.';
-    try{line=(await aiStream(`You are Jimmy, a warm, funny fictional late-night host. A new guest from Austria just introduced himself: "${txt}". Reply with ONE short, friendly sentence welcoming him (use a detail he said), plain text, no question.`,t=>{rep.querySelector('.tx').textContent=t})).trim()||line}catch(e){}
-    rep.querySelector('.tx').textContent=line;speak(line);mark();
-   });
-  };
+  B.innerHTML=`<h2 id="onbT" class="ob-h">One last thing</h2><p class="ob-p">Jimmy needs to hear you. Tap the button and allow the microphone – choose <b>“While using the app”</b>, then it won't ask again.</p><button class="pri big" id="obMicOk" style="margin-top:14px">Allow microphone</button><p class="hint" id="obMicMsg" style="margin-top:10px">Tip: headphones make the call even better, but you don't need them.</p>`;
+  N.textContent="Start my first show";
+  $('#obMicOk').onclick=async()=>{try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());$('#obMicOk').textContent='Microphone ready ✓';$('#obMicOk').disabled=true;$('#obMicMsg').textContent='All set. See you on the show!'}catch(e){$('#obMicMsg').textContent='The microphone was not allowed. You can turn it on later in your phone settings for this app.'}};
  }else{
   B.innerHTML=`<h2 id="onbT">When should I remind you?</h2><p>Pick a time that already exists in your day – coffee, commute, lunch break. Five minutes is enough.</p><input id="obTime" type="time" value="${esc(cfg.rem||'07:30')}" style="font-size:20px;padding:14px"><button id="obCal" style="width:100%;margin-top:12px">Add daily reminder to calendar</button><p class="hint" id="obCalMsg" style="margin-top:10px"></p>`;
   $('#obCal').onclick=()=>{cfg.rem=$('#obTime').value||'07:30';$('#rem').value=cfg.rem;LS.set('lne_cfg2',cfg);$('#remBtn').click();$('#obCalMsg').textContent='Open the downloaded file to add it to your calendar.'};
