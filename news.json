@@ -1,167 +1,167 @@
 {
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "items": [
   {
-   "title": "Gaza force plan moves forward",
-   "gist": "Israel has approved a limited first step for an international force in Gaza. The plan faces major questions about its mission and timing.",
-   "summary": "Israel’s cabinet approved an initial pilot for an international force in Gaza. Israel says the force’s first task would be to disarm Hamas. The government gave no details about troop numbers, locations or a start date. The move is part of a wider US-backed plan for Gaza. Israel says reconstruction must wait until Hamas is disarmed and the territory is demilitarised. The plan’s next steps remain uncertain.",
+   "title": "Austria Agrees Insolvency Fund Boost",
+   "gist": "The government has agreed to increase funding for a scheme that protects workers when employers become insolvent. The deal follows months of negotiations over how to secure payments owed to staff.",
+   "summary": "Austria’s coalition government has agreed to put more money into the Insolvency Remuneration Fund. The fund helps pay workers when their employer cannot meet its obligations. The agreement follows months of negotiations. The government says the change will strengthen this safety net. Details of the funding arrangement are in the report.",
    "words": [
     {
-     "en": "initial pilot",
-     "de": "erster Versuch"
+     "en": "insolvency",
+     "de": "Zahlungsunfähigkeit"
     },
     {
-     "en": "disarm",
-     "de": "entwaffnen"
+     "en": "fund",
+     "de": "Fonds"
     },
     {
-     "en": "reconstruction",
-     "de": "Wiederaufbau"
+     "en": "wages owed",
+     "de": "ausstehende Löhne"
     }
    ],
    "shows": [],
-   "category": "world",
-   "wiki": "Gaza Strip",
+   "category": "politics",
+   "wiki": "Austria",
    "source": {
-    "name": "Gulf Times",
-    "url": "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/01/main-20261201-1-1796075851.pdf?ts=1796075851#page=9"
+    "name": "ORF",
+    "url": "https://orf.at/stories/3449825/"
    },
-   "host_open": "A new force is being discussed for Gaza, but many details are still missing. What is your first reaction?",
+   "host_open": "When a company fails, workers can be left waiting for money they earned. What do you think of this agreement?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Ebola deaths pass six thousand",
-   "gist": "The outbreak in eastern Congo has reached a grim milestone. Attacks and misinformation are making the health response harder.",
-   "summary": "More than 6,000 people have died in an Ebola outbreak in eastern Democratic Republic of the Congo, according to government data. The outbreak is caused by the Bundibugyo virus. Health workers face attacks and misinformation as they try to care for patients. Many deaths are happening outside treatment centres. A health group says some facilities lack essential supplies. There is no approved vaccine or treatment for this rare virus strain.",
+   "title": "Inflation Pressures Austrian Christmas Spending",
+   "gist": "Prices in Austria rose again in November, putting pressure on household budgets just before the holidays. The figures offer a fresh look at the cost of everyday life.",
+   "summary": "Austria’s annual inflation rate reached 3.2 percent in November, according to the report. The rate was above three percent. Higher prices can make food, gifts and other holiday costs harder to manage. The report links the figures to pressure on Christmas spending. The published figures are an early estimate and may later be revised.",
    "words": [
     {
-     "en": "outbreak",
-     "de": "Ausbruch"
+     "en": "inflation rate",
+     "de": "Inflationsrate"
     },
     {
-     "en": "misinformation",
-     "de": "Falschinformation"
+     "en": "household budget",
+     "de": "Haushaltsbudget"
     },
     {
-     "en": "treatment centre",
-     "de": "Behandlungszentrum"
+     "en": "estimate",
+     "de": "Schätzung"
     }
    ],
    "shows": [],
-   "category": "world",
-   "wiki": "Democratic Republic of the Congo",
+   "category": "economy",
+   "wiki": "Austria",
    "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/65c53256ebeb80fa1156072517622a4a"
+    "name": "ORF",
+    "url": "https://orf.at/stories/3449767/"
    },
-   "host_open": "This is a painful milestone in a difficult health emergency. How does this news make you feel?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Strong earthquake shakes southern Mexico",
-   "gist": "A magnitude 6.8 quake shook southern Mexico and was felt far away. Officials say they are checking for damage.",
-   "summary": "A magnitude 6.8 earthquake struck southern Mexico on Monday. The shaking was felt in cities across the region, as well as in Mexico City and Guatemala. Mexico’s president said there were no reports of damage at the time of her statement. Officials continued to assess the situation. The quake triggered alerts and led people to leave buildings. The depth of the quake may have reduced its impact at the surface.",
-   "words": [
-    {
-     "en": "magnitude",
-     "de": "Stärke"
-    },
-    {
-     "en": "tremor",
-     "de": "Erschütterung"
-    },
-    {
-     "en": "assess damage",
-     "de": "Schäden beurteilen"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Chiapas",
-   "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/c15263eb16ace908046101ae5d461cb0"
-   },
-   "host_open": "A powerful quake was felt across a wide area, though early reports were reassuring. Did that surprise you?",
-   "img": "news_img/20261201-2.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "Estonia shuts land crossings with Russia",
-   "gist": "Estonia has closed its land border with Russia for at least six months. The two governments give sharply different accounts of the tensions.",
-   "summary": "Estonia closed all land crossings with Russia from the evening of November 30. Tallinn says the measure follows a foiled arson attempt at a drone factory near the capital. Estonian officials link the alleged plot to Moscow. Russia denies responsibility and calls Estonia’s policy hostile. The closure is set to last at least six months. The move adds to tension along the EU’s eastern edge.",
-   "words": [
-    {
-     "en": "land crossing",
-     "de": "Grenzübergang"
-    },
-    {
-     "en": "foiled",
-     "de": "vereitelt"
-    },
-    {
-     "en": "hostile",
-     "de": "feindselig"
-    }
-   ],
-   "shows": [],
-   "category": "europe",
-   "wiki": "Estonia",
-   "source": {
-    "name": "Euronews",
-    "url": "https://www.euronews.com/"
-   },
-   "host_open": "A border that usually carries traffic is now closed for months. How does this look from Austria?",
-   "img": "news_img/20261201-3.png",
+   "host_open": "Holiday shopping feels different when prices keep climbing. Have you noticed that in Austria?",
+   "img": "news_img/20261202-1.jpg",
    "img_from": "article"
   },
   {
-   "title": "Sweden keeps minority government",
-   "gist": "Sweden’s prime minister has kept his post despite an election defeat for his side. His government will need support from other parties to act.",
-   "summary": "Ulf Kristersson was re-elected prime minister on Monday. The centre-left opposition won Sweden’s September election but could not form a governing coalition. Kristersson will lead a minority government on the right. Its ability to pass measures will depend on support from the far right. The result leaves Sweden with a government despite the opposition’s larger election win. The political balance could shape decisions before the next election.",
+   "title": "Potapova Citizenship Sparks Debate",
+   "gist": "Austrian public discussion has turned to the citizenship granted to tennis player Anastasia Potapova. Her public description of her Russian identity has added to the debate.",
+   "summary": "The controversy concerns the naturalisation of tennis player Anastasia Potapova. Potapova has described herself as Russian, according to the report. Her citizenship has prompted political and public reactions in Austria. The debate touches on how naturalisation decisions are made. The report describes the disagreement but does not establish that her citizenship has been withdrawn.",
    "words": [
     {
-     "en": "minority government",
-     "de": "Minderheitsregierung"
+     "en": "naturalisation",
+     "de": "Einbürgerung"
     },
     {
-     "en": "coalition",
-     "de": "Koalition"
+     "en": "citizenship",
+     "de": "Staatsbürgerschaft"
     },
     {
-     "en": "opposition",
-     "de": "Opposition"
+     "en": "controversy",
+     "de": "Kontroverse"
     }
    ],
    "shows": [],
-   "category": "europe",
-   "wiki": "Sweden",
+   "category": "politics",
+   "wiki": "Austria",
    "source": {
-    "name": "Le Monde",
-    "url": "https://www.lemonde.fr/en/archives-du-monde/01-12-2026/"
+    "name": "ORF",
+    "url": "https://orf.at/stories/3449776/"
    },
-   "host_open": "Sweden has a government, but its parliamentary support looks delicate. Did that surprise you?",
+   "host_open": "A sports story has become a citizenship debate. How does that look from Austria?",
+   "img": "news_img/20261202-2.jpg",
+   "img_from": "article"
+  },
+  {
+   "title": "Russia’s Attacks Hit Kyiv Homes",
+   "gist": "Russian drones and missiles struck Kyiv and other Ukrainian cities, damaging homes and the British ambassador’s residence. Ukrainian officials report civilian deaths and injuries as diplomatic efforts to end the war continue.",
+   "summary": "Russian drone and missile attacks hit Kyiv and other Ukrainian cities on Tuesday, December 1. Ukrainian officials said six people were killed and dozens were wounded. The British ambassador’s residence in Kyiv was damaged by fragments, but no one there was injured. Britain summoned Russia’s chargé d’affaires and said it did not believe the residence was directly targeted. Ukrainian officials said the attacks hit civilian areas and energy sites; Russia said it targeted infrastructure supporting Ukraine’s military industry. The attacks came as US-led efforts to end the war continued without a reported breakthrough.",
+   "words": [
+    {
+     "en": "missile attack",
+     "de": "Raketenangriff"
+    },
+    {
+     "en": "residence",
+     "de": "Wohnsitz"
+    },
+    {
+     "en": "ceasefire",
+     "de": "Waffenstillstand"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "Kyiv",
+   "source": {
+    "name": "Associated Press",
+    "url": "https://apnews.com/article/d5fbe5175ca3b5deb4baa7a6e61319d5"
+   },
+   "host_open": "Homes and essential services were hit in Ukraine. How do you feel about the renewed pressure on civilians?",
+   "img": "news_img/20261202-3.jpg",
+   "img_from": "wikipedia"
+  },
+  {
+   "title": "Ukraine Talks Draw Mixed Assessments",
+   "gist": "US envoys told senators that discussions with Russia and Ukraine have been detailed and may be advancing. Other officials and lawmakers say there is still no clear agreement on the table.",
+   "summary": "Jared Kushner and Steve Witkoff briefed US senators on efforts to end Russia’s war in Ukraine. Kushner said the discussions had been detailed and spoke of progress on possible postwar security arrangements. Secretary of State Marco Rubio said the talks had not been fruitful so far. Democratic Senator Chris Coons said he still did not understand exactly what proposals were being considered. Russia has continued attacks on Ukrainian civilian and energy infrastructure while the discussions proceed.",
+   "words": [
+    {
+     "en": "briefing",
+     "de": "Unterrichtung"
+    },
+    {
+     "en": "security guarantees",
+     "de": "Sicherheitsgarantien"
+    },
+    {
+     "en": "proposal",
+     "de": "Vorschlag"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "Ukraine",
+   "source": {
+    "name": "Associated Press",
+    "url": "https://apnews.com/article/aa7684a961364bdc64522beede7dcbb6"
+   },
+   "host_open": "There is optimism from one side of the negotiating table and caution from another. Did that surprise you?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "EU loan for Ukraine remains stalled",
-   "gist": "EU leaders have not agreed on a major budget package or a loan for Ukraine. They plan to return to the talks soon.",
-   "summary": "European Union leaders failed to agree on a budget package during talks in Brussels. A proposed loan of about 49 billion dollars for Ukraine is also in limbo. The negotiations exposed differences over how much countries should pay into the EU budget. Some governments want lower contributions. Others oppose further cuts or want spending restored. Leaders are expected to try again at a later meeting.",
+   "title": "EU Budget Debate Includes Ukraine Loan",
+   "gist": "European leaders are wrestling over the bloc’s next long-term budget and financial support for Ukraine. The choices could shape both EU priorities and Kyiv’s ability to plan ahead.",
+   "summary": "EU leaders are discussing the bloc’s budget for 2028 to 2034. The proposal is worth nearly 1.6 trillion euros. They are also debating a proposed 49-billion-dollar loan for Ukraine. Member states disagree over spending priorities and how much each should contribute. The budget is financed mainly by EU countries, with contributions linked to the size of their economies. Decisions will affect the bloc’s funding plans and support for Ukraine in the coming years.",
    "words": [
     {
-     "en": "in limbo",
-     "de": "ungeklärt"
+     "en": "long-term budget",
+     "de": "mehrjähriger Finanzrahmen"
+    },
+    {
+     "en": "loan",
+     "de": "Darlehen"
     },
     {
      "en": "contribution",
      "de": "Beitrag"
-    },
-    {
-     "en": "budget package",
-     "de": "Haushaltspaket"
     }
    ],
    "shows": [],
@@ -169,127 +169,127 @@
    "wiki": "European Union",
    "source": {
     "name": "Associated Press",
-    "url": "https://apnews.com/article/fd025046850b824b2e62def18408c6b6"
+    "url": "https://apnews.com/article/f073925a2ed77232e0d7db404600985e"
    },
-   "host_open": "Ukraine’s proposed loan is caught in a wider budget argument. How do you read that?",
+   "host_open": "The EU is balancing a huge budget against urgent needs. Which priority do you think will be hardest to agree on?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "New international defence bank launched",
-   "gist": "Nine countries have signed the charter for a new defence-focused bank. Its fundraising target is much larger than the money committed so far.",
-   "summary": "Nine countries signed the founding charter for the Defence Security and Resilience Bank in Luxembourg. Canada, Ukraine and several European countries are among the founders. The bank aims to raise about 100 billion euros. It plans to offer low-cost loans and guarantees for defence projects. So far, its upfront commitments are a little over four billion euros. Other countries have until the end of January 2027 to join the founding group.",
+   "title": "EU Commission Reports AI-Linked Cyberattack",
+   "gist": "The European Commission says it responded to a cyber campaign in which artificial intelligence was used. Officials say investigations are ongoing and that they have found no evidence of broad staff data loss.",
+   "summary": "The European Commission confirmed that it was targeted in a cyber campaign discovered on October 22. A spokesperson said artificial intelligence was used in the attack. The Commission temporarily shut down several applications as a precaution. Most of those services have since been restored. Officials said there was no known loss of data affecting staff generally, while the investigation continues. The Commission has not identified who was behind the attack or reported any ransom demand.",
    "words": [
     {
-     "en": "founding charter",
-     "de": "Gründungsurkunde"
+     "en": "cyber campaign",
+     "de": "Cyberkampagne"
     },
     {
-     "en": "low-cost loan",
-     "de": "zinsgünstiger Kredit"
+     "en": "precaution",
+     "de": "Vorsichtsmaßnahme"
     },
     {
-     "en": "commitment",
-     "de": "Zusage"
+     "en": "data loss",
+     "de": "Datenverlust"
     }
    ],
    "shows": [],
-   "category": "economy",
-   "wiki": "Luxembourg",
+   "category": "tech",
+   "wiki": "European Commission",
    "source": {
-    "name": "Gulf Times",
-    "url": "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/01/business-20261201-1-1796075811.pdf?ts=1796075811#page=4"
+    "name": "ORF",
+    "url": "https://orf.at/stories/3448677/"
    },
-   "host_open": "A new bank wants to raise a very large sum for defence. Does that surprise you?",
-   "img": "",
-   "img_from": ""
+   "host_open": "Even major institutions have to keep digital doors locked. Did you expect the Commission to face an AI-linked attack?",
+   "img": "news_img/20261202-6.jpg",
+   "img_from": "wikipedia"
   },
   {
-   "title": "North Korea leader visits China again",
-   "gist": "Kim Jong Un has renewed his focus on ties with China. The visit comes as Pyongyang also maintains close links with Russia.",
-   "summary": "North Korean leader Kim Jong Un has made another visit to China, according to reports. The visit is part of a recent effort to strengthen ties between Pyongyang and Beijing. China is North Korea’s largest trading partner. North Korea has also deepened ties with Russia in recent years. The diplomatic moves matter as regional powers weigh security and trade. Details of the visit and its outcomes are still emerging.",
+   "title": "Austrian Firms Rapidly Adopt AI",
+   "gist": "Nearly half of Austrian companies now report using artificial intelligence, up sharply from a year earlier. The rise points to how quickly the technology is moving into everyday business.",
+   "summary": "Statistics Austria found that 48 percent of companies used artificial intelligence. A year earlier, the figure was 30 percent. The survey was conducted between February and July. Companies also made greater use of paid cloud services. The data show a rapid change in business technology use. The figures do not say that every company uses AI in the same way.",
    "words": [
     {
-     "en": "diplomatic ties",
-     "de": "diplomatische Beziehungen"
+     "en": "adoption",
+     "de": "Einführung"
     },
     {
-     "en": "trading partner",
-     "de": "Handelspartner"
+     "en": "cloud services",
+     "de": "Cloud-Dienste"
     },
     {
-     "en": "regional power",
-     "de": "Regionalmacht"
+     "en": "survey",
+     "de": "Befragung"
     }
    ],
    "shows": [],
-   "category": "world",
-   "wiki": "China–North Korea relations",
-   "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/282ecac29612502bdb2a1a3f167f2497"
-   },
-   "host_open": "Beijing and Pyongyang are putting their relationship back in the spotlight. What is your impression?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Vienna offers winter energy protection",
-   "gist": "Vienna’s energy provider says it will not cut off household heating or power for unpaid bills this winter. The protection is due to last into February.",
-   "summary": "Wien Energie says it will not disconnect customers over unpaid bills from December 1 to February 15. The measure covers electricity, gas and district heating. It applies during the coldest part of the year. The announcement was included in a recent Austria news roundup. The policy may offer temporary relief to households facing payment problems. Customers still owe any unpaid bills under the reported measure.",
-   "words": [
-    {
-     "en": "disconnect",
-     "de": "abstellen"
-    },
-    {
-     "en": "unpaid bill",
-     "de": "unbezahlte Rechnung"
-    },
-    {
-     "en": "district heating",
-     "de": "Fernwärme"
-    }
-   ],
-   "shows": [],
-   "category": "politics",
-   "wiki": "Vienna",
-   "source": {
-    "name": "The Local Austria",
-    "url": "https://www.thelocal.at/20261130/today-in-austria-a-roundup-of-the-latest-news-on-monday-255"
-   },
-   "host_open": "Vienna is keeping the heat on for customers who owe bills this winter. How does that look from Austria?",
-   "img": "news_img/20261201-8.webp",
-   "img_from": "article"
-  },
-  {
-   "title": "Austria sets tourism worker quotas",
-   "gist": "Austria has agreed on seasonal work quotas for tourism jobs in 2027 and 2028. The plan is meant to help businesses prepare for staffing needs.",
-   "summary": "Austria has agreed on annual quotas of 6,250 seasonal tourism workers for 2027 and 2028. The allocation includes general places and a separate number for workers from the Western Balkans. The rules took effect on December 1, 2026. The Economic Chamber says the quotas should help hotels and restaurants plan ahead. Employers will still use the normal application process. The agreement does not automatically give anyone a right to work in Austria.",
-   "words": [
-    {
-     "en": "seasonal worker",
-     "de": "Saisonarbeitskraft"
-    },
-    {
-     "en": "quota",
-     "de": "Quote"
-    },
-    {
-     "en": "staffing",
-     "de": "Personalbesetzung"
-    }
-   ],
-   "shows": [],
-   "category": "economy",
+   "category": "tech",
    "wiki": "Austria",
    "source": {
-    "name": "The Local Austria",
-    "url": "https://www.thelocal.at/20261102/today-in-austria-a-roundup-of-the-latest-news-on-monday-252"
+    "name": "ORF",
+    "url": "https://orf.at/stories/3449792/"
    },
-   "host_open": "Tourism firms can now plan staffing under a longer quota deal. Did that surprise you?",
-   "img": "news_img/20261201-9.webp",
+   "host_open": "AI has moved from novelty to workplace tool for many firms. How does that look from your corner of Austria?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "Dolly Parton Lends Her Name to Deep-Sea Worm",
+   "gist": "Scientists have named a newly described deep-sea worm after Dolly Parton. It is an unexpected meeting of marine biology and pop culture.",
+   "summary": "Researchers named a deep-sea worm after singer Dolly Parton. The naming was reported by ORF’s science section. The animal lives in the deep ocean, far from everyday observation. Its name recognises Parton, while also drawing attention to deep-sea research. The report focuses on the naming and the scientific discovery. The article provides details about the organism and its classification.",
+   "words": [
+    {
+     "en": "deep-sea",
+     "de": "Tiefsee-"
+    },
+    {
+     "en": "species",
+     "de": "Art"
+    },
+    {
+     "en": "named after",
+     "de": "benannt nach"
+    }
+   ],
+   "shows": [],
+   "category": "fun",
+   "wiki": "Dolly Parton",
+   "source": {
+    "name": "ORF Science",
+    "url": "https://science.orf.at/stories/3238431/"
+   },
+   "host_open": "A deep-sea worm has acquired a very famous namesake. Did you see that coming?",
+   "img": "news_img/20261202-8.jpg",
    "img_from": "article"
+  },
+  {
+   "title": "UK Pulls Huw Edwards Documentary",
+   "gist": "Channel 4 withdrew a documentary about former broadcaster Huw Edwards shortly before it was due to air. The decision followed representations from abuse survivors and campaigners.",
+   "summary": "Channel 4 pulled a documentary about former BBC presenter Huw Edwards before its scheduled broadcast. The Guardian reported that survivors of child abuse and campaigners had made representations to the broadcaster. Channel 4 described the representations as unprecedented. The withdrawal has renewed attention on how broadcasters handle programmes involving abuse and vulnerable people. The report did not say when the documentary might be shown. The story concerns a UK broadcaster’s decision, not a new court finding about Edwards.",
+   "words": [
+    {
+     "en": "withdraw",
+     "de": "zurückziehen"
+    },
+    {
+     "en": "broadcaster",
+     "de": "Rundfunkanstalt"
+    },
+    {
+     "en": "survivor",
+     "de": "betroffene Person"
+    }
+   ],
+   "shows": [],
+   "category": "europe",
+   "wiki": "Channel 4",
+   "source": {
+    "name": "The Guardian",
+    "url": "https://www.theguardian.com/theguardian"
+   },
+   "host_open": "A programme was pulled just before broadcast. What do you think broadcasters should weigh most in such decisions?",
+   "img": "",
+   "img_from": ""
   }
  ]
 }
