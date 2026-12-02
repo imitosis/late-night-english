@@ -150,11 +150,13 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 .wkconf{position:absolute;left:140px;top:6px;width:220px;height:70px;z-index:2}.wkconf i{position:absolute;width:9px;height:13px;border-radius:2px;box-shadow:1px 1px 1px rgba(0,0,0,.15);animation:cpop .6s cubic-bezier(.3,1.6,.5,1) both}
 .wkconf i:nth-child(2){animation-delay:.08s}.wkconf i:nth-child(3){animation-delay:.16s}.wkconf i:nth-child(4){animation-delay:.24s}.wkconf i:nth-child(5){animation-delay:.32s}
 @keyframes cpop{0%{opacity:0;translate:0 14px}100%{opacity:1;translate:0 0}}
-.oas{display:flex;gap:12px;margin:10px 0 6px;padding-left:4px}.wkcard.wkdone{background:linear-gradient(160deg,#fffaf1 55%,#e6f2f8);border-color:#bcdcec;box-shadow:0 8px 22px rgba(74,163,204,.22)}.wkcard.wkdone .mug.on .stm{stroke:#4aa3cc}
+.mug .sh,.mug .band,.mug .rim{display:none}.mug.on .sh{display:block;fill:#2c7aa3;opacity:.9}.mug.on .band{display:block;fill:#f3ead9;opacity:.9}.mug.on .rim{display:block;fill:#7fc0de}
+.cupdesk .mug.on .sh{fill:#c9bca6}.cupdesk .mug.on .band{fill:#4aa3cc;opacity:.85}.cupdesk .mug.on .rim{fill:#fff}
+.oas{display:flex;gap:12px;margin:10px 0 6px;padding-left:4px}.wkcard.wkdone{background:linear-gradient(160deg,#fffaf1 55%,#e6f2f8);border-color:#bcdcec;box-shadow:0 8px 22px rgba(74,163,204,.22)}
 .bonus{display:flex;align-items:flex-end;gap:4px;margin-left:6px;padding-left:10px;border-left:1.5px dashed #d3c6b0}.bonus .mug{width:30px;height:30px}.bonus .mug svg{width:30px;height:30px}.bonus small{font-size:11px;font-weight:700;color:#4aa3cc;margin-left:2px}
 .mug{width:50px;height:50px;transform:rotate(var(--r))}.mug svg{width:50px;height:50px;overflow:visible}
 .mug .cup,.mug .hdl{fill:none;stroke:#cdbfa8;stroke-width:1.8;stroke-dasharray:3 2.6;stroke-linejoin:round}.mug .stm{fill:none;stroke:transparent;stroke-width:1.6;stroke-linecap:round}
-.mug.on .cup{fill:#4aa3cc;stroke:#4aa3cc;stroke-dasharray:none}.mug.on .hdl{stroke:#4aa3cc;stroke-dasharray:none;stroke-width:3}.mug.on svg{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(1px 2px 2px rgba(30,70,95,.35))}.mug.on .stm{stroke:#b9ab95;animation:steam 2.4s ease-in-out infinite}
+.mug.on .cup{fill:#4aa3cc;stroke:#4aa3cc;stroke-dasharray:none}.mug.on .hdl{stroke:#4aa3cc;stroke-dasharray:none;stroke-width:3}.mug.on svg{filter:drop-shadow(0 1px 1px rgba(30,60,80,.25))}.mug.on .stm{stroke:#c4b49c;animation:steam 2.4s ease-in-out infinite}
 @keyframes steam{0%,100%{opacity:.35;transform:translateY(1px)}50%{opacity:1;transform:translateY(-1px)}}
 
 
@@ -1419,9 +1421,9 @@ function openSeason(){const n=st.shows||0,season=Math.floor(Math.max(0,n-1)/SEAS
  $('#season').hidden=false}
 $('#wkCard').onclick=openSeason;$('#seasonX').onclick=()=>$('#season').hidden=true;$('#season').onclick=e=>{if(e.target.id==='season')$('#season').hidden=true};
 $('#obAgain2').onclick=()=>{document.querySelector('.tabs [data-v="home"]').click();setTimeout(obOpen,300)};
-const MUGSVG='<svg viewBox="0 0 40 40" aria-hidden="true"><path class="stm" d="M14 9c-2-2 2-3 0-5M20 9c-2-2 2-3 0-5M26 9c-2-2 2-3 0-5"/><path class="cup" d="M8 13h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/><path class="hdl" d="M32 16h2.5a4.5 4.5 0 0 1 0 9H32"/></svg>';
+const MUGSVG='<svg viewBox="0 0 40 40" aria-hidden="true"><path class="stm" d="M14 9c-2-2 2-3 0-5M20 9c-2-2 2-3 0-5M26 9c-2-2 2-3 0-5"/><path class="sh" d="M9.5 15h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/><path class="cup" d="M8 13h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/><path class="band" d="M8 18.5h24v3.5H8z"/><path class="rim" d="M8 13h24v2.2H8z"/><path class="hdl" d="M32 16h2.5a4.5 4.5 0 0 1 0 9H32"/></svg>';
 function wkCardRender(w){const done=w>=WEEK_GOAL;
- const marks=Array.from({length:WEEK_GOAL},(_,k)=>`<i class="mug ${k<w?'on':''}" style="--r:${[-4,3,-2][k]}deg"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="stm" d="M14 9c-2-2 2-3 0-5M20 9c-2-2 2-3 0-5M26 9c-2-2 2-3 0-5"/><path class="cup" d="M8 13h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/><path class="hdl" d="M32 16h2.5a4.5 4.5 0 0 1 0 9H32"/></svg></i>`).join('');
+ const marks=Array.from({length:WEEK_GOAL},(_,k)=>`<i class="mug ${k<w?'on':''}" style="--r:${[-4,3,-2][k]}deg"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="stm" d="M14 9c-2-2 2-3 0-5M20 9c-2-2 2-3 0-5M26 9c-2-2 2-3 0-5"/><path class="sh" d="M9.5 15h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/><path class="cup" d="M8 13h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/><path class="band" d="M8 18.5h24v3.5H8z"/><path class="rim" d="M8 13h24v2.2H8z"/><path class="hdl" d="M32 16h2.5a4.5 4.5 0 0 1 0 9H32"/></svg></i>`).join('');
  const extra=Math.max(0,w-WEEK_GOAL),bonus=extra?`<span class="bonus" aria-label="${extra} bonus">${Array.from({length:Math.min(extra,2)},()=>`<i class="mug on">${MUGSVG}</i>`).join('')}${extra>2?`<small>+${extra-2}</small>`:''}</span>`:'';
  $('#wkCard').classList.toggle('wkdone',done);
  const extraTxt=extra?w+' coffees this week – '+extra+' more than your goal!':'';
@@ -1438,7 +1440,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='128';
+const BUILD='129';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
