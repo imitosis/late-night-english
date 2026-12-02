@@ -332,7 +332,12 @@ svg.studio{display:none!important}
 .st-speak .ststat,.st-listen .ststat{display:flex}.st-listen .ststat{display:none}
 .callbar{display:none;justify-content:center;gap:18px;margin:16px 0 4px}
 body.rt .callbar{display:flex}body.rt .stbar .sbtn{display:none}
-.ctime{display:none;font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}body.rt .ctime{display:inline-flex;align-items:center;gap:6px}body.rt .ctime::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.backb{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:#fffaf1;color:var(--ink);display:grid;place-items:center;flex:none;margin-right:4px}.backb svg{width:20px;height:20px}
+.gring{width:20px;height:20px;transform:rotate(-90deg)}.gring circle{fill:none;stroke-width:2.6}.gbg{stroke:var(--line)}.gfg{stroke:var(--ink);stroke-dasharray:50.27;stroke-dashoffset:50.27;stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+.gok{fill:none;stroke:var(--bg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:none;transform:rotate(90deg);transform-origin:10px 10px}.ctime.done .gfg{fill:var(--ink)}.ctime.done .gok{display:block}
+body.rt #end{display:none}
+.ggoal{font-size:12px;color:var(--mute);font-weight:500}.ctime.done .ggoal{display:none}
+.ctime{display:none;font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}body.rt .ctime{display:inline-flex;align-items:center;gap:6px}
 .cb{width:56px;height:56px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:#fffaf1;color:var(--ink);display:grid;place-items:center;font-size:14px;font-weight:700}
 .cb svg{width:24px;height:24px}.cb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #muteBtn .sl{display:none}#muteBtn[aria-pressed=true] .sl{display:inline}
@@ -434,7 +439,7 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
   <p class="hint" id="watchPrep" style="text-align:center">Jimmy will ask you a quick question about it, then you tell him your favourite joke in your own words.</p>
  </div>
  <div id="talk" hidden>
-  <div class="sec chathead"><div class="ch"><span class="av" id="chAv"></span><div class="cht"><b>Jimmy</b><small id="talkTopic"></small></div></div><button id="viewBtn" class="tbtn" aria-label="Switch between video call and chat">Video</button><button id="end" class="tbtn">End show</button></div>
+  <div class="sec chathead"><button id="backBtn" class="backb" aria-label="Back to the start page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ch"><span class="av" id="chAv"></span><div class="cht"><b>Jimmy</b><small id="talkTopic"></small></div></div><button id="viewBtn" class="tbtn" aria-label="Switch between video call and chat">Video</button><button id="end" class="tbtn">End show</button></div>
   <div id="stage" hidden>
    <div class="stg st-idle" id="stg">
     <img class="bg ba" src="vc/bg-a.webp" alt=""><img class="bg bb" src="vc/bg-b.webp" alt="">
@@ -455,7 +460,7 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
     <div class="ststat" aria-hidden="true" id="stBars"><span class="sbars"><i></i><i></i><i></i><i></i><i></i></span></div><span id="stStatus" class="sr-only" aria-live="polite">Jimmy</span>
    </div>
    <p class="subs" id="subs" aria-live="polite"></p>
-   <div class="stbar"><span class="ctime" id="cTime" aria-label="Call time">0:00</span><button class="sbtn" id="ccBtn" aria-pressed="false">CC</button><button class="sbtn" id="trBtn" aria-pressed="false">Transcript</button></div>
+   <div class="stbar"><span class="ctime" aria-label="Call time, goal 10 minutes"><svg class="gring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" class="gbg"/><circle cx="10" cy="10" r="8" class="gfg" id="gFg"/><path class="gok" d="M6.5 10.2l2.4 2.4 4.6-4.8"/></svg><span id="cTime">0:00</span><small class="ggoal">/ 10 min</small></span><button class="sbtn" id="ccBtn" aria-pressed="false">CC</button><button class="sbtn" id="trBtn" aria-pressed="false">Transcript</button></div>
    <div class="callbar" id="callBar"><button class="cb" id="muteBtn" aria-pressed="false" aria-label="Mute microphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/><path class="sl" d="M3 3l18 18"/></svg></button><button class="cb" id="ccBtn2" aria-label="Subtitles">CC</button><button class="cb" id="trBtn2" aria-label="Transcript"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button><button class="cb hang" id="hangBtn" aria-label="End call"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-3.6 0-6.9 1.1-9.3 3-.5.4-.7 1-.5 1.6l.9 2.3c.3.7 1 1 1.7.8l3-1c.6-.2.9-.7.9-1.3v-1.6c1-.3 2.1-.5 3.3-.5s2.3.2 3.3.5v1.6c0 .6.4 1.1.9 1.3l3 1c.7.2 1.4-.1 1.7-.8l.9-2.3c.2-.6 0-1.2-.5-1.6C18.9 10.1 15.6 9 12 9z"/></svg></button></div>
   </div>
   <div class="chat" id="chat" aria-live="polite"></div>
@@ -1052,10 +1057,14 @@ $('#muteBtn').onclick=()=>{RT.mute(!RT.muted);$('#muteBtn').setAttribute('aria-p
 $('#ccBtn2').onclick=()=>{$('#ccBtn').click();$('#ccBtn2').setAttribute('aria-pressed',!!cfg.cc)};
 $('#trBtn2').onclick=()=>{$('#trBtn').click();$('#trBtn2').setAttribute('aria-pressed',document.body.classList.contains('trans'))};
 $('#hangBtn').onclick=()=>$('#end').click();
+$('#backBtn').onclick=()=>$('#end').click();
 $('#stg').addEventListener('click',()=>RT.interrupt());
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!RT.on)return;const tr=RT.stream&&RT.stream.getAudioTracks()[0];const dead=!tr||tr.readyState==='ended'||!RT.pc||!['connected','connecting','new'].includes(RT.pc.connectionState);
  if(dead){RT.stop();toast('Reconnecting …');goLive('resume')}else{try{RT.ac&&RT.ac.resume();RT.mac&&RT.mac.resume();RT.audio&&RT.audio.play()}catch(e){}}});
-setInterval(()=>{if(!RT.on)return;const s=Math.floor((Date.now()-RT.t0)/1000);$('#cTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000);
+const GOAL=600;
+setInterval(()=>{if(!RT.on||RT.conn)return;const s=Math.floor((Date.now()-RT.t0)/1000)+(RT.prev||0);RT.secs=s;$('#cTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ const p=Math.min(1,s/GOAL);$('#gFg').style.strokeDashoffset=(50.27*(1-p)).toFixed(2);document.querySelector('.ctime').classList.toggle('done',p>=1);
+ if(s>=GOAL-60&&!RT.finale){RT.finale=true;RT.send({type:'conversation.item.create',item:{type:'message',role:'system',content:[{type:'input_text',text:'About one minute left in tonight\'s show (10-minute goal). Over your next one or two turns: wrap up the debate, ask ONE final question, then react and say goodbye like a late-night host ("That\'s our show!"), praise one concrete thing he did well, and tell him he can hang up – or keep chatting if he likes. If he keeps talking, just carry on normally.'}]}})}},1000);
 $('#ccBtn').onclick=()=>{cfg.cc=!cfg.cc;LS.set('lne_cfg2',cfg);VC.lastText='';VC.apply()};
 $('#trBtn').onclick=()=>{const on=!document.body.classList.contains('trans');document.body.classList.toggle('trans',on);$('#trBtn').setAttribute('aria-pressed',on);if(on)toBottom(true)};
 
@@ -1104,7 +1113,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
  mute(on){this.muted=on;this.mic();VC.tick()},
  send(o){try{this.dc&&this.dc.readyState==='open'&&this.dc.send(JSON.stringify(o))}catch(e){}},
  async start(openPrompt){
-  this.stop();this.on=true;this.conn=true;this.muted=false;setTimeout(()=>{if(this.conn){this.conn=false;VC.tick()}},12000);this.t0=Date.now();document.body.classList.add('rt');this.thinking=true;VC.tick();
+  const keepT=/continuing the same conversation/.test(openPrompt||'')?(this.secs||0):0;this.stop();this.prev=keepT;this.secs=keepT;this.finale=keepT>=540;this.on=true;this.conn=true;this.muted=false;setTimeout(()=>{if(this.conn){this.conn=false;VC.tick()}},12000);this.t0=Date.now();document.body.classList.add('rt');this.thinking=true;VC.tick();
   const pc=new RTCPeerConnection();this.pc=pc;
   const a=this.audio||(this.audio=document.createElement('audio'));a.autoplay=true;a.setAttribute('playsinline','');
   let ready=0;const go=()=>{if(++ready===2)setTimeout(()=>this.on&&this.send({type:'response.create',response:{instructions:openPrompt}}),400)};
@@ -1174,7 +1183,7 @@ async function goLive(mode,opener,away){
  catch(e){RT.stop();toast('Video call failed ('+String(e.message||e).slice(0,60)+') – using chat.');cfg.view='chat';LS.set('lne_cfg2',cfg);VC.apply();return false}
 }
 function startShow(t,g,opener,mode){
- topic=t;gist=g;hist=[];sessFix=[];$('#chat').innerHTML='';VC.lastText='';$('#subs').textContent='';$('#lower').hidden=true;document.body.classList.remove('trans');$('#trBtn').setAttribute('aria-pressed',false);VC.apply();
+ topic=t;gist=g;hist=[];sessFix=[];RT.secs=0;$('#chat').innerHTML='';VC.lastText='';$('#subs').textContent='';$('#lower').hidden=true;document.body.classList.remove('trans');$('#trBtn').setAttribute('aria-pressed',false);VC.apply();
  document.body.classList.add('talking');$('#home').hidden=true;$('#summary').hidden=true;$('#talk').hidden=false;$('#talkTopic').textContent='Episode '+((st.shows||0)+1)+' · '+t;scrollTo(0,0);
  const lastDay=st.days.slice().sort().pop(),away=lastDay&&lastDay!==today()&&(new Date(today())-new Date(lastDay))/864e5>=7;
  if(cfg.view==='call'&&!inClaude()&&cfg.kO){goLive(mode,opener,away).then(ok=>{if(!ok)startShowChat(opener,mode,away)});return}
@@ -1226,11 +1235,11 @@ $('#end').onclick=async()=>{
  document.body.classList.remove('talking');$('#talk').hidden=true;const s=$('#summary');s.hidden=false;
  const ps=(r&&r.phrases)||[];ps.forEach(p=>keep(p.en,p.de));
  const fx=[];const seen=new Set();for(const f of [...((r&&r.fixes)||[]),...sessFix]){const k=(f.better||'').toLowerCase().replace(/[^a-z ]/g,'');if(!f.better||seen.has(k))continue;seen.add(k);if(!f.said){const m=(r&&r.fixes||[]).find(x=>x.better&&x.better.toLowerCase()===f.better.toLowerCase());if(m)f.said=m.said}fx.push(f)}fx.splice(5);
- s.innerHTML=`<div class="sec wraphead"><small class="lab">Episode ${st.shows} · ${esc(topic)}</small><h2>That's a wrap!</h2></div>
+ s.innerHTML=`<div class="sec wraphead"><small class="lab">Episode ${st.shows}${RT.secs?` · ${Math.max(1,Math.round(RT.secs/60))} min`:''} · ${esc(topic)}</small><h2>That's a wrap!</h2></div>
 <div class="wrapq"><span class="av">${JIMMY}</span><div><small class="lab">Jimmy says</small><p>${esc((r&&r.praise)||'Nice work – every show counts.')}</p></div></div>
 ${fx.length?`<div class="card wrapc"><small class="lab">What you said → better</small>${fx.map(f=>`<div class="fx">${f.said?`<s>${esc(f.said)}</s>`:''}<b>${esc(f.better)}</b></div>`).join('')}</div>`:''}
 ${ps.length?`<div class="card wrapc"><small class="lab">Saved to your phrases</small>${ps.map(p=>`<div class="ph">${p.said?`<s class="was">${esc(p.said)}</s>`:''}<div class="en">${esc(p.en)}</div><div class="de">${esc(p.de)}</div><div class="acts"><button class="ib" data-say="${esc(p.en)}" aria-label="Listen">${IC.spk}</button></div></div>`).join('')}</div>`:''}
-<button class="pri big" id="again">Next story</button>`;
+<button class="pri big" id="again">Back to the paper</button>`;
  s.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
  $('#again').onclick=()=>{s.hidden=true;$('#home').hidden=false;$('#topic').value=''};
 };
@@ -1326,7 +1335,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='100';
+const BUILD='101';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
