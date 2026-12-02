@@ -1438,7 +1438,7 @@ const CONF='<span class="wkconf" aria-hidden="true">'+[[49,-41,-85,-442,'#4aa3cc
 /* the burst plays whenever the home screen comes into view with a finished week (app opened / back from background) */
 function wkBurst(){const c=$('#wkCard');if(!c||!c.classList.contains('wkdone')||$('#home').hidden||document.hidden)return;const old=c.querySelector('.wkconf');if(old)old.remove();
  const box=document.createElement('span');box.innerHTML=CONF;const el=box.firstChild;c.prepend(el);const j=c.querySelector('.wkjim');if(j){j.classList.remove('yay');void j.offsetWidth;j.classList.add('yay')}setTimeout(()=>el.remove(),2200)}
-addEventListener('load',()=>setTimeout(wkBurst,900));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(wkBurst,600)});
+/* burst on open: switched off for now (02.12.) – maybe later */
 function wkCardHTML(w,drop,head,sub){const done=w>=WEEK_GOAL,extra=Math.max(0,w-WEEK_GOAL);
  const marks=Array.from({length:WEEK_GOAL},(_,k)=>`<i class="mug ${k<w?'on':''} ${drop&&k===Math.min(w,WEEK_GOAL)-1?'drop':''}" style="--r:${[-4,3,-2][k]}deg">${MUGSVG}</i>`).join('');
  let conf=(done&&head==='burst')?CONF:'';
@@ -1449,7 +1449,7 @@ function wkCardRender(w){$('#wkCard').classList.toggle('wkdone',w>=WEEK_GOAL);$(
 function celeReady(){const b=$('#celeGo');if(b){b.disabled=false;b.textContent='See what you said'}}
 function celebrate(w,ms,wait){const d=document.createElement('div');d.id='cele';d.setAttribute('role','dialog');d.setAttribute('aria-label','New coffee');
  d.innerHTML=`<div class="celin"><small class="lab">Coffee No. ${st.shows}</small><h2 class="ob-h">${ms?ms[0]:'+1 coffee!'}</h2><p class="ob-p">${ms?ms[1]:'Nice talk. Your cup is on the table.'}</p>
-  <div class="wkcard cele ${w>=WEEK_GOAL?'wkdone':''}">${w>=WEEK_GOAL?CONF:''}${wkCardHTML(w,true)}</div>${coffeeCardHTML(st.shows,true)}<button class="pri big" id="celeGo" style="margin-top:18px" ${wait?'disabled':''}>${wait?'<span class="spin"></span> Jimmy is writing your notes …':'See what you said'}</button></div>`;
+  <div class="wkcard cele ${w>=WEEK_GOAL?'wkdone':''}">${wkCardHTML(w,true)}</div>${coffeeCardHTML(st.shows,true)}<button class="pri big" id="celeGo" style="margin-top:18px" ${wait?'disabled':''}>${wait?'<span class="spin"></span> Jimmy is writing your notes …':'See what you said'}</button></div>`;
  document.body.append(d);setTimeout(()=>confetti(d),900);$('#celeGo').onclick=()=>{d.classList.add('out');setTimeout(()=>d.remove(),250)}}
 function renderStats(){
  const w=((st.wk||{})[weekKey()]||{}).shows||0,ws=weekStreak(),p=Math.min(1,w/WEEK_GOAL);
@@ -1462,7 +1462,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='143';
+const BUILD='144';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
