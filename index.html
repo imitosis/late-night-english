@@ -143,12 +143,12 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 .sheet{position:fixed;inset:0;z-index:35;background:rgba(31,26,21,.45);display:flex;align-items:flex-end}.sheet[hidden]{display:none}.sheetin{position:relative;width:100%;max-height:88dvh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;animation:shin .3s cubic-bezier(.3,1,.4,1)}
 @keyframes shin{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}.sclose{position:absolute;right:14px;top:12px;background:none;border:0;font-size:20px;color:var(--mute)}#season .ob-h{font-size:34px;margin:0}
 #stats{display:none!important}#v-me [hidden]{display:none!important}.pt{font-family:var(--serif);font-weight:400;font-size:24px;margin:0 0 8px}#v-me .card{margin-bottom:14px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.wkcard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin:4px 0 22px;padding:16px 16px 16px 18px;border-radius:18px;background:#fffaf1;border:1px solid var(--line);color:var(--ink);cursor:pointer;position:relative;font:inherit}
-.wkbody{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.wkbody .lab{margin:0}.wkbody b{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}.wksub{font-size:13.5px;color:var(--mute);line-height:1.35}
-.bms{display:flex;gap:6px;flex:none}.bm{width:30px;height:30px;display:grid;place-items:center}.bm svg{width:30px;height:30px;fill:none;stroke:var(--line);stroke-width:1.6;stroke-linejoin:round}
-.bm.on svg{fill:var(--ink);stroke:var(--ink);filter:drop-shadow(1px 2px 1.5px rgba(43,40,37,.25))}.bm.on:nth-child(1){transform:rotate(-4deg)}.bm.on:nth-child(3){transform:rotate(3deg)}
-.wkcard.wkdone{background:var(--ink);border-color:var(--ink);color:var(--bg)}.wkcard.wkdone .lab{color:#d8b47a}.wkcard.wkdone .wksub{color:rgba(246,241,231,.7)}.wkcard.wkdone .bm.on svg{fill:#d8b47a;stroke:#d8b47a;filter:none}
-.wkok{position:absolute;right:14px;top:12px;font-size:13px;color:#d8b47a;font-weight:700}
+.wkcard{display:block;width:100%;text-align:left;margin:86px 0 22px;padding:18px 18px 18px 18px;border-radius:20px;background:#fffaf1;border:1px solid var(--line);color:var(--ink);cursor:pointer;position:relative;font:inherit;box-shadow:0 6px 16px rgba(43,40,37,.07)}
+.wkpeek{position:absolute;right:18px;top:-84px;width:112px;height:auto;pointer-events:none;z-index:-1;filter:drop-shadow(0 -1px 3px rgba(43,40,37,.15))}
+.wkbody{display:flex;flex-direction:column;gap:2px;min-width:0}.wkbody .lab{margin:0}.wkbody b{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}.wksub{font-size:13.5px;color:var(--mute);line-height:1.35}
+.bms{display:flex;gap:8px;margin-top:10px}.bm{width:30px;height:30px;display:grid;place-items:center}.bm svg{width:30px;height:30px;fill:none;stroke:#c9bba5;stroke-width:1.5;stroke-linejoin:round;stroke-dasharray:3 2.5}
+.bm.on svg{fill:#4aa3cc;stroke:#4aa3cc;stroke-dasharray:none;filter:drop-shadow(1px 2px 1.5px rgba(30,70,95,.35))}.bm.on:nth-child(1){transform:rotate(-5deg)}.bm.on:nth-child(2){transform:rotate(2deg)}.bm.on:nth-child(3){transform:rotate(-2deg)}
+.wkcard.wkdone{background:#4aa3cc;border-color:#4aa3cc;color:#fbf7ef;box-shadow:0 8px 20px rgba(30,70,95,.25)}.wkcard.wkdone .lab{color:#fbf7ef;opacity:.85}.wkcard.wkdone .wksub{color:rgba(251,247,239,.85)}.wkcard.wkdone .bm.on svg{fill:#fbf7ef;stroke:#fbf7ef;filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.2))}
 .ob-hero{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin:8px 0 18px}.ob-hero .ob-av{width:120px;height:120px;border-radius:50%;background:none;box-shadow:0 8px 20px rgba(43,40,37,.15)}.ob-hero .ob-av img{width:100%;height:100%;display:block}#onb .ob-h{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.05;margin:0 0 10px}#onb .ob-p{font-size:17px;line-height:1.5;color:var(--ink)}
 .ob-av{width:96px;height:96px;border-radius:50%;overflow:hidden;background:#24164a}.ob-av svg{width:100%;height:100%;display:block}
 .ob-opts{display:grid;gap:10px}
@@ -1402,7 +1402,7 @@ $('#obAgain2').onclick=()=>{document.querySelector('.tabs [data-v="home"]').clic
 function wkCardRender(w){const done=w>=WEEK_GOAL;
  const marks=Array.from({length:WEEK_GOAL},(_,k)=>`<i class="bm ${k<w?'on':''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H11l-4.5 3.5V17h-2A1.5 1.5 0 0 1 3 15.5V7a1.5 1.5 0 0 1 1.5-1.5z"/></svg></i>`).join('');
  $('#wkCard').classList.toggle('wkdone',done);
- $('#wkCard').innerHTML=`<span class="wkbody"><small class="lab">This week</small><b>${done?'Done for this week':w+' of '+WEEK_GOAL+' talks'}</b><span class="wksub">${done?(w>WEEK_GOAL?'+'+(w-WEEK_GOAL)+' bonus – nice.':'Everything extra is a bonus.'):w?'Keep going – a little, but regularly.':'Three short talks a week make the difference.'}</span></span><span class="bms">${marks}</span>${done?'<span class="wkok" aria-hidden="true">✓</span>':''}`}
+ $('#wkCard').innerHTML=`<img class="wkpeek" src="vc/peek.png" alt=""><span class="wkbody"><small class="lab">This week</small><b>${done?'Done for this week!':w+' of '+WEEK_GOAL+' talks'}</b><span class="wksub">${done?(w>WEEK_GOAL?'+'+(w-WEEK_GOAL)+' bonus – I\'m impressed.':'See you next week – or just for fun.'):w?'Nice! A little, but regularly.':'Three short talks a week make the difference.'}</span><span class="bms">${marks}</span></span>`}
 function renderStats(){
  const w=((st.wk||{})[weekKey()]||{}).shows||0,ws=weekStreak(),p=Math.min(1,w/WEEK_GOAL);
  {const S=$('#stStreak');if(S){S.textContent=ws.n;$('#stShows').textContent=st.shows;$('#stPhr').textContent=st.saved.length}}
@@ -1414,7 +1414,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='118';
+const BUILD='119';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
