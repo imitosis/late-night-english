@@ -142,7 +142,15 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 .ob-hear{display:inline-flex;align-items:center;gap:8px;margin-top:6px;border:1px solid var(--line);background:#fffaf1;border-radius:999px;padding:8px 14px;font-weight:600}.ob-hear svg{width:18px;height:18px}
 .sheet{position:fixed;inset:0;z-index:35;background:rgba(31,26,21,.45);display:flex;align-items:flex-end}.sheet[hidden]{display:none}.sheetin{position:relative;width:100%;max-height:88dvh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;animation:shin .3s cubic-bezier(.3,1,.4,1)}
 @keyframes shin{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}.sclose{position:absolute;right:14px;top:12px;background:none;border:0;font-size:20px;color:var(--mute)}#season .ob-h{font-size:34px;margin:0}
-#stats{cursor:pointer}#v-me [hidden]{display:none!important}.pt{font-family:var(--serif);font-weight:400;font-size:24px;margin:0 0 8px}#v-me .card{margin-bottom:14px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#stats{display:none!important}#v-me [hidden]{display:none!important}.pt{font-family:var(--serif);font-weight:400;font-size:24px;margin:0 0 8px}#v-me .card{margin-bottom:14px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wkcard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:0;margin:6px 0 22px;padding:18px 16px;border-radius:22px;color:#fbf7ef;cursor:pointer;
+ background:radial-gradient(120% 90% at 85% 10%,rgba(255,255,255,.18),transparent 60%),#4aa3cc;box-shadow:0 2px 0 rgba(0,0,0,.08),0 10px 22px rgba(43,90,120,.22);position:relative;overflow:hidden}
+.wkcard::before{content:'';position:absolute;left:-10%;right:-10%;bottom:-34px;height:70px;background:#8a5e3c;border-radius:50% 50% 0 0/30px 30px 0 0;box-shadow:0 -3px 6px rgba(0,0,0,.18)}
+.wkcard::after{content:'';position:absolute;right:18px;top:14px;width:26px;height:26px;border-radius:50%;box-shadow:-7px 3px 0 0 #f6efe4;transform:rotate(-20deg);filter:drop-shadow(1px 2px 1px rgba(0,0,0,.2))}
+.wkav{position:relative;z-index:1;flex:none;width:68px;height:68px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #fbf7ef,0 6px 12px rgba(0,0,0,.2)}.wkav img{width:100%;height:100%;display:block}
+.wkbody{position:relative;z-index:1;display:flex;flex-direction:column;gap:2px;min-width:0}.wkbody small{font-size:12px;font-weight:600;letter-spacing:.04em;opacity:.85}.wkbody b{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.1;text-shadow:0 1px 1px rgba(0,0,0,.15)}.wksub{font-size:13.5px;opacity:.9;line-height:1.35}
+.tixrow{display:flex;gap:8px;margin-top:8px}.tix{width:34px;height:26px;border-radius:6px;background:rgba(251,247,239,.35);transform:rotate(var(--r));display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(251,247,239,.55)}
+.tix.on{background:#f6efe4;color:var(--gold);box-shadow:1px 3px 3px rgba(0,0,0,.22)}.tix svg{width:16px;height:16px}
 .ob-hero{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin:8px 0 18px}.ob-hero .ob-av{width:120px;height:120px;border-radius:50%;background:none;box-shadow:0 8px 20px rgba(43,40,37,.15)}.ob-hero .ob-av img{width:100%;height:100%;display:block}#onb .ob-h{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.05;margin:0 0 10px}#onb .ob-p{font-size:17px;line-height:1.5;color:var(--ink)}
 .ob-av{width:96px;height:96px;border-radius:50%;overflow:hidden;background:#24164a}.ob-av svg{width:100%;height:100%;display:block}
 .ob-opts{display:grid;gap:10px}
@@ -431,6 +439,7 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
  <div id="ptr" aria-hidden="true">Pull to refresh</div>
  <div id="home">
   <div id="recap"></div>
+  <button id="wkCard" class="wkcard" aria-label="Your season"></button>
   <div id="lastNight"></div>
   <small id="misDate" hidden></small>
   <div class="card miscard" id="misCard" hidden><span class="badge">Today's mission</span><p class="mis" id="misText"></p><button id="misDone" class="pri">Done it</button></div>
@@ -1390,8 +1399,13 @@ function openSeason(){const n=st.shows||0,season=Math.floor(Math.max(0,n-1)/SEAS
  $('#seasonBar').innerHTML=Array.from({length:SEASON},(_,i)=>`<i class="${i<ep?'on':''}"></i>`).join('');$('#seasonTxt').textContent=ep?`Episode ${ep} of ${SEASON}. ${SEASON-ep?SEASON-ep+' more to the season finale.':'Season finale – well done!'}`:'Your first episode is waiting.';
  const m=((st.wk||{})[weekKey()]||{}).mins||0;$('#seasonTxt').textContent+=m?` This week you talked ${Math.round(m)} min.`:'';
  $('#season').hidden=false}
-$('#stats').setAttribute('role','button');$('#stats').tabIndex=0;$('#stats').onclick=openSeason;$('#seasonX').onclick=()=>$('#season').hidden=true;$('#season').onclick=e=>{if(e.target.id==='season')$('#season').hidden=true};
+$('#wkCard').onclick=openSeason;$('#seasonX').onclick=()=>$('#season').hidden=true;$('#season').onclick=e=>{if(e.target.id==='season')$('#season').hidden=true};
 $('#obAgain2').onclick=()=>{document.querySelector('.tabs [data-v="home"]').click();setTimeout(obOpen,300)};
+function wkCardRender(w){const n=st.shows||0,season=Math.floor(Math.max(0,n-1)/SEASON)+1,ep=n?((n-1)%SEASON)+1:0,left=Math.max(0,WEEK_GOAL-w);
+ const head=!n?"Your first show is waiting":left===0?"Weekly goal done!":left===WEEK_GOAL?"3 shows this week?":left===1?"One more show this week":left+" more shows this week";
+ const sub=!n?"Pick a story – I'll call you.":left===0?"Everything extra is a bonus. See you tonight?":"A little, but regularly – that's how you get better.";
+ const tix=Array.from({length:WEEK_GOAL},(_,i)=>`<i class="tix ${i<w?'on':''}" style="--r:${[-6,3,-2][i]}deg">${i<w?'<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8-4.2-4.1 5.8-.8z" fill="currentColor"/></svg>':''}</i>`).join('');
+ $('#wkCard').innerHTML=`<span class="wkav">${JIMMY}</span><span class="wkbody"><small>Season ${season}${ep?' · Episode '+ep+' of '+SEASON:''}</small><b>${head}</b><span class="wksub">${sub}</span><span class="tixrow">${tix}</span></span>`}
 function renderStats(){
  const w=((st.wk||{})[weekKey()]||{}).shows||0,ws=weekStreak(),p=Math.min(1,w/WEEK_GOAL);
  {const S=$('#stStreak');if(S){S.textContent=ws.n;$('#stShows').textContent=st.shows;$('#stPhr').textContent=st.saved.length}}
@@ -1401,9 +1415,9 @@ function renderStats(){
  let hh='';for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);hh+=`<i class="${st.days.includes(d.toLocaleDateString('sv-SE'))?'d':''}" title="${d.toLocaleDateString('en-GB')}"></i>`}
  $('#days').innerHTML=hh;
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
- recapCard();
+ recapCard();wkCardRender(w);
 }
-const BUILD='116';
+const BUILD='117';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -1478,7 +1492,7 @@ const TOUR_HI="Welcome to your very own late-night show! Every night I watch you
 const TOUR=[
  {t:'#lastNight',s:"This is “Last night on TV”: the newest monologue from your favorites. Watch it right here, then tap “Watch & talk” – I'll call you and we chat about it."},
  {t:'#news .lead,#news .post',s:"And this is today's paper – fresh every morning, from Austria and the world. Pick any story and I'll call you about it."},
- {t:'#stats',s:"Your goal: three shows a week, about ten minutes each. Talking a little, but regularly, is what really makes your English better. Every show is one episode – twelve episodes make a season. Tap here anytime to see your season. Missed a day? No problem."},
+ {t:'#wkCard',s:"Your goal: three shows a week, about ten minutes each. Talking a little, but regularly, is what really makes your English better. Every show is one episode – twelve episodes make a season. Tap here anytime to see your season. Missed a day? No problem."},
  {t:'.tabs [data-v="gym"]',s:"Your phrase notebook. Every better way to say something that I suggest during a show lands here – read it, listen to it, and try it in your next show."},
  {t:'.tabs [data-v="me"]',s:"And here are your settings and your backup."}];
 let tourI=-1,instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
