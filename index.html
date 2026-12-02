@@ -1042,7 +1042,7 @@ SHOW PLAN: 1) Ask ONE easy listening question (one at a time; if he's unsure, gi
 
 /* ===== video call view (beta): Jimmy on stage, states from voice/mic/busy ===== */
 const VC={timer:null,mouthT:0,lastText:'',
- on(){return cfg.view==='call'},
+ on(){return cfg.view!=='chat'},
  apply(){document.body.classList.toggle('vcall',this.on());$('#stage').hidden=!this.on();$('#viewBtn').textContent=this.on()?'Chat':'Video';
   $('#ccBtn').setAttribute('aria-pressed',!!cfg.cc);$('#subs').hidden=!cfg.cc;
   clearInterval(this.timer);if(this.on())this.timer=setInterval(()=>this.tick(),150);this.tick()},
@@ -1188,13 +1188,13 @@ async function goLive(mode,opener,away){
  if(inClaude()||!cfg.kO){toast('Add your OpenAI key under Profile → Settings first');return false}
  const ctx=hist.length?`\nConversation so far:\n${transcript()}`:'';
  try{$('#stStatus').textContent='Connecting …';await RT.start(rtOpenPrompt(mode,opener,away)+ctx);return true}
- catch(e){RT.stop();toast('Video call failed ('+String(e.message||e).slice(0,60)+') – using chat.');cfg.view='chat';LS.set('lne_cfg2',cfg);VC.apply();return false}
+ catch(e){RT.stop();toast('Video call failed ('+String(e.message||e).slice(0,60)+') – using chat this time.');return false}
 }
 function startShow(t,g,opener,mode){
  topic=t;gist=g;hist=[];sessFix=[];RT.secs=0;$('#chat').innerHTML='';VC.lastText='';$('#subs').textContent='';$('#lower').hidden=true;document.body.classList.remove('trans');$('#trBtn').setAttribute('aria-pressed',false);VC.apply();
  document.body.classList.add('talking');$('#home').hidden=true;$('#summary').hidden=true;$('#talk').hidden=false;$('#talkTopic').textContent='Episode '+((st.shows||0)+1)+' · '+t;scrollTo(0,0);
  const lastDay=st.days.slice().sort().pop(),away=lastDay&&lastDay!==today()&&(new Date(today())-new Date(lastDay))/864e5>=7;
- if(cfg.view==='call'&&!inClaude()&&cfg.kO){goLive(mode,opener,away).then(ok=>{if(!ok)startShowChat(opener,mode,away)});return}
+ if(VC.on()&&!inClaude()&&cfg.kO){goLive(mode,opener,away).then(ok=>{if(!ok)startShowChat(opener,mode,away)});return}
  startShowChat(opener,mode,away)}
 function startShowChat(opener,mode,away){
  if(opener&&away){const o='Welcome back! I saved your seat. '+opener;hist.push({r:'host',t:o});hostBubble(o);speak(o)}
@@ -1344,7 +1344,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='107';
+const BUILD='108';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
