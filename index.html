@@ -892,10 +892,10 @@ async function loadNews(){
   if(v&&v.items){done(v.items,v.date===d?'today':'from '+new Date(v.date).toLocaleDateString('en-GB'))}else{done(FALLBACK,'sample topics')}
   return;
  }
- if(!cfg.kO){done(FALLBACK,'sample topics');$('#news').insertAdjacentHTML('beforeend','<p class="hint">Add your OpenAI key under Profile to get real news here every morning.</p>');return}
- /* 1) daily file prepared each morning on GitHub: instant */
+ /* 1) daily file prepared each morning on GitHub: instant – needs no key */
  try{const r=await fetch('https://raw.githubusercontent.com/imitosis/late-night-english/main/news.json?t='+Date.now(),{cache:'no-store'});
   if(r.ok){const j=await r.json();if(j&&j.date===d&&j.items&&j.items.length>=5){LS.set('lne_news8',j);done(j.items,'today');return}}}catch(e){}
+ if(!cfg.kO){const c=LS.get('lne_news8',null);if(c&&c.items&&c.items.length){done(c.items,'from '+new Date(c.date).toLocaleDateString('en-GB'))}else done(FALLBACK,'sample topics');$('#news').insertAdjacentHTML('beforeend','<p class="hint">Add your OpenAI key under Profile so Jimmy can talk with you.</p>');return}
  /* 2) fallback: search on the phone */
  NEWS=[];$('#newsDate').textContent='loading';
  renderNews([],'Jimmy is reading the paper …');
@@ -1344,7 +1344,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();
 }
-const BUILD='106';
+const BUILD='107';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
