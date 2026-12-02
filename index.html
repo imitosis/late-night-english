@@ -146,14 +146,11 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 .wkcard{--onair:#e2622e;display:block;width:100%;text-align:left;margin:44px 0 22px;padding:18px 140px 18px 18px;border-radius:20px;background:#fffaf1;border:1px solid var(--line);color:var(--ink);cursor:pointer;position:relative;font:inherit;box-shadow:0 6px 16px rgba(43,40,37,.07);min-height:104px}
 .wkjim{position:absolute;right:4px;bottom:0;height:192px;width:auto;pointer-events:none;filter:drop-shadow(-3px 3px 4px rgba(43,40,37,.22));border-bottom-right-radius:20px}
 .wkbody{display:flex;flex-direction:column;gap:2px;min-width:0}.wkbody .lab{margin:0}.wkbody b{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.1}.wksub{font-size:13.5px;color:var(--mute);line-height:1.35}
-.wkcard{padding-bottom:70px!important}.wkdesk{position:absolute;left:0;right:0;bottom:0;height:22px;background:#8a5e3c;box-shadow:0 -3px 6px rgba(0,0,0,.15);border-radius:0 0 19px 19px;z-index:2}
-.wkdesk::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:#a77650;border-radius:2px}
-.wkdesk .oas{position:absolute;left:16px;bottom:18px;display:flex;gap:12px;margin:0}
 .wkjim{z-index:1}.wkcard .wkbody{position:relative;z-index:3}
 .wkconf{position:absolute;left:150px;top:10px;width:180px;height:60px;z-index:0}.wkconf i{position:absolute;width:9px;height:13px;border-radius:2px;box-shadow:1px 1px 1px rgba(0,0,0,.15);animation:cpop .6s cubic-bezier(.3,1.6,.5,1) both}
 .wkconf i:nth-child(2){animation-delay:.08s}.wkconf i:nth-child(3){animation-delay:.16s}.wkconf i:nth-child(4){animation-delay:.24s}.wkconf i:nth-child(5){animation-delay:.32s}
 @keyframes cpop{0%{opacity:0;translate:0 14px}100%{opacity:1;translate:0 0}}
-.oas{display:flex;gap:12px;margin-top:12px;padding-left:4px}.wkcard.wkdone{background:linear-gradient(160deg,#fffaf1 55%,#e6f2f8);border-color:#bcdcec;box-shadow:0 8px 22px rgba(74,163,204,.22)}.wkcard.wkdone .mug.on .stm{stroke:#4aa3cc}
+.oas{display:flex;gap:12px;margin:10px 0 6px;padding-left:4px}.wkcard.wkdone{background:linear-gradient(160deg,#fffaf1 55%,#e6f2f8);border-color:#bcdcec;box-shadow:0 8px 22px rgba(74,163,204,.22)}.wkcard.wkdone .mug.on .stm{stroke:#4aa3cc}
 .bonus{display:flex;align-items:flex-end;gap:4px;margin-left:6px;padding-left:10px;border-left:1.5px dashed #d3c6b0}.bonus .mug{width:30px;height:30px}.bonus .mug svg{width:30px;height:30px}.bonus small{font-size:11px;font-weight:700;color:#4aa3cc;margin-left:2px}
 .mug{width:50px;height:50px;transform:rotate(var(--r))}.mug svg{width:50px;height:50px;overflow:visible}
 .mug .cup,.mug .hdl{fill:none;stroke:#cdbfa8;stroke-width:1.8;stroke-dasharray:3 2.6;stroke-linejoin:round}.mug .stm{fill:none;stroke:transparent;stroke-width:1.6;stroke-linecap:round}
@@ -1429,7 +1426,7 @@ function wkCardRender(w){const done=w>=WEEK_GOAL;
  $('#wkCard').classList.toggle('wkdone',done);
  const extraTxt=extra?w+' coffees this week – '+extra+' more than your goal!':'';
  const conf=done?'<span class="wkconf" aria-hidden="true">'+[[18,14,-20,'#4aa3cc'],[64,8,25,'#b08a66'],[120,18,-35,'#d8b47a'],[150,6,15,'#4aa3cc'],[96,30,40,'#e9a58c']].map(([x,y,r,c])=>`<i style="left:${x}px;top:${y}px;transform:rotate(${r}deg);background:${c}"></i>`).join('')+'</span>':'';
- $('#wkCard').innerHTML=`${conf}<span class="wkbody"><small class="lab">Coffee with Jimmy</small><b>${done?'Goal reached!':'Your weekly goal'}</b><span class="wksub">${done?(extra?extraTxt:'3 of 3 coffees – see you next week'):w?w+' of '+WEEK_GOAL+' coffees · '+(WEEK_GOAL-w)+' to go':'One talk = one coffee'}</span></span><img class="wkjim" src="vc/peek.png" alt=""><span class="wkdesk"><span class="oas">${marks}</span></span>`}
+ $('#wkCard').innerHTML=`${conf}<span class="wkbody"><small class="lab">Coffee with Jimmy</small><b>${done?'Goal reached!':'Your weekly goal'}</b><span class="oas">${marks}</span><span class="wksub">${done?(extra?extraTxt:'3 of 3 – see you next week'):w?w+' of '+WEEK_GOAL+' coffees · '+(WEEK_GOAL-w)+' to go':'One talk = one coffee'}</span></span><img class="wkjim" src="vc/peek.png" alt="">`}
 function renderStats(){
  const w=((st.wk||{})[weekKey()]||{}).shows||0,ws=weekStreak(),p=Math.min(1,w/WEEK_GOAL);
  {const S=$('#stStreak');if(S){S.textContent=ws.n;$('#stShows').textContent=st.shows;$('#stPhr').textContent=st.saved.length}}
@@ -1441,7 +1438,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal done – ${w} shows this week. Everything extra is a bonus.`:w?`${w} of ${WEEK_GOAL} shows this week.`:`New week, new season of fun – ${WEEK_GOAL} shows is the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='126';
+const BUILD='127';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
