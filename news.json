@@ -1,22 +1,51 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "items": [
   {
-   "title": "Austria Agrees Insolvency Fund Boost",
-   "gist": "The government has agreed to increase funding for a scheme that protects workers when employers become insolvent. The deal follows months of negotiations over how to secure payments owed to staff.",
-   "summary": "Austria’s coalition government has agreed to put more money into the Insolvency Remuneration Fund. The fund helps pay workers when their employer cannot meet its obligations. The agreement follows months of negotiations. The government says the change will strengthen this safety net. Details of the funding arrangement are in the report.",
+   "title": "Austria Agrees On Climate Law",
+   "gist": "Austria’s cabinet has approved a new climate law. The measure also includes changes to environmental reviews and carbon storage.",
+   "summary": "Austria’s cabinet approved a climate law on Wednesday, December 2. The package also includes changes to environmental impact assessments and rules for storing carbon dioxide. The government says the measures are part of its climate policy. The ORF report lists the decisions but does not give details of the law’s targets. The proposal is now a step forward in the legislative process.",
    "words": [
     {
-     "en": "insolvency",
-     "de": "Zahlungsunfähigkeit"
+     "en": "climate law",
+     "de": "Klimagesetz"
     },
     {
-     "en": "fund",
-     "de": "Fonds"
+     "en": "environmental review",
+     "de": "Umweltverträglichkeitsprüfung"
     },
     {
-     "en": "wages owed",
-     "de": "ausstehende Löhne"
+     "en": "carbon storage",
+     "de": "CO₂-Speicherung"
+    }
+   ],
+   "shows": [],
+   "category": "politics",
+   "wiki": "Austrian Parliament Building",
+   "source": {
+    "name": "ORF",
+    "url": "https://orf.at/"
+   },
+   "host_open": "Austria has put climate rules back on the agenda. What do you make of that?",
+   "img": "news_img/20261203-0.jpg",
+   "img_from": "wikipedia"
+  },
+  {
+   "title": "Austria Debates Pension Changes",
+   "gist": "Austria’s pension costs are forecast to rise over the next few years. Coalition parties agree that action is needed, but differ on what should change.",
+   "summary": "Austria’s pension commission says public pension spending could rise from about €19.3 billion this year to €27.2 billion in 2031. The government parties agree that measures are needed. The Social Democrats and People’s Party again rejected raising the retirement age. The ÖVP instead suggests incentives to encourage people to work longer. The NEOS party says more extensive reform may be needed.",
+   "words": [
+    {
+     "en": "pension spending",
+     "de": "Pensionsausgaben"
+    },
+    {
+     "en": "retirement age",
+     "de": "Pensionsantrittsalter"
+    },
+    {
+     "en": "incentive",
+     "de": "Anreiz"
     }
    ],
    "shows": [],
@@ -24,272 +53,243 @@
    "wiki": "Austria",
    "source": {
     "name": "ORF",
-    "url": "https://orf.at/stories/3449825/"
+    "url": "https://orf.at/"
    },
-   "host_open": "When a company fails, workers can be left waiting for money they earned. What do you think of this agreement?",
+   "host_open": "Pension reform is a long-term question with very personal effects. How does this debate look from your perspective?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Inflation Pressures Austrian Christmas Spending",
-   "gist": "Prices in Austria rose again in November, putting pressure on household budgets just before the holidays. The figures offer a fresh look at the cost of everyday life.",
-   "summary": "Austria’s annual inflation rate reached 3.2 percent in November, according to the report. The rate was above three percent. Higher prices can make food, gifts and other holiday costs harder to manage. The report links the figures to pressure on Christmas spending. The published figures are an early estimate and may later be revised.",
+   "title": "Vienna Sets A Cycling Speed Limit",
+   "gist": "Vienna plans to limit cyclists to 20 kilometres per hour on part of the Donaukanal route. The city says the rule is intended to improve safety in a busy area.",
+   "summary": "Vienna plans to introduce a speed limit for cyclists along the Donaukanal. The limit will be 20 kilometres per hour. The route is used by cyclists and pedestrians. ORF reports the planned change but does not give a start date in its news overview. The measure is part of a broader local debate about sharing public space safely.",
    "words": [
     {
-     "en": "inflation rate",
-     "de": "Inflationsrate"
+     "en": "speed limit",
+     "de": "Geschwindigkeitsbegrenzung"
     },
     {
-     "en": "household budget",
-     "de": "Haushaltsbudget"
+     "en": "pedestrian",
+     "de": "Fußgänger/in"
     },
     {
-     "en": "estimate",
-     "de": "Schätzung"
-    }
-   ],
-   "shows": [],
-   "category": "economy",
-   "wiki": "Austria",
-   "source": {
-    "name": "ORF",
-    "url": "https://orf.at/stories/3449767/"
-   },
-   "host_open": "Holiday shopping feels different when prices keep climbing. Have you noticed that in Austria?",
-   "img": "news_img/20261202-1.jpg",
-   "img_from": "article"
-  },
-  {
-   "title": "Potapova Citizenship Sparks Debate",
-   "gist": "Austrian public discussion has turned to the citizenship granted to tennis player Anastasia Potapova. Her public description of her Russian identity has added to the debate.",
-   "summary": "The controversy concerns the naturalisation of tennis player Anastasia Potapova. Potapova has described herself as Russian, according to the report. Her citizenship has prompted political and public reactions in Austria. The debate touches on how naturalisation decisions are made. The report describes the disagreement but does not establish that her citizenship has been withdrawn.",
-   "words": [
-    {
-     "en": "naturalisation",
-     "de": "Einbürgerung"
-    },
-    {
-     "en": "citizenship",
-     "de": "Staatsbürgerschaft"
-    },
-    {
-     "en": "controversy",
-     "de": "Kontroverse"
+     "en": "shared space",
+     "de": "gemeinsam genutzter Raum"
     }
    ],
    "shows": [],
    "category": "politics",
-   "wiki": "Austria",
+   "wiki": "Donaukanal",
    "source": {
     "name": "ORF",
-    "url": "https://orf.at/stories/3449776/"
+    "url": "https://orf.at/"
    },
-   "host_open": "A sports story has become a citizenship debate. How does that look from Austria?",
-   "img": "news_img/20261202-2.jpg",
-   "img_from": "article"
+   "host_open": "The Donaukanal is a busy route for all kinds of traffic. How do you feel about setting a speed limit there?",
+   "img": "news_img/20261203-2.jpg",
+   "img_from": "wikipedia"
   },
   {
-   "title": "Russia’s Attacks Hit Kyiv Homes",
-   "gist": "Russian drones and missiles struck Kyiv and other Ukrainian cities, damaging homes and the British ambassador’s residence. Ukrainian officials report civilian deaths and injuries as diplomatic efforts to end the war continue.",
-   "summary": "Russian drone and missile attacks hit Kyiv and other Ukrainian cities on Tuesday, December 1. Ukrainian officials said six people were killed and dozens were wounded. The British ambassador’s residence in Kyiv was damaged by fragments, but no one there was injured. Britain summoned Russia’s chargé d’affaires and said it did not believe the residence was directly targeted. Ukrainian officials said the attacks hit civilian areas and energy sites; Russia said it targeted infrastructure supporting Ukraine’s military industry. The attacks came as US-led efforts to end the war continued without a reported breakthrough.",
+   "title": "Deadly Russian Strikes Hit Ukrainian Cities",
+   "gist": "Russian attacks on Kyiv and Kharkiv killed civilians, Ukrainian officials say. The strikes also damaged buildings and disrupted essential services.",
+   "summary": "Russian attacks hit Kyiv and Kharkiv on Wednesday, December 2. Ukrainian officials said 14 people were killed in the attacks. A residential building was hit in Zaporizhzhia, and officials said people might be trapped under rubble. Ukraine reported power outages in Kyiv and several other regions. Russia and Ukraine continue to report attacks on targets across the country as the war approaches its fifth year.",
    "words": [
     {
-     "en": "missile attack",
-     "de": "Raketenangriff"
+     "en": "air strike",
+     "de": "Luftangriff"
     },
     {
-     "en": "residence",
-     "de": "Wohnsitz"
+     "en": "power outage",
+     "de": "Stromausfall"
     },
     {
-     "en": "ceasefire",
-     "de": "Waffenstillstand"
+     "en": "rubble",
+     "de": "Trümmer"
     }
    ],
    "shows": [],
    "category": "world",
    "wiki": "Kyiv",
    "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/d5fbe5175ca3b5deb4baa7a6e61319d5"
+    "name": "AP News",
+    "url": "https://apnews.com/article/5f9fcd99992f6305a0a738c6a37637cc"
    },
-   "host_open": "Homes and essential services were hit in Ukraine. How do you feel about the renewed pressure on civilians?",
-   "img": "news_img/20261202-3.jpg",
+   "host_open": "Civilians have again been caught in attacks in Ukraine. How are you feeling about this news?",
+   "img": "news_img/20261203-3.jpg",
    "img_from": "wikipedia"
   },
   {
-   "title": "Ukraine Talks Draw Mixed Assessments",
-   "gist": "US envoys told senators that discussions with Russia and Ukraine have been detailed and may be advancing. Other officials and lawmakers say there is still no clear agreement on the table.",
-   "summary": "Jared Kushner and Steve Witkoff briefed US senators on efforts to end Russia’s war in Ukraine. Kushner said the discussions had been detailed and spoke of progress on possible postwar security arrangements. Secretary of State Marco Rubio said the talks had not been fruitful so far. Democratic Senator Chris Coons said he still did not understand exactly what proposals were being considered. Russia has continued attacks on Ukrainian civilian and energy infrastructure while the discussions proceed.",
+   "title": "Russian Drone Nears German Embassy",
+   "gist": "A Russian drone crashed near Germany’s embassy in Kyiv during an attack on the Ukrainian capital. The blast broke windows at the embassy, according to reports cited by ORF.",
+   "summary": "A Russian drone came down near the German embassy in Kyiv during an attack on the city. The explosion reportedly broke several embassy windows. Ukrainian officials said fragments had damaged the British ambassador’s residence the day before. Austria’s embassy in Kyiv was also damaged in an attack in November. The incidents have raised concerns about the risks faced by diplomatic missions in the city.",
    "words": [
     {
-     "en": "briefing",
-     "de": "Unterrichtung"
+     "en": "embassy",
+     "de": "Botschaft"
     },
     {
-     "en": "security guarantees",
-     "de": "Sicherheitsgarantien"
+     "en": "blast",
+     "de": "Explosion"
     },
     {
-     "en": "proposal",
-     "de": "Vorschlag"
+     "en": "diplomatic mission",
+     "de": "diplomatische Vertretung"
     }
    ],
    "shows": [],
    "category": "world",
-   "wiki": "Ukraine",
+   "wiki": "Kyiv",
    "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/aa7684a961364bdc64522beede7dcbb6"
+    "name": "ORF",
+    "url": "https://news.orf.at/"
    },
-   "host_open": "There is optimism from one side of the negotiating table and caution from another. Did that surprise you?",
-   "img": "",
-   "img_from": ""
+   "host_open": "Diplomatic buildings have been affected by the violence in Kyiv. What stands out to you about this development?",
+   "img": "news_img/20261203-4.jpg",
+   "img_from": "wikipedia"
   },
   {
-   "title": "EU Budget Debate Includes Ukraine Loan",
-   "gist": "European leaders are wrestling over the bloc’s next long-term budget and financial support for Ukraine. The choices could shape both EU priorities and Kyiv’s ability to plan ahead.",
-   "summary": "EU leaders are discussing the bloc’s budget for 2028 to 2034. The proposal is worth nearly 1.6 trillion euros. They are also debating a proposed 49-billion-dollar loan for Ukraine. Member states disagree over spending priorities and how much each should contribute. The budget is financed mainly by EU countries, with contributions linked to the size of their economies. Decisions will affect the bloc’s funding plans and support for Ukraine in the coming years.",
+   "title": "China Tests A Space Weapon",
+   "gist": "The US Defence Department says China recently tested a new weapon in space. The claim adds to concern about military competition beyond Earth.",
+   "summary": "The US Defence Department said China recently tested a new weapon in space. The department said the test showed that space is increasingly treated as a possible area of conflict. It also said the system could threaten US security interests. The report did not give details of the weapon or the test. China’s position was not included in ORF’s brief report.",
    "words": [
     {
-     "en": "long-term budget",
-     "de": "mehrjähriger Finanzrahmen"
+     "en": "space weapon",
+     "de": "Weltraumwaffe"
     },
     {
-     "en": "loan",
-     "de": "Darlehen"
+     "en": "security interest",
+     "de": "Sicherheitsinteresse"
     },
     {
-     "en": "contribution",
-     "de": "Beitrag"
+     "en": "military competition",
+     "de": "militärischer Wettbewerb"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "Outer space",
+   "source": {
+    "name": "ORF",
+    "url": "https://news.orf.at/"
+   },
+   "host_open": "Military technology is reaching farther beyond Earth. Did this report surprise you?",
+   "img": "news_img/20261203-5.jpg",
+   "img_from": "wikipedia"
+  },
+  {
+   "title": "Swedish Prime Minister Wins Another Term",
+   "gist": "Sweden’s parliament has re-elected Ulf Kristersson as prime minister. His centre-right government is set to remain in office despite losing the election, after a political ally switched sides.",
+   "summary": "Sweden’s parliament re-elected Ulf Kristersson as prime minister on December 1. His centre-right side had lost the recent election. A party from the left-leaning bloc switched sides, helping Kristersson secure another term. The result means his government will lead without an electoral victory. The political shift has drawn attention to how parliamentary support can shape government formation.",
+   "words": [
+    {
+     "en": "re-elected",
+     "de": "wiedergewählt"
+    },
+    {
+     "en": "parliamentary support",
+     "de": "parlamentarische Unterstützung"
+    },
+    {
+     "en": "bloc",
+     "de": "politischer Block"
     }
    ],
    "shows": [],
    "category": "europe",
-   "wiki": "European Union",
+   "wiki": "Riksdag",
    "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/f073925a2ed77232e0d7db404600985e"
+    "name": "The Guardian",
+    "url": "https://www.theguardian.com/theguardian/2026/dec/01"
    },
-   "host_open": "The EU is balancing a huge budget against urgent needs. Which priority do you think will be hardest to agree on?",
+   "host_open": "Sweden’s election story took an unexpected parliamentary turn. Did that surprise you?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "EU Commission Reports AI-Linked Cyberattack",
-   "gist": "The European Commission says it responded to a cyber campaign in which artificial intelligence was used. Officials say investigations are ongoing and that they have found no evidence of broad staff data loss.",
-   "summary": "The European Commission confirmed that it was targeted in a cyber campaign discovered on October 22. A spokesperson said artificial intelligence was used in the attack. The Commission temporarily shut down several applications as a precaution. Most of those services have since been restored. Officials said there was no known loss of data affecting staff generally, while the investigation continues. The Commission has not identified who was behind the attack or reported any ransom demand.",
+   "title": "Austria Moves To Protect Disabled People",
+   "gist": "Proposed changes to Austria’s social assistance rules would increase the savings allowance for people with disabilities. The plan has drawn criticism from Upper Austria over the expected costs.",
+   "summary": "Austria’s National Council social affairs committee is due to consider changes to social assistance rules. One proposal would double the asset allowance for people with disabilities from about €7,379. Another would remove a requirement for some adults to take legal action to clarify parental support. Upper Austria has criticised the proposals, citing high costs. Disability advocates and the federal Social Ministry have questioned that criticism.",
    "words": [
     {
-     "en": "cyber campaign",
-     "de": "Cyberkampagne"
+     "en": "asset allowance",
+     "de": "Vermögensfreibetrag"
     },
     {
-     "en": "precaution",
-     "de": "Vorsichtsmaßnahme"
+     "en": "social assistance",
+     "de": "Sozialhilfe"
     },
     {
-     "en": "data loss",
-     "de": "Datenverlust"
+     "en": "legal requirement",
+     "de": "gesetzliche Verpflichtung"
     }
    ],
    "shows": [],
-   "category": "tech",
-   "wiki": "European Commission",
-   "source": {
-    "name": "ORF",
-    "url": "https://orf.at/stories/3448677/"
-   },
-   "host_open": "Even major institutions have to keep digital doors locked. Did you expect the Commission to face an AI-linked attack?",
-   "img": "news_img/20261202-6.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "Austrian Firms Rapidly Adopt AI",
-   "gist": "Nearly half of Austrian companies now report using artificial intelligence, up sharply from a year earlier. The rise points to how quickly the technology is moving into everyday business.",
-   "summary": "Statistics Austria found that 48 percent of companies used artificial intelligence. A year earlier, the figure was 30 percent. The survey was conducted between February and July. Companies also made greater use of paid cloud services. The data show a rapid change in business technology use. The figures do not say that every company uses AI in the same way.",
-   "words": [
-    {
-     "en": "adoption",
-     "de": "Einführung"
-    },
-    {
-     "en": "cloud services",
-     "de": "Cloud-Dienste"
-    },
-    {
-     "en": "survey",
-     "de": "Befragung"
-    }
-   ],
-   "shows": [],
-   "category": "tech",
+   "category": "politics",
    "wiki": "Austria",
    "source": {
     "name": "ORF",
-    "url": "https://orf.at/stories/3449792/"
+    "url": "https://news.orf.at/"
    },
-   "host_open": "AI has moved from novelty to workplace tool for many firms. How does that look from your corner of Austria?",
+   "host_open": "These proposed rules could affect the financial security of disabled people. How does that look from Austria?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Dolly Parton Lends Her Name to Deep-Sea Worm",
-   "gist": "Scientists have named a newly described deep-sea worm after Dolly Parton. It is an unexpected meeting of marine biology and pop culture.",
-   "summary": "Researchers named a deep-sea worm after singer Dolly Parton. The naming was reported by ORF’s science section. The animal lives in the deep ocean, far from everyday observation. Its name recognises Parton, while also drawing attention to deep-sea research. The report focuses on the naming and the scientific discovery. The article provides details about the organism and its classification.",
+   "title": "Record Swimming Marks In Beijing",
+   "gist": "A wave of world records has continued at the swimming world championships in Beijing. The performances are putting the focus on a fast-moving competition.",
+   "summary": "The swimming world championships in Beijing have seen a series of world records. ORF’s news overview says the record-breaking performances are continuing. The competition brings together swimmers from many countries. The report does not specify the latest record holders or events. The results add to the championships’ growing sporting interest.",
    "words": [
     {
-     "en": "deep-sea",
-     "de": "Tiefsee-"
+     "en": "world record",
+     "de": "Weltrekord"
     },
     {
-     "en": "species",
-     "de": "Art"
+     "en": "championships",
+     "de": "Meisterschaften"
     },
     {
-     "en": "named after",
-     "de": "benannt nach"
+     "en": "performance",
+     "de": "Leistung"
     }
    ],
    "shows": [],
    "category": "fun",
-   "wiki": "Dolly Parton",
+   "wiki": "Beijing",
    "source": {
-    "name": "ORF Science",
-    "url": "https://science.orf.at/stories/3238431/"
+    "name": "ORF",
+    "url": "https://orf.at/"
    },
-   "host_open": "A deep-sea worm has acquired a very famous namesake. Did you see that coming?",
-   "img": "news_img/20261202-8.jpg",
-   "img_from": "article"
+   "host_open": "A string of records can make a championship especially exciting. Which sport do you most enjoy watching?",
+   "img": "news_img/20261203-8.jpg",
+   "img_from": "wikipedia"
   },
   {
-   "title": "UK Pulls Huw Edwards Documentary",
-   "gist": "Channel 4 withdrew a documentary about former broadcaster Huw Edwards shortly before it was due to air. The decision followed representations from abuse survivors and campaigners.",
-   "summary": "Channel 4 pulled a documentary about former BBC presenter Huw Edwards before its scheduled broadcast. The Guardian reported that survivors of child abuse and campaigners had made representations to the broadcaster. Channel 4 described the representations as unprecedented. The withdrawal has renewed attention on how broadcasters handle programmes involving abuse and vulnerable people. The report did not say when the documentary might be shown. The story concerns a UK broadcaster’s decision, not a new court finding about Edwards.",
+   "title": "An Early Ice Wine Harvest In Austria",
+   "gist": "Winemakers in Upper Austria have picked the region’s first ice wine grapes of 2026. The harvest depends on freezing conditions that concentrate the grapes’ sugars.",
+   "summary": "The first ice wine grapes of 2026 have been harvested in Upper Austria. Ice wine grapes are picked while frozen, usually in very cold weather. The freezing process helps concentrate the sugars in the grapes. ORF reports the harvest but does not name the vineyard or give production figures. The harvest marks a seasonal moment for the region’s wine producers.",
    "words": [
     {
-     "en": "withdraw",
-     "de": "zurückziehen"
+     "en": "ice wine",
+     "de": "Eiswein"
     },
     {
-     "en": "broadcaster",
-     "de": "Rundfunkanstalt"
+     "en": "harvest",
+     "de": "Ernte"
     },
     {
-     "en": "survivor",
-     "de": "betroffene Person"
+     "en": "grape",
+     "de": "Weintraube"
     }
    ],
    "shows": [],
-   "category": "europe",
-   "wiki": "Channel 4",
+   "category": "fun",
+   "wiki": "Upper Austria",
    "source": {
-    "name": "The Guardian",
-    "url": "https://www.theguardian.com/theguardian"
+    "name": "ORF",
+    "url": "https://on.orf.at/"
    },
-   "host_open": "A programme was pulled just before broadcast. What do you think broadcasters should weigh most in such decisions?",
-   "img": "",
-   "img_from": ""
+   "host_open": "Ice wine begins with grapes picked in the cold. Have you ever tasted it?",
+   "img": "news_img/20261203-9.jpg",
+   "img_from": "article"
   }
  ]
 }
