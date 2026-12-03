@@ -1,6 +1,33 @@
 {
- "updated": "2026-12-02T11:53Z",
+ "updated": "2026-12-03T07:51Z",
  "items": [
+  {
+   "show": "The Tonight Show",
+   "host": "Jimmy Fallon",
+   "title": "Trump Hosts White House Christmas Party, Huang Grilled by Congress Over Affair with Alleged Spy",
+   "id": "JNcpwg33LkQ",
+   "published": "2026-12-03T04:35:18+00:00",
+   "desc": "Jimmy addresses the latest news, like NVIDIA CEO Jensen Huang facing congressional questioning over his affair with an alleged spy, Disney+ and Hulu merging into one streaming app and Smucker's announcing the U.S. is on the verge of an Uncrustables shortage.\n\nThe Tonight Show Starring Jimmy Fallon. Stream now on Peacock:",
+   "recap": {
+    "topics": [
+     "Trump’s White House Christmas party",
+     "Jensen Huang’s congressional questioning over an alleged spy affair",
+     "Disney+ and Hulu combining into one app",
+     "A possible Uncrustables shortage"
+    ],
+    "jokes": [
+     "Trump hosted a White House Christmas party, putting politics on the holiday guest list.",
+     "Jensen Huang faced questions from Congress about an affair with an alleged spy.",
+     "Disney+ and Hulu are merging, so viewers may have one fewer app to open.",
+     "Smucker’s warned that the U.S. could be nearing an Uncrustables shortage."
+    ],
+    "questions": [
+     "Who hosted a Christmas party at the White House?",
+     "Which two streaming services were said to be merging?",
+     "What Smucker’s product might the U.S. face a shortage of?"
+    ]
+   }
+  },
   {
    "show": "Jimmy Kimmel Live!",
    "host": "Jimmy Kimmel",
@@ -25,28 +52,6 @@
      "What company might the U.S. government buy a stake in?",
      "Which Nvidia executive testified before congressional committees?",
      "What month did newscasters react to arriving?"
-    ]
-   }
-  },
-  {
-   "show": "The Tonight Show",
-   "host": "Jimmy Fallon",
-   "title": "Trump Receives Rug with His Face on It, Chuck Schumer Reelected as Senate Majority Leader",
-   "id": "V5YbgVwkWvU",
-   "published": "2026-12-02T04:35:01+00:00",
-   "desc": "Jimmy addresses the latest news, like Donald Trump Jr. appearing on a podcast with a giant gash on his forehead, Pantone unveiling 2027's Color of the Year and the president of Azerbaijan gifting Trump a rug with his face on it.\n\nThe Tonight Show Starring Jimmy Fallon. Stream now on Peacock:",
-   "recap": {
-    "topics": [
-     "Trump receives a rug featuring his face",
-     "Chuck Schumer’s Senate leadership reelection",
-     "Donald Trump Jr.’s forehead injury",
-     "Pantone’s 2027 Color of the Year"
-    ],
-    "jokes": [],
-    "questions": [
-     "What unusual gift did Azerbaijan’s president give Trump?",
-     "What did Pantone unveil for 2027?",
-     "What was notable about Donald Trump Jr.’s appearance on a podcast?"
     ]
    }
   },
