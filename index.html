@@ -1416,8 +1416,8 @@ function dueCards(){const d=dayN();return deck().filter(p=>!p.c.star&&(p.c.due||
 function pracDone(){return ((st.wk||{})[weekKey()]||{}).prac||[]}
 function tabBadge(){const b=document.querySelector('.tabs [data-v="gym"]');if(!b)return;const n=pracDone().includes(dayN())?0:dueCards().length;let s=b.querySelector('.tbadge');if(!s){s=document.createElement('span');s.className='tbadge';b.querySelector('.ti').append(s)}s.textContent=n||'';s.hidden=!n}
 function renderWarm(){const W=$('#warm');if(!W)return;const n=dueCards().length,done=pracDone().includes(dayN());
- W.innerHTML=`<div class="card warm ${done?'wdone':''}"><span class="av">${JIMMY}</span><div class="wtx"><small class="lab">Warm-up before coffee</small>${done?`<b>Done for today ${COOKIE}</b><span class="hint">Nice! Jimmy will listen for your phrases tonight.</span>`:n?`<b>${n} card${n>1?'s':''} ready · 1 minute</b><span class="hint">Say it out loud, flip, done. Earns you a cookie.</span>`:`<b>All caught up</b><span class="hint">New cards come from your next coffee with Jimmy.</span>`}</div>${!done&&n?'<button class="pri" id="warmGo">Start</button>':''}</div>`;
- const g=$('#warmGo');if(g)g.onclick=()=>flashStart()}
+ W.innerHTML=`<div class="card warm ${done?'wdone':''}"><span class="av">${JIMMY}</span><div class="wtx"><small class="lab">Warm-up before coffee</small>${done?`<b>Done for today ${COOKIE}</b><span class="hint">Nice! Jimmy will listen for your phrases tonight.</span>`:n?`<b>${n} card${n>1?'s':''} ready · 1 minute</b><span class="hint">Say it out loud, flip, done. Earns you a cookie.</span>`:`<b>All caught up</b><span class="hint">New cards come from your next coffee with Jimmy.</span>`}</div>${!done&&n?'<button class="pri" id="warmGo">Start</button>':deck().length?'<button class="wchip" id="warmMore">Practise more</button>':''}</div>`;
+ const g=$('#warmGo');if(g)g.onclick=()=>flashStart();const m=$('#warmMore');if(m)m.onclick=()=>flashStart(true)}
 let fRec=null;
 async function flashMic(b,p,flip){const res=$('#fRes');
  if(fRec){fRec=null;d0();b.disabled=true;b.innerHTML='<span class="spin"></span> Listening …';
@@ -1431,7 +1431,7 @@ async function flashMic(b,p,flip){const res=$('#fRes');
  catch(err){flip();res.textContent='Microphone blocked – allow it in the phone settings.'}
  function d0(){document.querySelectorAll('#flash .fmic').forEach(x=>x.classList.remove('rec'))}
  function reset(){document.querySelectorAll('#flash .fmic').forEach(x=>{x.disabled=false;x.classList.remove('rec');x.innerHTML=IC.mic+' Try again'})}}
-function flashStart(){const q=dueCards();if(!q.length)return;let i=0,again=new Set();const total=q.length;
+function flashStart(more){const q=more?deck().filter(p=>!p.c.star).sort(()=>Math.random()-.5).slice(0,5):dueCards();if(!q.length)return;let i=0,again=new Set();const total=q.length;
  const d=document.createElement('div');d.id='flash';d.setAttribute('role','dialog');document.body.append(d);document.body.classList.add('flashing');
  const close=()=>{if(fRec){fRec=null;Rec.stop().catch(()=>{})}d.classList.add('out');setTimeout(()=>{d.remove();document.body.classList.remove('flashing')},250);renderMine()};
  const show=()=>{const p=q[i];if(!p)return finish();const front=p.said?`<small class="lab">You said</small><p class="fsaid">${esc(p.said)}</p><small class="lab">How do you say it better?</small>`:`<small class="lab">How do you say it in English?</small><p class="fsaid de">${esc(p.de||'…')}</p>`;
@@ -1618,7 +1618,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='176';
+const BUILD='177';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
