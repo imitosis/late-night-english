@@ -1529,7 +1529,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='166';
+const BUILD='167';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -1606,24 +1606,25 @@ const TOUR=[
  {t:'#lastNight',s:"This is last night's monologue – Kimmel, Fallon or Meyers. Watch it, tap “Watch & talk”, and I'll give you a call!"},
  {t:'#news .lead,#news .post',s:"And here's today's paper, fresh every morning. Just pick a story – and I'll call you!"},
  {t:'#wkCard',s:"Every talk is a coffee with me. Three a week is our goal – little and often, that's the trick. Twelve fill your coffee card!"},
+ {t:'#seasonBar',open:1,s:"And this is your coffee card: twelve stamps, one for every coffee. Fill it up – and we celebrate together!"},
  {t:'.tabs [data-v="gym"]',s:"Your phrase notebook! Every better way to say something ends up right here."},
  {t:'.tabs [data-v="me"]',s:"And your settings. Connect Dropbox once, and your coffees are safe."}];
 let tourI=-1,instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
 function tourStart(){tourI=-1;let T=$('#tour');if(!T){T=document.createElement('div');T.id='tour';T.innerHTML='<div class="thole"></div><div class="tbub" role="dialog" aria-live="polite"><div class="tbh"><span class="av">'+JIMMY+'</span><p id="tTx"></p></div><div class="tbf"><button class="link" id="tSkip">Skip</button><button class="pri" id="tNext">Next</button></div></div>';document.body.append(T);
   $('#tNext').onclick=tourNext;$('#tSkip').onclick=tourEnd}
  T.hidden=false;document.body.classList.add('touring');tourNext()}
-function tourNext(){tourI++;while(tourI<TOUR.length){const el=document.querySelector(TOUR[tourI].t);if(el&&el.offsetHeight)break;tourI++}
+function tourNext(){$('#season').hidden=true;tourI++;if(TOUR[tourI]&&TOUR[tourI].open)openSeason();while(tourI<TOUR.length){const el=document.querySelector(TOUR[tourI].t);if(el&&el.offsetHeight)break;tourI++}
  if(tourI>=TOUR.length)return tourFinal();
- const st=TOUR[tourI],el=document.querySelector(st.t);document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('thi',b===el));if(!el.closest('.tabs')){const y=el.getBoundingClientRect().top+scrollY-Math.max(60,innerHeight*.12);scrollTo({top:Math.max(0,y),behavior:'auto'})}tourEl=el;
+ const st=TOUR[tourI],el=document.querySelector(st.t);document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('thi',b===el));if(!el.closest('.tabs')&&!el.closest('#season')){const y=el.getBoundingClientRect().top+scrollY-Math.max(60,innerHeight*.12);scrollTo({top:Math.max(0,y),behavior:'auto'})}tourEl=el;
  $('#tTx').textContent=st.s;$('#tNext').textContent='Next';$('#tour').classList.remove('final');if(cfg.kO)speakWarm(st.s);
  requestAnimationFrame(()=>tourPlace(el));setTimeout(()=>tourPlace(el),250)}
 let tourEl=null;addEventListener('scroll',()=>{if(tourEl&&document.body.classList.contains('touring')&&!$('#tour').classList.contains('final'))tourPlace(tourEl)},{passive:true});addEventListener('resize',()=>{if(tourEl&&document.body.classList.contains('touring'))tourPlace(tourEl)});
 function tourPlace(el){const r=el.getBoundingClientRect(),H=$('.thole'),B=$('.tbub'),p=8,tb=$('.tabs'),tabH=tb?tb.getBoundingClientRect().height:70;
  const inTabs=!!el.closest('.tabs');
  /* bubble always sits just above the menu, so its button is never covered */
- B.style.top='';B.style.bottom=(tabH+12)+'px';
+ const atTop=!!el.closest('#season');B.style.top=atTop?'calc(16px + env(safe-area-inset-top))':'';B.style.bottom=atTop?'':(tabH+12)+'px';
  const bTop=innerHeight-tabH-12-B.offsetHeight;
- let top=r.top-p,hh=r.height+2*p;if(!inTabs&&top+hh>bTop-10)hh=Math.max(60,bTop-10-top);
+ let top=r.top-p,hh=r.height+2*p;if(atTop){const bb=B.getBoundingClientRect().bottom+10;if(top<bb){hh-=bb-top;top=bb}}else if(!inTabs&&top+hh>bTop-10)hh=Math.max(60,bTop-10-top);
  Object.assign(H.style,{left:(r.left-p)+'px',top:top+'px',width:(r.width+2*p)+'px',height:hh+'px',opacity:inTabs?0:1});$('#tour').classList.toggle('dim',inTabs)}
 function tourFinal(){scrollTo({top:0,behavior:'smooth'});document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('thi'));const T=$('#tour');T.classList.add('final');$('.thole').style.opacity=0;const B=$('.tbub');B.style.top='';B.style.bottom='';
  const line="Almost done! Just allow the microphone – and put me on your home screen.";$('#tTx').textContent=line;if(cfg.kO)speakWarm(line);
@@ -1639,7 +1640,7 @@ function tourBday(){const e=$('.tex');if(e)e.remove();
  const bl=document.createElement('div');bl.className='balloon';bl.innerHTML=`<svg viewBox="0 0 80 190" width="130" height="309"><path d="M40 98 q-7 20 4 40 q9 20 -2 50" fill="none" stroke="#8a7a68" stroke-width="1.6"/><path d="M40 4 C14 4 4 26 4 46 C4 72 26 92 40 96 C54 92 76 72 76 46 C76 26 66 4 40 4Z" fill="#4fa1c9"/><path d="M35 96 L45 96 L43 102 L37 102Z" fill="#3b8db5"/><path d="M22 22 C17 30 16 40 18 48" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/></svg>`;
  bl.style.bottom=(innerHeight-$('.tbub').getBoundingClientRect().top+6)+'px';document.body.appendChild(bl);setTimeout(()=>bl.remove(),9500);
  $('#tNext').onclick=()=>{tourEnd();const b=$('#lnGo2')||document.querySelector('#news .post');if(b)b.click()}}
-function tourEnd(){tourEl=null;document.querySelectorAll('.balloon').forEach(b=>b.remove());Voice.stop();const T=$('#tour');if(T){T.hidden=true;T.classList.remove('final');const e=$('.tex');if(e)e.remove();$('#tNext').onclick=tourNext}document.body.classList.remove('touring');LS.set('lne_gift',0)}
+function tourEnd(){tourEl=null;$('#season').hidden=true;document.querySelectorAll('.balloon').forEach(b=>b.remove());Voice.stop();const T=$('#tour');if(T){T.hidden=true;T.classList.remove('final');const e=$('.tex');if(e)e.remove();$('#tNext').onclick=tourNext}document.body.classList.remove('touring');LS.set('lne_gift',0)}
 /* Minimal QR code generator (byte mode, ECC M/L, auto version) – after Project Nayuki's qrcodegen (MIT). Returns a boolean matrix. */
 function qrMatrix(text, ecl) {
   const ECC = {L: [-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
