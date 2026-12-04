@@ -1,30 +1,24 @@
 {
- "updated": "2026-12-03T16:04Z",
+ "updated": "2026-12-04T06:37Z",
  "items": [
   {
    "show": "The Tonight Show",
    "host": "Jimmy Fallon",
-   "title": "Trump Hosts White House Christmas Party, Huang Grilled by Congress Over Affair with Alleged Spy",
-   "id": "JNcpwg33LkQ",
-   "published": "2026-12-03T04:35:18+00:00",
-   "desc": "Jimmy addresses the latest news, like NVIDIA CEO Jensen Huang facing congressional questioning over his affair with an alleged spy, Disney+ and Hulu merging into one streaming app and Smucker's announcing the U.S. is on the verge of an Uncrustables shortage.\n\nThe Tonight Show Starring Jimmy Fallon. Stream now on Peacock:",
+   "title": "Trump Lights National Christmas Tree at the White House, Jensen Huang Testifies Before Senate",
+   "id": "kWAWB-rKkBk",
+   "published": "2026-12-04T04:36:39+00:00",
+   "desc": "Jimmy addresses the latest news, like President Trump lighting the National Christmas Tree outside the White House, NVIDIA CEO Jensen Huang testifying before the Senate Banking Committee and Pete Hegseth meeting with action director Michael Bay to discuss making a movie about the war in Iran.\n\nThe Tonight Show Starring Jimmy Fallon. Stream now on Peacock:",
    "recap": {
     "topics": [
-     "Trump’s White House Christmas party",
-     "Jensen Huang’s congressional questioning over an alleged spy affair",
-     "Disney+ and Hulu combining into one app",
-     "A possible Uncrustables shortage"
+     "Trump lighting the National Christmas Tree",
+     "Jensen Huang testifying before the Senate Banking Committee",
+     "Pete Hegseth meeting with Michael Bay about a movie on the war in Iran"
     ],
-    "jokes": [
-     "Trump hosted a White House Christmas party, putting politics on the holiday guest list.",
-     "Jensen Huang faced questions from Congress about an affair with an alleged spy.",
-     "Disney+ and Hulu are merging, so viewers may have one fewer app to open.",
-     "Smucker’s warned that the U.S. could be nearing an Uncrustables shortage."
-    ],
+    "jokes": [],
     "questions": [
-     "Who hosted a Christmas party at the White House?",
-     "Which two streaming services were said to be merging?",
-     "What Smucker’s product might the U.S. face a shortage of?"
+     "What holiday tree did Trump light?",
+     "Which company’s CEO testified before the Senate Banking Committee?",
+     "Which action director did Pete Hegseth meet with?"
     ]
    }
   },
