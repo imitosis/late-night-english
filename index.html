@@ -1416,7 +1416,7 @@ function dueCards(){const d=dayN();return deck().filter(p=>!p.c.star&&(p.c.due||
 function pracDone(){return ((st.wk||{})[weekKey()]||{}).prac||[]}
 function tabBadge(){const b=document.querySelector('.tabs [data-v="gym"]');if(!b)return;const n=pracDone().includes(dayN())?0:dueCards().length;let s=b.querySelector('.tbadge');if(!s){s=document.createElement('span');s.className='tbadge';b.querySelector('.ti').append(s)}s.textContent=n||'';s.hidden=!n}
 function renderWarm(){const W=$('#warm');if(!W)return;const n=dueCards().length,done=pracDone().includes(dayN());
- W.innerHTML=`<div class="card warm ${done?'wdone':''}"><span class="av">${JIMMY}</span><div class="wtx"><small class="lab">Warm-up before coffee</small>${done?`<b>Done for today ${COOKIE}</b><span class="hint">Nice! Jimmy will listen for your phrases tonight.</span>`:n?`<b>${n} card${n>1?'s':''} ready · 1 minute</b><span class="hint">Say it out loud, flip, done. Earns you a cookie.</span>`:`<b>All caught up</b><span class="hint">New cards come from your next coffee with Jimmy.</span>`}</div>${!done&&n?'<button class="pri" id="warmGo">Start</button>':deck().length?'<button class="wchip" id="warmMore">Practise more</button>':''}</div>`;
+ W.innerHTML=`<div class="card warm ${done?'wdone':''}"><span class="av">${JIMMY}</span><div class="wtx"><small class="lab">Warm-up before coffee</small>${done?`<b>Done for today ${COOKIE}</b><span class="hint">Nice! Jimmy will listen for your phrases tonight.</span>`:n?`<b>${n} card${n>1?'s':''} ready · 1 minute</b><span class="hint">Flip them or say them out loud – earns you a cookie.</span>`:`<b>All caught up</b><span class="hint">New cards come from your next coffee with Jimmy.</span>`}</div>${!done&&n?'<button class="pri" id="warmGo">Start</button>':deck().length?'<button class="wchip" id="warmMore">Practise more</button>':''}</div>`;
  const g=$('#warmGo');if(g)g.onclick=()=>flashStart();const m=$('#warmMore');if(m)m.onclick=()=>flashStart(true)}
 let fRec=null;
 async function flashMic(b,p,flip){const res=$('#fRes');
@@ -1618,7 +1618,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='177';
+const BUILD='178';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -1696,7 +1696,8 @@ const TOUR=[
  {t:'#news .lead,#news .post',s:"And here's today's paper, fresh every morning. Just pick a story – and I'll call you!"},
  {t:'#wkCard',s:"Every talk is a coffee with me. Three a week is our goal – little and often, that's the trick. Twelve fill your coffee card!"},
  {t:'#seasonBar',open:1,s:"And this is your coffee card: twelve stamps, one for every coffee. Fill it up – and we celebrate together!"},
- {t:'.tabs [data-v="gym"]',s:"Your phrase notebook! Every better way to say something ends up here – as little cards. Warm up with them before our coffee, and you get a cookie!"},
+ {t:'.tabs [data-v="gym"]',s:"Your phrase notebook! Every better way to say something ends up right here."},
+ {t:'#warm .warm',view:'gym',s:"And every day, a few phrase cards are waiting for you. Flip them – or say them out loud – and you get a cookie!"},
  {t:'.tabs [data-v="me"]',s:"And your settings. Connect Dropbox once, and your coffees are safe."}];
 const TOUR_INTRO="Hey, I'm Jimmy – your host! Every night I catch the late-night shows and read up on the news, so we always have something to chat about. You pick a story, we sit down over a nice cup of coffee – and talk it all through, in English. Come on, let me show you around!",TOUR_LAST="Almost done! Just allow the microphone – and put me on your home screen.",TOUR_BDAY="Oh, and one more thing – a message from your wife: she wishes you loads of fun with me… and a very, very happy birthday!",TOUR_BDAY_INS=" For this line: heartfelt and joyful, like passing on a loving birthday message.";
 let tourI=-1,instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
@@ -1705,7 +1706,7 @@ function tourStart(){tourI=-1;try{tourPrefetch()}catch(e){}let T=$('#tour');if(!
  T.hidden=false;document.body.classList.add('touring');tourIntro()}
 function tourIntro(){const T=$('#tour');T.classList.add('final','intro');$('.thole').style.opacity=0;const B=$('.tbub');B.style.top='';B.style.bottom='';
  $('#tTx').textContent=TOUR_INTRO;$('#tNext').textContent="Let's go";if(cfg.kO)speakWarm(TOUR_INTRO)}
-function tourNext(){$('#tour').classList.remove('intro');$('#season').hidden=true;tourI++;if(TOUR[tourI]&&TOUR[tourI].open)openSeason();while(tourI<TOUR.length){const el=document.querySelector(TOUR[tourI].t);if(el&&el.offsetHeight)break;tourI++}
+function tourNext(){$('#tour').classList.remove('intro');$('#season').hidden=true;tourI++;if(TOUR[tourI]&&TOUR[tourI].open)openSeason();{const v=(TOUR[tourI]&&TOUR[tourI].view)||'home',tb=document.querySelector('.tabs [data-v="'+v+'"]');if(tb&&tb.getAttribute('aria-current')!=='true')tb.click()}while(tourI<TOUR.length){const el=document.querySelector(TOUR[tourI].t);if(el&&el.offsetHeight)break;tourI++}
  if(tourI>=TOUR.length)return tourFinal();
  const st=TOUR[tourI],el=document.querySelector(st.t);document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('thi',b===el));if(!el.closest('.tabs')&&!el.closest('#season')){const y=el.getBoundingClientRect().top+scrollY-Math.max(60,innerHeight*.12);scrollTo({top:Math.max(0,y),behavior:'auto'})}tourEl=el;
  $('#tTx').textContent=st.s;$('#tNext').textContent='Next';$('#tour').classList.remove('final');if(cfg.kO)speakWarm(st.s);
