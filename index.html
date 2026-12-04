@@ -1521,7 +1521,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='161';
+const BUILD='162';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -1593,7 +1593,7 @@ const LEVELS=[['stuck','I often get stuck','Jimmy speaks a bit slower and only f
 let ob={step:0,goals:new Set(cfg.goals||[]),level:cfg.level||'',heard:'',done:false};
 const OB_STEPS=1;
 if(!cfg.goals||!cfg.goals.length){cfg.goals=['Meetings','Phone & video calls','Small talk with colleagues'];cfg.level=cfg.level||'ok';LS.set('lne_cfg2',cfg)}
-const TOUR_HI="Hi, I'm Jimmy! Here you don't scroll the news – you talk it through. Every night I watch Kimmel, Fallon and Meyers and read the news. You pick a topic, and we chat about it over a coffee – on a video call, in English. Along the way, we polish your phrases.";
+const TOUR_HI="Hi, I'm Jimmy! Here you don't scroll the news – you talk it through. Pick a story, and we chat about it over a coffee, in English.";
 const TOUR=[
  {t:'#lastNight',s:"Last night's monologue from Kimmel, Fallon or Meyers. Watch it, tap “Watch & talk” – and I'll call you."},
  {t:'#news .lead,#news .post',s:"Today's paper, fresh every morning. Pick a story and I'll call you."},
