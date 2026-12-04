@@ -360,7 +360,7 @@ body.rt .stg{box-shadow:0 10px 24px rgba(43,40,37,.16);border-color:var(--line);
 .callbar{display:none;justify-content:center;gap:18px;margin:16px 0 4px}
 body.rt .callbar{display:flex;position:fixed;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));margin:0;z-index:5}body.rt .stbar .sbtn{display:none}
 .backb{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:#fffaf1;color:var(--ink);display:grid;place-items:center;flex:none;margin-right:4px}.backb svg{width:20px;height:20px}
-.stg::before{content:'';position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 calc(3px + var(--a,0)*3px) rgba(255,255,255,.9);opacity:0;transition:opacity .2s;pointer-events:none;z-index:2}.st-speak::before{opacity:1}
+.stg::before{content:'';position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 calc(3px + var(--a,0)*3px) rgba(255,255,255,.9);opacity:0;transition:opacity .2s;pointer-events:none;z-index:2}
 .st-listen .me{box-shadow:0 0 0 calc(3px + var(--lv)*3px) #fff,0 4px 12px rgba(0,0,0,.25)}
 .dbx input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fffaf1}.dbx .link{background:none;border:0;text-decoration:underline;color:var(--mute)}
 .cupland{margin:6px 0 16px}.cupdesk{position:relative;height:84px;border-radius:16px;background:#4aa3cc;overflow:hidden}.cupdesk::after{content:'';position:absolute;left:0;right:0;bottom:0;height:24px;background:#8a5e3c;box-shadow:0 -3px 6px rgba(0,0,0,.15)}
@@ -399,6 +399,9 @@ body.rt .callbar{display:flex;position:fixed;left:0;right:0;bottom:calc(22px + e
 #muteBtn .sl{display:none}#muteBtn[aria-pressed=true] .sl{display:inline}
 .cb#spkBtn .x{display:none}.cb#spkBtn[aria-pressed=true] .x{display:inline}.cb#spkBtn[aria-pressed=true] .w{display:none}
 body.rt.trans #chat{position:fixed;left:12px;right:12px;bottom:calc(98px + env(safe-area-inset-bottom));max-height:46dvh;overflow:auto;background:rgba(246,241,231,.97);border:1px solid var(--line);border-radius:18px;padding:12px;z-index:4;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.pausecard{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:linear-gradient(rgba(246,241,231,.55),rgba(246,241,231,.55)),url(vc/blur.webp) center/cover;border-radius:inherit}
+.pausecard b{font-family:var(--serif);font-weight:400;font-size:34px}.pausecard .pri{margin-top:10px;min-width:160px}
+body.paused .pausecard{display:flex}body.paused .ststat,body.paused .lower{display:none}#pauseBtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cb.hang{background:#c9442f;border-color:#c9442f;color:#fff}.cb.hang svg{width:28px;height:28px}
 .sdot{width:7px;height:7px;border-radius:50%;background:var(--gold)}.st-speak .sdot,.st-listen .sdot{display:none}
 .sbars{display:flex;align-items:center;gap:3px;height:16px}
@@ -514,13 +517,14 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 </svg></div>
     <img class="desk" src="vc/desk-a.webp" alt="">
     <div class="lower" id="lower" hidden><b id="ltLabel">BETTER</b><div><div class="lt" id="ltBetter"></div><small id="ltSaid"></small></div></div>
+    <div class="pausecard"><small class="lab">Paused</small><b>Take your time.</b><button class="pri" id="resumeBtn">Continue</button></div>
     <div class="ring" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="me" id="meTile" aria-hidden="true"><img src="vc/me.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><i class="mb"><span class="sbars"><i></i><i></i><i></i></span></i><i class="mm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 9v3a3 3 0 0 0 5 2M15 10V5a3 3 0 0 0-6 0M3 3l18 18"/></svg></i></div>
     <div class="ststat" aria-hidden="true" id="stBars"><span class="sbars"><i></i><i></i><i></i><i></i><i></i></span></div><span id="stStatus" class="sr-only" aria-live="polite">Jimmy</span>
    </div>
    <p class="subs" id="subs" aria-live="polite"></p>
    <div class="stbar"><span class="ctime" aria-label="Call time, goal 10 minutes"><svg class="gring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" class="gbg"/><circle cx="10" cy="10" r="8" class="gfg" id="gFg"/><path class="gok" d="M6.5 10.2l2.4 2.4 4.6-4.8"/></svg><span id="cTime">0:00</span><small class="ggoal">/ 10 min</small></span><button class="sbtn" id="ccBtn" aria-pressed="false">CC</button><button class="sbtn" id="trBtn" aria-pressed="false">Transcript</button></div>
-   <div class="callbar" id="callBar"><button class="cb" id="spkBtn" aria-pressed="false" aria-label="Mute Jimmy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button class="cb" id="ccBtn2" aria-label="Subtitles">CC</button><button class="cb" id="trBtn2" aria-label="Show the chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/></svg></button><button class="cb hang" id="hangBtn" aria-label="End call"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-3.6 0-6.9 1.1-9.3 3-.5.4-.7 1-.5 1.6l.9 2.3c.3.7 1 1 1.7.8l3-1c.6-.2.9-.7.9-1.3v-1.6c1-.3 2.1-.5 3.3-.5s2.3.2 3.3.5v1.6c0 .6.4 1.1.9 1.3l3 1c.7.2 1.4-.1 1.7-.8l.9-2.3c.2-.6 0-1.2-.5-1.6C18.9 10.1 15.6 9 12 9z"/></svg></button></div>
+   <div class="callbar" id="callBar"><button class="cb" id="spkBtn" aria-pressed="false" aria-label="Mute Jimmy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button class="cb" id="pauseBtn" aria-pressed="false" aria-label="Pause the call"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg></button><button class="cb" id="ccBtn2" aria-label="Subtitles">CC</button><button class="cb" id="trBtn2" aria-label="Show the chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/></svg></button><button class="cb hang" id="hangBtn" aria-label="End call"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-3.6 0-6.9 1.1-9.3 3-.5.4-.7 1-.5 1.6l.9 2.3c.3.7 1 1 1.7.8l3-1c.6-.2.9-.7.9-1.3v-1.6c1-.3 2.1-.5 3.3-.5s2.3.2 3.3.5v1.6c0 .6.4 1.1.9 1.3l3 1c.7.2 1.4-.1 1.7-.8l.9-2.3c.2-.6 0-1.2-.5-1.6C18.9 10.1 15.6 9 12 9z"/></svg></button></div>
   </div>
   <div class="chat" id="chat" aria-live="polite"></div>
   <div class="dock" id="dock">
@@ -1122,13 +1126,14 @@ const _mb=$('#muteBtn');if(_mb)_mb.onclick=()=>{RT.mute(!RT.muted);$('#muteBtn')
 $('#ccBtn2').onclick=()=>{$('#ccBtn').click();$('#ccBtn2').setAttribute('aria-pressed',!!cfg.cc)};
 $('#trBtn2').onclick=()=>{$('#trBtn').click();$('#trBtn2').setAttribute('aria-pressed',document.body.classList.contains('trans'))};
 $('#hangBtn').onclick=()=>$('#end').click();
+$('#pauseBtn').onclick=()=>pauseCall(!RT.paused);$('#resumeBtn').onclick=e=>{e.stopPropagation();pauseCall(false)};
 $('#spkBtn').onclick=()=>{const m=!(RT.audio&&RT.audio.muted);if(RT.audio)RT.audio.muted=m;try{Voice.stop()}catch(e){}$('#spkBtn').setAttribute('aria-pressed',m);$('#spkBtn').setAttribute('aria-label',m?'Unmute Jimmy':'Mute Jimmy')};
 $('#backBtn').onclick=()=>$('#end').click();
 $('#stg').addEventListener('click',()=>RT.interrupt());
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!RT.on)return;const tr=RT.stream&&RT.stream.getAudioTracks()[0];const dead=!tr||tr.readyState==='ended'||!RT.pc||!['connected','connecting','new'].includes(RT.pc.connectionState);
  if(dead){RT.stop();toast('Reconnecting …');goLive('resume')}else{try{RT.ac&&RT.ac.resume();RT.mac&&RT.mac.resume();RT.audio&&RT.audio.play()}catch(e){}}});
 const GOAL=600;
-setInterval(()=>{if(!RT.on||RT.conn)return;const s=Math.floor((Date.now()-RT.t0)/1000)+(RT.prev||0);RT.secs=s;$('#cTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+setInterval(()=>{if(!RT.on||RT.conn||RT.paused)return;const s=Math.floor((Date.now()-RT.t0)/1000)+(RT.prev||0);RT.secs=s;$('#cTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
  const p=Math.min(1,s/GOAL);$('#gFg').style.strokeDashoffset=(50.27*(1-p)).toFixed(2);document.querySelector('.ctime').classList.toggle('done',p>=1);
  if(s>=GOAL-60&&!RT.finale){RT.finale=true;RT.send({type:'conversation.item.create',item:{type:'message',role:'system',content:[{type:'input_text',text:'About one minute left in tonight\'s show (10-minute goal). Over your next one or two turns: wrap up the debate, ask ONE final question, then react and say goodbye like a late-night host ("That\'s our show!"), praise one concrete thing he did well, and tell him he can hang up – or keep chatting if he likes. If he keeps talking, just carry on normally.'}]}})}},1000);
 $('#ccBtn').onclick=()=>{cfg.cc=!cfg.cc;LS.set('lne_cfg2',cfg);VC.lastText='';VC.apply()};
@@ -1181,7 +1186,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
  mute(on){this.muted=on;this.mic();VC.tick()},
  send(o){try{this.dc&&this.dc.readyState==='open'&&this.dc.send(JSON.stringify(o))}catch(e){}},
  async start(openPrompt){
-  const keepT=/continuing the same conversation/.test(openPrompt||'')?(this.secs||0):0;const keepTalk=keepT?[this.gMs||0,this.jMs||0]:[0,0];this.stop();this.prev=keepT;this.gMs=keepTalk[0];this.jMs=keepTalk[1];this.gT=0;this.jT=0;this.secs=keepT;this.finale=keepT>=540;this.on=true;this.conn=true;this.muted=false;setTimeout(()=>{if(this.conn){this.conn=false;VC.tick()}},12000);this.t0=Date.now();document.body.classList.add('rt');this.thinking=true;VC.tick();
+  const keepT=/continuing the same conversation/.test(openPrompt||'')?(this.secs||0):0;const keepTalk=keepT?[this.gMs||0,this.jMs||0]:[0,0];this.stop();wake(true);this.prev=keepT;this.gMs=keepTalk[0];this.jMs=keepTalk[1];this.gT=0;this.jT=0;this.secs=keepT;this.finale=keepT>=540;this.on=true;this.conn=true;this.muted=false;setTimeout(()=>{if(this.conn){this.conn=false;VC.tick()}},12000);this.t0=Date.now();document.body.classList.add('rt');this.thinking=true;VC.tick();
   const pc=new RTCPeerConnection();this.pc=pc;
   const a=this.audio||(this.audio=document.createElement('audio'));a.autoplay=true;a.setAttribute('playsinline','');
   let ready=0;const go=()=>{if(++ready===2)setTimeout(()=>this.on&&this.send({type:'response.create',response:{instructions:openPrompt}}),400)};
@@ -1209,7 +1214,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
   if(!answer){this.stop();throw new Error(err)}
   await pc.setRemoteDescription({type:'answer',sdp:answer});
  },
- stop(){this.on=false;this.conn=false;try{this.probe&&this.probe.stop()}catch(e){}this.probe=null;clearTimeout(this.gt);this.gate=false;try{this.mac&&this.mac.close()}catch(e){}this.mac=null;try{this.ac&&this.ac.close()}catch(e){}this.ac=null;this.speaking=this.listening=this.thinking=false;document.body.classList.remove('rt');
+ stop(){this.on=false;this.conn=false;this.paused=false;wake(false);document.body.classList.remove('paused');try{this.probe&&this.probe.stop()}catch(e){}this.probe=null;clearTimeout(this.gt);this.gate=false;try{this.mac&&this.mac.close()}catch(e){}this.mac=null;try{this.ac&&this.ac.close()}catch(e){}this.ac=null;this.speaking=this.listening=this.thinking=false;document.body.classList.remove('rt');
   try{this.dc&&this.dc.close()}catch(e){}try{this.pc&&this.pc.close()}catch(e){}try{this.stream&&this.stream.getTracks().forEach(t=>t.stop())}catch(e){}
   if(this.audio){try{this.audio.pause();this.audio.srcObject=null}catch(e){}}
   this.pc=this.dc=this.stream=null;this.bubble=null},
@@ -1455,6 +1460,13 @@ function callTrouble(w){const T={key:['Jimmy can\'t get through','The OpenAI key
  other:['Jimmy could not be reached','Check the internet connection and try again.']}[w||'other'];
  const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div class="sheetin"><small class="lab">Call didn't start</small><h2 class="ob-h" style="font-size:32px;margin:0">${T[0]}</h2><p class="ob-p" style="margin:4px 0 10px">${T[1]}</p><button class="pri big">OK</button>${w==='key'?'<button class="link" style="background:none;border:0;text-decoration:underline;color:var(--mute)">Open Profile</button>':''}</div>`;
  document.body.append(d);d.querySelector('.pri').onclick=()=>d.remove();const l=d.querySelector('.link');if(l)l.onclick=()=>{d.remove();document.querySelector('.tabs [data-v="me"]').click()}}
+let _wl=null;async function wake(on){try{if(on){if('wakeLock' in navigator&&!_wl){_wl=await navigator.wakeLock.request('screen');_wl.addEventListener('release',()=>{_wl=null})}}else if(_wl){await _wl.release();_wl=null}}catch(e){_wl=null}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&RT.on)wake(true)});
+/* pause: mic closed, Jimmy silent, clock stops; continue = Jimmy picks up where you left off */
+function pauseCall(on){if(!RT.on)return;RT.paused=on;document.body.classList.toggle('paused',on);
+ if(on){if(RT.speaking)RT.interrupt();RT.prev=RT.secs||0;RT.gate=true;RT.mic();if(RT.audio)RT.audio.muted=true;$('#pauseBtn').setAttribute('aria-pressed',true)}
+ else{RT.t0=Date.now();RT.gate=false;RT.mic();if(RT.audio)RT.audio.muted=$('#spkBtn').getAttribute('aria-pressed')==='true';$('#pauseBtn').setAttribute('aria-pressed',false);
+  RT.send({type:'conversation.item.create',item:{type:'message',role:'system',content:[{type:'input_text',text:'The guest paused the call for a moment and is back now. Welcome him back in one short line and pick up exactly where you left off with your last question (rephrase it briefly).'}]}});RT.send({type:'response.create'})}}
 function celeReady(){const b=$('#celeGo');if(b){b.disabled=false;b.textContent='See what you said'}}
 function celebrate(w,ms,wait){const d=document.createElement('div');d.id='cele';d.setAttribute('role','dialog');d.setAttribute('aria-label','New coffee');
  d.innerHTML=`<div class="celin"><small class="lab">Coffee No. ${st.shows}</small><h2 class="ob-h">${ms?ms[0]:'+1 coffee!'}</h2><p class="ob-p">${ms?ms[1]:'Nice talk. Your cup is on the table.'}</p>
@@ -1471,7 +1483,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='150';
+const BUILD='152';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
