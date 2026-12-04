@@ -369,7 +369,7 @@ body.rt .callbar{display:flex;position:fixed;left:0;right:0;bottom:calc(22px + e
 .mug.drop{animation:cupdrop .9s cubic-bezier(.3,1.5,.5,1) .5s both}@keyframes cupdrop{0%{transform:translateY(-90px) rotate(-25deg);opacity:0}60%{opacity:1}100%{transform:rotate(var(--r));opacity:1}}
 .cupt{margin:8px 2px 0;font-size:15px;color:var(--mute)}.cupt b{color:var(--ink)}
 .celin{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:6px}#cele{position:fixed;inset:0;z-index:45;background:var(--bg);padding:calc(48px + env(safe-area-inset-top)) 20px 30px;overflow:auto;animation:shin .35s ease both}#cele.out{opacity:0;transition:opacity .25s}
-.cele-x{}#recap{position:fixed;inset:0;z-index:46;background:var(--bg);padding:calc(44px + env(safe-area-inset-top)) 20px 30px;overflow:auto;animation:shin .35s ease both}#recap.out{opacity:0;transition:opacity .25s}#recap .ob-h{font-size:40px;margin:2px 0 14px}#recap .lab{margin:0}
+.cele-x{}#rcap{position:fixed;inset:0;z-index:46;background:var(--bg);padding:calc(44px + env(safe-area-inset-top)) 20px 30px;overflow:auto;animation:shin .35s ease both}#rcap.out{opacity:0;transition:opacity .25s}#rcap .ob-h{font-size:40px;margin:2px 0 14px}#rcap .lab{margin:0}
 .rcj{display:flex;gap:12px;align-items:flex-end;background:#fffaf1;border:1px solid var(--line);border-radius:18px;padding:12px 14px 0;margin-bottom:14px;overflow:hidden}.rcj img{width:92px;flex:none;display:block}.rcj p{font-family:var(--serif);font-size:20px;line-height:1.25;margin:0 0 14px}
 .rcg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.rcg div{background:#fffaf1;border:1px solid var(--line);border-radius:16px;padding:12px 14px;animation:rcin .5s cubic-bezier(.3,1.4,.5,1) both}.rcg b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;color:#2c7aa3}.rcg span{font-size:13px;color:var(--mute)}
 @keyframes rcin{0%{opacity:0;transform:translateY(12px) scale(.96)}100%{opacity:1;transform:none}}
@@ -1481,7 +1481,7 @@ function recapShow(kind){const L=(st.log||[]);const items=kind==='week'?L.filter
  const n=kind==='week'?Math.max(items.length,WEEK_GOAL):SEASON;const card=Math.floor((st.shows-1)/SEASON)+1;
  const head=kind==='week'?'Your week with Jimmy':'Coffee card No. '+card+' – full!';
  const line=kind==='week'?"That's our week! Three coffees – that's how you get better. See you Monday – or for a bonus coffee.":"Twelve coffees! This one's on me. Look how much we talked about – I'm proud of you.";
- const d=document.createElement('div');d.id='recap';d.setAttribute('role','dialog');d.setAttribute('aria-label',head);
+ const d=document.createElement('div');d.id='rcap';d.setAttribute('role','dialog');d.setAttribute('aria-label',head);
  d.innerHTML=`<div class="celin"><small class="lab">${kind==='week'?'Weekly recap':'Card recap'}</small><h2 class="ob-h">${head}</h2>
  <div class="rcj"><img src="vc/peek2.png" alt=""><p>“${line}”</p></div>
  <div class="rcg"><div><b>${n}</b><span>coffees</span></div><div><b>${mins||'–'}</b><span>minutes talked</span></div><div><b>${ph||'–'}</b><span>phrases learned</span></div><div><b>${share!=null?share+'%':'–'}</b><span>you talked</span></div></div>
@@ -1505,7 +1505,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='155';
+const BUILD='156';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
