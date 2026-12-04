@@ -464,7 +464,7 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 #tour.intro #tTx{font-size:18px;line-height:1.45}
 
 .tabs .ti{position:relative}.tbadge{position:absolute;top:-4px;right:-9px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#4fa1c9;color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center}
-.cookie{width:18px;height:18px;vertical-align:-4px;filter:drop-shadow(1px 1px 0 rgba(31,26,21,.15))}
+.cookie{width:19px;height:19px;vertical-align:-4px;overflow:visible;filter:drop-shadow(1px 1.5px 1px rgba(90,58,36,.35))}
 .ckn{white-space:nowrap}
 .card.warm{display:flex;align-items:center;gap:12px;background:#fffaf0;border:1.5px solid #4fa1c9}
 .card.warm .av{width:46px;height:46px;flex:none}.card.warm .wtx{flex:1;display:flex;flex-direction:column;gap:2px}.card.warm b{font-size:17px}.card.warm .hint{margin:0}
@@ -484,8 +484,15 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 .fen{font-family:var(--serif,Georgia,serif);font-size:30px;line-height:1.2;margin:0}.fde{margin:0;opacity:.85}
 .fsay{align-self:flex-start;background:rgba(255,255,255,.2);color:#fff;border:0}
 .fbtns{display:flex;gap:12px}.fbtns[hidden]{display:none}.fbtns button{flex:1;min-height:54px;font-size:17px}.fbtns .sec2{background:transparent;border:1.5px solid #1f1a15;border-radius:999px;color:#1f1a15;font-weight:600}
-.fend{justify-content:center;text-align:center;align-items:center}.fcookie .cookie{width:110px;height:110px;animation:ckpop .7s cubic-bezier(.3,1.5,.5,1) both}@keyframes ckpop{from{transform:scale(.3) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+.fend{justify-content:center;text-align:center;align-items:center}.fcookie{animation:ckpop .7s cubic-bezier(.3,1.5,.5,1) both}.fcookie .cookie{width:130px;height:130px;filter:drop-shadow(6px 14px 8px rgba(90,58,36,.28));animation:ckfloat 3.2s ease-in-out .7s infinite}@keyframes ckfloat{0%,100%{transform:translateY(0) rotate(-3deg);filter:drop-shadow(6px 14px 8px rgba(90,58,36,.28))}50%{transform:translateY(-7px) rotate(2deg);filter:drop-shadow(8px 21px 11px rgba(90,58,36,.2))}}@keyframes ckpop{from{transform:scale(.3) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
 .usedwrap{border:1.5px solid #4fa1c9}
+
+.fmic{position:absolute;left:50%;bottom:50px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #4fa1c9;background:#fff;color:#2f7ea6;font-weight:600;font-size:15px}
+.fmic svg{width:18px;height:18px}.fmic.rec{background:#4fa1c9;color:#fff}
+.fmic .recdot{width:9px;height:9px;border-radius:50%;background:#fff;animation:pulse 1s infinite}
+.frow{display:flex;gap:10px;align-items:center}.fmic.onb{position:static;transform:none;background:rgba(255,255,255,.95)}
+.fres{margin:4px 0 0;font-size:15px;display:flex;flex-direction:column;gap:3px}.fres:empty{display:none}.fheard{opacity:.85;font-size:14px}
+.ffront .fhint{bottom:104px}
 </style>
 </head>
 <body data-tab="home">
@@ -1400,7 +1407,7 @@ function targets(){const used=st.used||{},pool=[...st.saved.map(p=>[p.en,p.de]),
  const sv=pool.slice(0,st.saved.length).sort((a,b)=>(((st.cards||{})[b[0]]||{}).last||0)-(((st.cards||{})[a[0]]||{}).last||0)),rest=pool.slice(st.saved.length);rest.sort((a,b)=>((a[0].length*31+n)%97)-((b[0].length*31+n)%97));
  for(const p of [...sv,...rest]){if(seen.has(p[0]))continue;seen.add(p[0]);out.push(p);if(out.length>=3)break}return out}
 /* ---------- phrase cards (spaced repetition) ---------- */
-const COOKIE='<svg class="cookie" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#d9a066"/><circle cx="12" cy="12" r="10" fill="none" stroke="#b9824d" stroke-width="1.2"/><circle cx="8" cy="9" r="1.6" fill="#5a3a24"/><circle cx="14.5" cy="7.5" r="1.3" fill="#5a3a24"/><circle cx="15" cy="14" r="1.7" fill="#5a3a24"/><circle cx="9" cy="15.5" r="1.3" fill="#5a3a24"/></svg>';
+const COOKIE='<svg class="cookie" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5c3.2 0 5.3 1.6 7.6 2.4 2.7.9 6 1.6 7.4 4.6 1.3 2.8.4 5.7 1 8.6.6 3.1 1.8 6-.2 9-1.8 2.8-5.2 3.3-7.8 5-2.6 1.6-4.6 3.6-8 3.4-3.2-.2-5-2.3-7.5-3.7-2.7-1.5-6-2.2-7.4-5.3-1.3-2.9-.2-5.8-.6-8.8-.4-3-1.6-6 .3-8.8 1.8-2.7 5.2-3.2 7.8-4.8C14.8 4.6 16.8 3.5 20 3.5z" fill="#cf9558"/><path d="M20 6c2.8 0 4.6 1.4 6.6 2.1 2.4.8 5.2 1.4 6.4 4 1.1 2.4.3 5 .9 7.5.5 2.7 1.6 5.2-.2 7.8-1.6 2.4-4.5 2.9-6.8 4.3-2.2 1.4-4 3.1-6.9 3-2.8-.2-4.3-2-6.5-3.2-2.3-1.3-5.2-1.9-6.4-4.6-1.1-2.5-.2-5-.5-7.6-.3-2.6-1.4-5.2.3-7.6 1.6-2.3 4.5-2.8 6.8-4.2C15.6 7 17.2 6 20 6z" fill="#e2ad6d"/><path d="M12.5 13.2l3.1-.9.8 2.9-2.9 1.2z" fill="#5a3a24"/><path d="M22.4 10.6l2.9.4-.6 2.8-2.7-.6z" fill="#5a3a24"/><path d="M25.6 20.4l3.2.2.1 3.1-3.3-.4z" fill="#5a3a24"/><path d="M15.4 24.6l2.6-1.1 1.2 2.7-2.8.9z" fill="#5a3a24"/><path d="M20.6 17.4l2.1.6-.7 2.1-2-.7z" fill="#5a3a24"/><path d="M11 21l1.8.3-.3 1.9-1.8-.4z" fill="#5a3a24"/><path d="M22.2 28.6l2.4-.3.3 2.2-2.4.3z" fill="#5a3a24"/></svg>';
 const dayN=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
 const IVL=[1,3,7,14];
 function deck(){const C=st.cards=st.cards||{},src=st.saved.length?st.saved.map(p=>({en:p.en,de:p.de,said:p.said})):PHRASES.slice(0,8).map(p=>({en:p[1],de:p[2]}));
@@ -1411,18 +1418,32 @@ function tabBadge(){const b=document.querySelector('.tabs [data-v="gym"]');if(!b
 function renderWarm(){const W=$('#warm');if(!W)return;const n=dueCards().length,done=pracDone().includes(dayN());
  W.innerHTML=`<div class="card warm ${done?'wdone':''}"><span class="av">${JIMMY}</span><div class="wtx"><small class="lab">Warm-up before coffee</small>${done?`<b>Done for today ${COOKIE}</b><span class="hint">Nice! Jimmy will listen for your phrases tonight.</span>`:n?`<b>${n} card${n>1?'s':''} ready · 1 minute</b><span class="hint">Say it out loud, flip, done. Earns you a cookie.</span>`:`<b>All caught up</b><span class="hint">New cards come from your next coffee with Jimmy.</span>`}</div>${!done&&n?'<button class="pri" id="warmGo">Start</button>':''}</div>`;
  const g=$('#warmGo');if(g)g.onclick=()=>flashStart()}
+let fRec=null;
+async function flashMic(b,p,flip){const res=$('#fRes');
+ if(fRec){fRec=null;d0();b.disabled=true;b.innerHTML='<span class="spin"></span> Listening …';
+  try{const blob=await Rec.stop();if(Date.now()-Rec.t0<600||Rec.peak<.08){res.innerHTML='I didn\'t hear anything – try again a bit louder.';flip();return reset()}
+   let heard='';try{heard=await transcribe(blob)}catch(e){}
+   const sc=heard?compare(p.en.replace(/\.\.\.|…/g,''),heard).p:0;flip();
+   res.innerHTML=heard?`<span class="fheard">You said: “${esc(heard)}”</span><b>${sc>=85?'Spot on! ✓':sc>=55?'Almost – listen and try once more.':'Not quite – listen, then try again.'}</b>`:'Couldn\'t catch that – try again.';
+   if(sc>=85){try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}}else speak(p.en)}catch(err){res.textContent=err&&err.name==='NotAllowedError'?'Microphone blocked – allow it in the phone settings.':'Hiccup – try again.';flip()}
+  return reset()}
+ try{Voice.stop();Rec.peak=0;Rec.loud=0;Rec.t0=Date.now();await Rec.start(l=>{if(l>Rec.peak)Rec.peak=l});fRec=b;document.querySelectorAll('#flash .fmic').forEach(x=>{x.classList.add('rec');x.innerHTML='<span class="recdot"></span> Tap when done'})}
+ catch(err){flip();res.textContent='Microphone blocked – allow it in the phone settings.'}
+ function d0(){document.querySelectorAll('#flash .fmic').forEach(x=>x.classList.remove('rec'))}
+ function reset(){document.querySelectorAll('#flash .fmic').forEach(x=>{x.disabled=false;x.classList.remove('rec');x.innerHTML=IC.mic+' Try again'})}}
 function flashStart(){const q=dueCards();if(!q.length)return;let i=0,again=new Set();const total=q.length;
  const d=document.createElement('div');d.id='flash';d.setAttribute('role','dialog');document.body.append(d);document.body.classList.add('flashing');
- const close=()=>{d.classList.add('out');setTimeout(()=>{d.remove();document.body.classList.remove('flashing')},250);renderMine()};
+ const close=()=>{if(fRec){fRec=null;Rec.stop().catch(()=>{})}d.classList.add('out');setTimeout(()=>{d.remove();document.body.classList.remove('flashing')},250);renderMine()};
  const show=()=>{const p=q[i];if(!p)return finish();const front=p.said?`<small class="lab">You said</small><p class="fsaid">${esc(p.said)}</p><small class="lab">How do you say it better?</small>`:`<small class="lab">How do you say it in English?</small><p class="fsaid de">${esc(p.de||'…')}</p>`;
   d.innerHTML=`<div class="fin"><div class="ftop"><button class="link" id="fX" aria-label="Close">✕</button><span class="fdots">${q.map((_,k)=>`<i class="${k<i?'on':k===i?'cur':''}"></i>`).join('')}</span><span></span></div>
-  <div class="fcard" id="fCard"><div class="fface ffront">${front}<span class="fhint">Say it out loud – then tap to flip</span></div>
-  <div class="fface fback"><small class="lab">Better</small><p class="fen">${esc(p.en)}</p>${p.de&&p.said?`<p class="fde">${esc(p.de)}</p>`:''}<button class="ib fsay" aria-label="Listen">${IC.spk}</button></div></div>
+  <div class="fcard" id="fCard"><div class="fface ffront">${front}<span class="fhint">Think it – or say it – then tap to flip</span><button class="fmic" data-m="1">${IC.mic} Say it</button></div>
+  <div class="fface fback"><small class="lab">Better</small><p class="fen">${esc(p.en)}</p>${p.de&&p.said?`<p class="fde">${esc(p.de)}</p>`:''}<p class="fres" id="fRes"></p><div class="frow"><button class="ib fsay" aria-label="Listen">${IC.spk}</button><button class="fmic onb" data-m="1">${IC.mic} Say it</button></div></div></div>
   <div class="fbtns" hidden><button class="sec2" id="fAgain">Again</button><button class="pri" id="fOk">Got it</button></div></div>`;
   $('#fX').onclick=close;const cd=$('#fCard');
-  cd.onclick=e=>{if(e.target.closest('.fsay')){speak(p.en);return}if(!cd.classList.contains('flip')){cd.classList.add('flip');d.querySelector('.fbtns').hidden=false;speak(p.en)}};
+  const flip=()=>{if(!cd.classList.contains('flip')){cd.classList.add('flip');d.querySelector('.fbtns').hidden=false}};
+  cd.onclick=async e=>{const mb=e.target.closest('.fmic');if(mb){e.stopPropagation();return flashMic(mb,p,flip)}if(e.target.closest('.fsay')){speak(p.en);return}if(!cd.classList.contains('flip')){cd.classList.add('flip');d.querySelector('.fbtns').hidden=false;speak(p.en)}};
   $('#fOk').onclick=()=>grade(p,true);$('#fAgain').onclick=()=>grade(p,false)};
- const grade=(p,ok)=>{const C=st.cards=st.cards||{},c=C[p.en]=Object.assign({lv:0,due:0},C[p.en]);c.last=Date.now();
+ const grade=(p,ok)=>{if(fRec){fRec=null;Rec.stop().catch(()=>{})}const C=st.cards=st.cards||{},c=C[p.en]=Object.assign({lv:0,due:0},C[p.en]);c.last=Date.now();
   if(ok){if(!again.has(p.en))c.lv=Math.min(3,(c.lv||0)+1);c.due=dayN()+IVL[Math.max(0,c.lv-1)]}else{c.lv=Math.max(0,(c.lv||0)-1);c.due=dayN()+1;if(!again.has(p.en)){again.add(p.en);q.push(p)}}
   save();i++;show()};
  const finish=()=>{const w=wkData(weekKey());w.prac=w.prac||[];const first=!w.prac.includes(dayN());if(first)w.prac.push(dayN());save();
@@ -1597,7 +1618,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='174';
+const BUILD='175';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
