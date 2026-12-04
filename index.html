@@ -1539,7 +1539,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='171';
+const BUILD='172';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -1619,7 +1619,7 @@ const TOUR=[
  {t:'#seasonBar',open:1,s:"And this is your coffee card: twelve stamps, one for every coffee. Fill it up – and we celebrate together!"},
  {t:'.tabs [data-v="gym"]',s:"Your phrase notebook! Every better way to say something ends up right here."},
  {t:'.tabs [data-v="me"]',s:"And your settings. Connect Dropbox once, and your coffees are safe."}];
-const TOUR_INTRO="Hey, I'm Jimmy – your host! Every night I watch the late-night shows and read the news, so you don't have to. Then we grab a coffee and talk it all through – in English. Come on, let me show you around!",TOUR_LAST="Almost done! Just allow the microphone – and put me on your home screen.",TOUR_BDAY="Oh, and one more thing – a message from your wife: she wishes you loads of fun with me… and a very, very happy birthday!",TOUR_BDAY_INS=" For this line: heartfelt and joyful, like passing on a loving birthday message.";
+const TOUR_INTRO="Hey, I'm Jimmy – your host! Every night I catch the late-night shows and read up on the news, so we always have something to chat about. You pick a story, we sit down over a nice cup of coffee – and talk it all through, in English. Come on, let me show you around!",TOUR_LAST="Almost done! Just allow the microphone – and put me on your home screen.",TOUR_BDAY="Oh, and one more thing – a message from your wife: she wishes you loads of fun with me… and a very, very happy birthday!",TOUR_BDAY_INS=" For this line: heartfelt and joyful, like passing on a loving birthday message.";
 let tourI=-1,instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
 function tourStart(){tourI=-1;try{tourPrefetch()}catch(e){}let T=$('#tour');if(!T){T=document.createElement('div');T.id='tour';T.innerHTML='<div class="thole"></div><div class="tbub" role="dialog" aria-live="polite"><img class="tjim" src="vc/peek2.png" alt=""><div class="tbh"><span class="av">'+JIMMY+'</span><p id="tTx"></p></div><div class="tbf"><button class="link" id="tSkip">Skip</button><button class="pri" id="tNext">Next</button></div></div>';document.body.append(T);
   $('#tNext').onclick=tourNext;$('#tSkip').onclick=tourEnd}
