@@ -374,6 +374,18 @@ body.rt .callbar{display:flex;position:fixed;left:0;right:0;bottom:calc(22px + e
 .rcg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.rcg div{background:#fffaf1;border:1px solid var(--line);border-radius:16px;padding:12px 14px;animation:rcin .5s cubic-bezier(.3,1.4,.5,1) both}.rcg b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;color:#2c7aa3}.rcg span{font-size:13px;color:var(--mute)}
 @keyframes rcin{0%{opacity:0;transform:translateY(12px) scale(.96)}100%{opacity:1;transform:none}}
 .rct{margin-bottom:16px}.rct .lab{margin-bottom:6px}.rci{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);animation:rcin .5s ease both}.rci:first-of-type{border-top:0}.rci i{font-style:normal;font-weight:700;color:#4aa3cc;width:18px;flex:none}.rci span{flex:1;font-size:14.5px;line-height:1.35}.rci em{font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap}
+.cele-full{}#cele.full .fullh,#cele.full .fullp{opacity:0;animation:fin .5s ease 1.75s both}@keyframes fin{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+#cele.full .celin>.lab{opacity:.8}
+.ccstage{position:relative;margin:34px 0 90px}.ccstage .ccard{position:relative;z-index:2;animation:ccpop .7s cubic-bezier(.3,1.5,.5,1) 1.55s both}
+@keyframes ccpop{0%{transform:scale(1);box-shadow:0 2px 0 #eadcc4,0 8px 16px rgba(43,40,37,.08)}55%{transform:scale(1.08)}100%{transform:scale(1.04);box-shadow:0 0 0 3px #4aa3cc,0 14px 34px rgba(74,163,204,.45)}}
+.ccstage .stp.new{animation-delay:.6s!important}
+.rays{position:absolute;left:50%;top:50%;width:620px;height:620px;margin:-310px 0 0 -310px;z-index:0;border-radius:50%;opacity:0;background:repeating-conic-gradient(rgba(74,163,204,.22) 0 10deg,rgba(74,163,204,0) 10deg 20deg);
+ -webkit-mask:radial-gradient(circle,#000 18%,transparent 62%);mask:radial-gradient(circle,#000 18%,transparent 62%);animation:raysin .8s ease 1.6s forwards,spin 40s linear 1.6s infinite}
+@keyframes raysin{to{opacity:1}}@keyframes spin{to{transform:rotate(360deg)}}
+.fulljim{position:absolute;right:-4px;bottom:-96px;z-index:3;width:130px;opacity:0;animation:jimup .7s cubic-bezier(.3,1.5,.5,1) 2.1s both}.fulljim img{width:100%;display:block;filter:drop-shadow(0 6px 10px rgba(43,40,37,.25))}
+@keyframes jimup{0%{opacity:0;transform:translateY(60px) rotate(6deg)}100%{opacity:1;transform:none}}
+.fulljim .bub{position:absolute;right:112px;top:18px;white-space:nowrap;background:var(--ink);color:var(--bg);font-family:var(--serif);font-size:20px;padding:8px 14px;border-radius:16px 16px 4px 16px;opacity:0;animation:fin .4s ease 2.6s both}
+#cele.full{overflow-x:hidden}#cele.full .cchint{visibility:hidden}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(246,241,231,.4);border-top-color:var(--bg);border-radius:50%;animation:spinr .8s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes spinr{to{transform:rotate(360deg)}}#celeGo:disabled{opacity:.75}
 #cele .ob-h{font-size:46px;margin:2px 0 0}#cele .wkcard{margin:52px 0 16px;cursor:default}#cele .lab{margin:0}
 .ccard{background:#fbf3e4;border:1.5px solid #e4d5bb;border-radius:16px;padding:14px 14px 12px;box-shadow:0 2px 0 #eadcc4, 0 8px 16px rgba(43,40,37,.08);position:relative}
@@ -1491,6 +1503,10 @@ function recapShow(kind){const L=(st.log||[]);const items=kind==='week'?L.filter
  $('#recapGo').onclick=()=>{d.classList.add('out');setTimeout(()=>d.remove(),250)}}
 function celeReady(){const b=$('#celeGo');if(b){b.disabled=false;b.textContent='See what you said'}}
 function celebrate(w,ms,wait,recap){const d=document.createElement('div');d.id='cele';d.setAttribute('role','dialog');d.setAttribute('aria-label','New coffee');
+ const full=recap==='card';const btn=`<button class="pri big" id="celeGo" style="margin-top:18px" ${wait?'disabled':''}>${wait?'<span class="spin"></span> Jimmy is writing your notes …':'See what you said'}</button>`;
+ if(full){d.classList.add('full');d.innerHTML=`<div class="celin"><small class="lab">Coffee No. ${st.shows}</small><h2 class="ob-h fullh">Coffee card full!</h2><p class="ob-p fullp">Twelve coffees of English. Take a bow.</p>
+  <div class="ccstage"><span class="rays" aria-hidden="true"></span>${coffeeCardHTML(st.shows,true)}<div class="fulljim"><span class="bub">This one's on me!</span><img src="vc/peek2.png" alt=""></div></div>${btn}</div>`;
+  document.body.append(d);$('#celeGo').onclick=()=>{d.classList.add('out');setTimeout(()=>d.remove(),250);recapShow('card')};return}
  d.innerHTML=`<div class="celin"><small class="lab">Coffee No. ${st.shows}</small><h2 class="ob-h">${ms?ms[0]:'+1 coffee!'}</h2><p class="ob-p">${ms?ms[1]:'Nice talk. Your cup is on the table.'}</p>
   <div class="wkcard cele ${w>=WEEK_GOAL?'wkdone':''}">${wkCardHTML(w,true)}</div>${coffeeCardHTML(st.shows,true)}<button class="pri big" id="celeGo" style="margin-top:18px" ${wait?'disabled':''}>${wait?'<span class="spin"></span> Jimmy is writing your notes …':'See what you said'}</button></div>`;
  document.body.append(d);$('#celeGo').onclick=()=>{d.classList.add('out');setTimeout(()=>d.remove(),250);if(recap)recapShow(recap)}}
@@ -1505,7 +1521,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='157';
+const BUILD='158';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
