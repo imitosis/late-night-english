@@ -454,9 +454,9 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 .av img,.ob-av img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover}
 .ob-lead{white-space:nowrap;font-size:clamp(15px,4.6vw,20px);line-height:1.35;color:var(--ink,#1f1a15);margin-bottom:14px}.ob-pts{list-style:none;padding:0;margin:0 0 18px}.ob-pts li{position:relative;padding-left:20px;margin:7px 0;font-size:16px;color:#5d5348}.ob-pts li::before{content:'';position:absolute;left:2px;top:.5em;width:8px;height:8px;border-radius:50%;background:#4fa1c9}
 .ob-why{font-size:16px;line-height:1.45;color:#5d5348;margin:0 0 14px}.ob-h+.ob-hear{margin:-4px 0 14px}.ob-sig{font-family:var(--serif,Georgia,serif);font-style:italic;font-size:17px;color:#1f1a15;margin:4px 0 18px}
-.balloon{position:fixed;left:50%;bottom:-200px;z-index:43;pointer-events:none;filter:drop-shadow(3px 5px 4px rgba(31,26,21,.25));animation:bfly 9s cubic-bezier(.5,0,.8,.6) forwards}
+.balloon{position:fixed;left:50%;bottom:-200px;z-index:41;pointer-events:none;filter:drop-shadow(3px 5px 4px rgba(31,26,21,.25));animation:bfly 12s cubic-bezier(.45,0,.75,.7) .3s both}
 .balloon svg{display:block;animation:bsway 1.6s ease-in-out infinite alternate;transform-origin:50% 0}
-@keyframes bfly{0%{transform:translate(-50%,40px) scale(.6);opacity:0}12%{opacity:1}100%{transform:translate(-10%,calc(-100vh - 100px)) scale(1)}}
+@keyframes bfly{0%{transform:translate(-50%,0)}100%{transform:translate(-10%,calc(-100vh - 100px)) scale(1)}}
 @keyframes bsway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 #tour .tjim{display:none}
 #tour.intro .tjim{display:block;width:170px;margin:-96px auto 4px;filter:drop-shadow(0 6px 10px rgba(31,26,21,.18))}
@@ -1539,7 +1539,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='172';
+const BUILD='173';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -1649,10 +1649,10 @@ function tourFinal(){scrollTo({top:0,behavior:'smooth'});document.querySelectorA
  $('#tNext').onclick=tourBday}
 function tourBday(){const e=$('.tex');if(e)e.remove();
  const line=TOUR_BDAY;$('#tTx').textContent=line;if(cfg.kO)speakWarm(line,WARM+TOUR_BDAY_INS);
- $('#tNext').textContent="Start my first show";
+ $('#tNext').textContent="Let's start";
  const bl=document.createElement('div');bl.className='balloon';bl.innerHTML=`<svg viewBox="0 0 80 190" width="130" height="309"><path d="M40 98 q-7 20 4 40 q9 20 -2 50" fill="none" stroke="#8a7a68" stroke-width="1.6"/><path d="M40 4 C14 4 4 26 4 46 C4 72 26 92 40 96 C54 92 76 72 76 46 C76 26 66 4 40 4Z" fill="#4fa1c9"/><path d="M35 96 L45 96 L43 102 L37 102Z" fill="#3b8db5"/><path d="M22 22 C17 30 16 40 18 48" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/></svg>`;
- bl.style.bottom=(innerHeight-$('.tbub').getBoundingClientRect().top+6)+'px';document.body.appendChild(bl);setTimeout(()=>bl.remove(),9500);
- $('#tNext').onclick=()=>{tourEnd();const b=$('#lnGo2')||document.querySelector('#news .post');if(b)b.click()}}
+ {const r=$('.tbub').getBoundingClientRect();bl.style.bottom=(innerHeight-r.top-r.height*.55)+'px'}$('#tour').insertBefore(bl,$('.tbub'));setTimeout(()=>bl.remove(),13000);
+ $('#tNext').onclick=()=>{tourEnd();const hb=document.querySelector('.tabs [data-v="home"]');if(hb)hb.click();scrollTo({top:0})}}
 function tourEnd(){tourEl=null;const TT=$('#tour');if(TT)TT.classList.remove('intro');$('#season').hidden=true;document.querySelectorAll('.balloon').forEach(b=>b.remove());Voice.stop();const T=$('#tour');if(T){T.hidden=true;T.classList.remove('final');const e=$('.tex');if(e)e.remove();$('#tNext').onclick=tourNext}document.body.classList.remove('touring');LS.set('lne_gift',0)}
 /* Minimal QR code generator (byte mode, ECC M/L, auto version) – after Project Nayuki's qrcodegen (MIT). Returns a boolean matrix. */
 function qrMatrix(text, ecl) {
@@ -1748,7 +1748,7 @@ function obRender(){
   <div class="ob-t"><span class="ob-n">3</span><div><b>About 10 minutes = one episode</b><small>Three episodes a week is the goal, twelve make a season. Missed a day? No problem.</small></div></div></div>`;N.textContent='Next';
  }else if(ob.step===2){
   B.innerHTML=`<h2 id="onbT" class="ob-h">One last thing</h2><p class="ob-p">Jimmy needs to hear you. Tap the button and allow the microphone – choose <b>“While using the app”</b>, then it won't ask again.</p><button class="pri big" id="obMicOk" style="margin-top:14px">Allow microphone</button><p class="hint" id="obMicMsg" style="margin-top:10px">Tip: headphones make the call even better, but you don't need them.</p>`;
-  N.textContent="Start my first show";
+  N.textContent="Let's start";
   $('#obMicOk').onclick=async()=>{try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());$('#obMicOk').textContent='Microphone ready ✓';$('#obMicOk').disabled=true;$('#obMicMsg').textContent='All set. See you on the show!'}catch(e){$('#obMicMsg').textContent='The microphone was not allowed. You can turn it on later in your phone settings for this app.'}};
  }else{
   B.innerHTML=`<h2 id="onbT">When should I remind you?</h2><p>Pick a time that already exists in your day – coffee, commute, lunch break. Five minutes is enough.</p><input id="obTime" type="time" value="${esc(cfg.rem||'07:30')}" style="font-size:20px;padding:14px"><button id="obCal" style="width:100%;margin-top:12px">Add daily reminder to calendar</button><p class="hint" id="obCalMsg" style="margin-top:10px"></p>`;
