@@ -606,7 +606,7 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
   <div id="dbxOn" hidden><p style="margin:0 0 8px"><b>Dropbox backup is on.</b> <span class="hint" id="dbxLast"></span></p><button id="dbxNow">Back up now</button> <button id="dbxGet">Restore from Dropbox</button> <button id="dbxOut" class="link">Disconnect</button></div></div>
   <div class="hint" style="margin-top:12px"><p style="margin:0 0 6px">Or as a file:</p><button id="bkOut">Save backup</button> <button id="bkIn">Restore backup</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div><p class="hint" id="bkMsg"></p></div>
 </div>
- <div class="card"><h3 class="pt">Help</h3><button id="obAgain2" style="min-height:38px;padding:6px 14px;font-size:14px">Show the tour again</button><button id="test11" hidden style="min-height:38px;padding:6px 14px;font-size:14px;margin-left:6px">Test: 11 coffees</button><p class="hint" id="diag2"></p></div>
+ <div class="card"><h3 class="pt">Help</h3><button id="obAgain2" style="min-height:38px;padding:6px 14px;font-size:14px">Show the tour again</button><button id="test11" hidden style="min-height:38px;padding:6px 14px;font-size:14px;margin-left:6px">Test: 11 coffees</button><button id="testWk" hidden style="min-height:38px;padding:6px 14px;font-size:14px;margin-left:6px">Test: 2 this week</button><p class="hint" id="diag2"></p></div>
 </section>
 </main>
 
@@ -1464,7 +1464,7 @@ function openSeason(){const n=st.shows||0,season=Math.floor(Math.max(0,n-1)/SEAS
  const m=((st.wk||{})[weekKey()]||{}).mins||0;$('#seasonTxt').textContent+=m?` This week you talked ${Math.round(m)} min.`:'';
  $('#season').hidden=false}
 $('#wkCard').onclick=openSeason;$('#seasonX').onclick=()=>$('#season').hidden=true;$('#season').onclick=e=>{if(e.target.id==='season')$('#season').hidden=true};
-if(LS.get('lne_owner','')!=='main'){$('#test11').hidden=false;$('#test11').onclick=()=>{st.shows=11;const k=weekKey();wkData(k).shows=Math.min(wkData(k).shows,1);mark();renderStats();toast('Coffee card set to 11 – your next coffee fills it.')}}
+if(LS.get('lne_owner','')!=='main'){$('#test11').hidden=false;$('#test11').onclick=()=>{st.shows=11;const k=weekKey();wkData(k).shows=Math.min(wkData(k).shows,1);mark();renderStats();toast('Coffee card set to 11 – your next coffee fills it.')};$('#testWk').hidden=false;$('#testWk').onclick=()=>{const k=weekKey(),w=wkData(k);w.shows=2;if((st.shows||0)%SEASON===11)st.shows=(st.shows||0)+1;mark();renderStats();toast('This week set to 2 – your next coffee reaches the goal.')}}
 $('#obAgain2').onclick=()=>{document.querySelector('.tabs [data-v="home"]').click();setTimeout(obOpen,300)};
 const MUGSVG='<svg viewBox="0 0 40 40" aria-hidden="true"><path class="stm" d="M15.5 10.5c-2.6-1.8-.6-3.6.6-5.1c1-1.3.4-2.6-.4-3.4c3 .6 3.9 3 2.4 5c-1 1.3-1.2 2.4.1 3.5z"/><path class="stm" d="M22.5 10.5c-2.6-1.8-.6-3.6.6-5.1c1-1.3.4-2.6-.4-3.4c3 .6 3.9 3 2.4 5c-1 1.3-1.2 2.4.1 3.5z"/><path class="hdl" d="M31 16.5h2.5a4.5 4.5 0 0 1 0 9H31"/><path class="cup" d="M8 13h24v13a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z"/></svg>';
 function coffeeCardHTML(n,fresh){const card=Math.floor(Math.max(0,n-1)/SEASON)+1,ep=n?((n-1)%SEASON)+1:0;
@@ -1530,7 +1530,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='168';
+const BUILD='169';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
