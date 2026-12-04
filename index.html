@@ -458,6 +458,10 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 .balloon svg{display:block;animation:bsway 1.6s ease-in-out infinite alternate;transform-origin:50% 0}
 @keyframes bfly{0%{transform:translate(-50%,40px) scale(.6);opacity:0}12%{opacity:1}100%{transform:translate(-10%,calc(-100vh - 100px)) scale(1)}}
 @keyframes bsway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+#tour .tjim{display:none}
+#tour.intro .tjim{display:block;width:170px;margin:-96px auto 4px;filter:drop-shadow(0 6px 10px rgba(31,26,21,.18))}
+#tour.intro .tbh .av{display:none}
+#tour.intro #tTx{font-size:18px;line-height:1.45}
 </style>
 </head>
 <body data-tab="home">
@@ -792,13 +796,13 @@ const Voice={q:[],playing:null,gen:0,
 };
 function cfgFallback(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';const v=bestVoice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 function speak(t){Voice.stop();splitSentences(t).forEach(s=>Voice.add(s))}
-const WARM='Warm, friendly American late-night host welcoming a good friend into his studio. Genuinely happy and personal, with a real smile in the voice, relaxed and charming, natural pauses, gentle enthusiasm. Not announcer-like, not robotic, not rushed.';
+const WARM='Upbeat, warm American late-night host welcoming a good friend into his studio. Genuinely delighted and personal, with a big smile in the voice, playful and charming, lively pace with energy, like chatting with a buddy. Not announcer-like, not robotic, not slow.';
 const TTSC={};
 function ttsWarm(text,ins){const k=ins+'|'+text;if(TTSC[k])return TTSC[k];
  const p=fetch(OA+'audio/speech',{method:'POST',headers:oaHead(),body:JSON.stringify({model:'gpt-4o-mini-tts',voice:'ash',input:text,response_format:'mp3',instructions:ins})}).then(r=>r.ok?r.blob():null).catch(()=>null);
  TTSC[k]=p;p.then(b=>{if(!b)delete TTSC[k]});return p}
-function tourPrefetch(){if(!cfg.kO||!Voice.useOA())return;[TOUR_HI,...TOUR.map(x=>x.s)].forEach(s=>ttsWarm(s,WARM));ttsWarm(TOUR_LAST,WARM);ttsWarm(TOUR_BDAY,WARM+TOUR_BDAY_INS)}
-function speakWarm(t,ins){Voice.stop();Voice.add(t,{ins:ins||WARM,rate:1.08})}
+function tourPrefetch(){if(!cfg.kO||!Voice.useOA())return;[TOUR_INTRO,...TOUR.map(x=>x.s)].forEach(s=>ttsWarm(s,WARM));ttsWarm(TOUR_LAST,WARM);ttsWarm(TOUR_BDAY,WARM+TOUR_BDAY_INS)}
+function speakWarm(t,ins){Voice.stop();Voice.add(t,{ins:ins||WARM,rate:1.2})}
 function splitSentences(t){return(t.match(/[^.!?…]+[.!?…]+["')\]]*|\S[^.!?…]*$/g)||[t]).map(s=>s.trim()).filter(Boolean)}
 
 /* ---------- voice in ---------- */
@@ -1535,7 +1539,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='170';
+const BUILD='171';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -1615,12 +1619,14 @@ const TOUR=[
  {t:'#seasonBar',open:1,s:"And this is your coffee card: twelve stamps, one for every coffee. Fill it up – and we celebrate together!"},
  {t:'.tabs [data-v="gym"]',s:"Your phrase notebook! Every better way to say something ends up right here."},
  {t:'.tabs [data-v="me"]',s:"And your settings. Connect Dropbox once, and your coffees are safe."}];
-const TOUR_LAST="Almost done! Just allow the microphone – and put me on your home screen.",TOUR_BDAY="Oh, and one more thing – a message from your wife: she wishes you loads of fun with me… and a very, very happy birthday!",TOUR_BDAY_INS=" For this line: heartfelt and joyful, like passing on a loving birthday message.";
+const TOUR_INTRO="Hey, I'm Jimmy – your host! Every night I watch the late-night shows and read the news, so you don't have to. Then we grab a coffee and talk it all through – in English. Come on, let me show you around!",TOUR_LAST="Almost done! Just allow the microphone – and put me on your home screen.",TOUR_BDAY="Oh, and one more thing – a message from your wife: she wishes you loads of fun with me… and a very, very happy birthday!",TOUR_BDAY_INS=" For this line: heartfelt and joyful, like passing on a loving birthday message.";
 let tourI=-1,instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
-function tourStart(){tourI=-1;try{tourPrefetch()}catch(e){}let T=$('#tour');if(!T){T=document.createElement('div');T.id='tour';T.innerHTML='<div class="thole"></div><div class="tbub" role="dialog" aria-live="polite"><div class="tbh"><span class="av">'+JIMMY+'</span><p id="tTx"></p></div><div class="tbf"><button class="link" id="tSkip">Skip</button><button class="pri" id="tNext">Next</button></div></div>';document.body.append(T);
+function tourStart(){tourI=-1;try{tourPrefetch()}catch(e){}let T=$('#tour');if(!T){T=document.createElement('div');T.id='tour';T.innerHTML='<div class="thole"></div><div class="tbub" role="dialog" aria-live="polite"><img class="tjim" src="vc/peek2.png" alt=""><div class="tbh"><span class="av">'+JIMMY+'</span><p id="tTx"></p></div><div class="tbf"><button class="link" id="tSkip">Skip</button><button class="pri" id="tNext">Next</button></div></div>';document.body.append(T);
   $('#tNext').onclick=tourNext;$('#tSkip').onclick=tourEnd}
- T.hidden=false;document.body.classList.add('touring');tourNext()}
-function tourNext(){$('#season').hidden=true;tourI++;if(TOUR[tourI]&&TOUR[tourI].open)openSeason();while(tourI<TOUR.length){const el=document.querySelector(TOUR[tourI].t);if(el&&el.offsetHeight)break;tourI++}
+ T.hidden=false;document.body.classList.add('touring');tourIntro()}
+function tourIntro(){const T=$('#tour');T.classList.add('final','intro');$('.thole').style.opacity=0;const B=$('.tbub');B.style.top='';B.style.bottom='';
+ $('#tTx').textContent=TOUR_INTRO;$('#tNext').textContent="Let's go";if(cfg.kO)speakWarm(TOUR_INTRO)}
+function tourNext(){$('#tour').classList.remove('intro');$('#season').hidden=true;tourI++;if(TOUR[tourI]&&TOUR[tourI].open)openSeason();while(tourI<TOUR.length){const el=document.querySelector(TOUR[tourI].t);if(el&&el.offsetHeight)break;tourI++}
  if(tourI>=TOUR.length)return tourFinal();
  const st=TOUR[tourI],el=document.querySelector(st.t);document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('thi',b===el));if(!el.closest('.tabs')&&!el.closest('#season')){const y=el.getBoundingClientRect().top+scrollY-Math.max(60,innerHeight*.12);scrollTo({top:Math.max(0,y),behavior:'auto'})}tourEl=el;
  $('#tTx').textContent=st.s;$('#tNext').textContent='Next';$('#tour').classList.remove('final');if(cfg.kO)speakWarm(st.s);
@@ -1647,7 +1653,7 @@ function tourBday(){const e=$('.tex');if(e)e.remove();
  const bl=document.createElement('div');bl.className='balloon';bl.innerHTML=`<svg viewBox="0 0 80 190" width="130" height="309"><path d="M40 98 q-7 20 4 40 q9 20 -2 50" fill="none" stroke="#8a7a68" stroke-width="1.6"/><path d="M40 4 C14 4 4 26 4 46 C4 72 26 92 40 96 C54 92 76 72 76 46 C76 26 66 4 40 4Z" fill="#4fa1c9"/><path d="M35 96 L45 96 L43 102 L37 102Z" fill="#3b8db5"/><path d="M22 22 C17 30 16 40 18 48" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/></svg>`;
  bl.style.bottom=(innerHeight-$('.tbub').getBoundingClientRect().top+6)+'px';document.body.appendChild(bl);setTimeout(()=>bl.remove(),9500);
  $('#tNext').onclick=()=>{tourEnd();const b=$('#lnGo2')||document.querySelector('#news .post');if(b)b.click()}}
-function tourEnd(){tourEl=null;$('#season').hidden=true;document.querySelectorAll('.balloon').forEach(b=>b.remove());Voice.stop();const T=$('#tour');if(T){T.hidden=true;T.classList.remove('final');const e=$('.tex');if(e)e.remove();$('#tNext').onclick=tourNext}document.body.classList.remove('touring');LS.set('lne_gift',0)}
+function tourEnd(){tourEl=null;const TT=$('#tour');if(TT)TT.classList.remove('intro');$('#season').hidden=true;document.querySelectorAll('.balloon').forEach(b=>b.remove());Voice.stop();const T=$('#tour');if(T){T.hidden=true;T.classList.remove('final');const e=$('.tex');if(e)e.remove();$('#tNext').onclick=tourNext}document.body.classList.remove('touring');LS.set('lne_gift',0)}
 /* Minimal QR code generator (byte mode, ECC M/L, auto version) – after Project Nayuki's qrcodegen (MIT). Returns a boolean matrix. */
 function qrMatrix(text, ecl) {
   const ECC = {L: [-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
@@ -1733,8 +1739,8 @@ function obRender(){
  $('#obDots').innerHTML=Array.from({length:OB_STEPS},(_,i)=>`<i class="${i<=ob.step?'on':''}"></i>`).join('');
  const B=$('#obBody'),N=$('#obNext');N.disabled=false;$('#obSkip').hidden=ob.step===0;
  if(ob.step===0){
-  B.innerHTML=`<div class="ob-hero"><div class="ob-av">${JIMMY}</div><small class="lab">Late Night English</small></div><h2 id="onbT" class="ob-h">Hey, I'm Jimmy!</h2>${cfg.kO?'<button class="ob-hear" id="obHear">'+IC.spk+' Hear Jimmy</button>':''}<p class="ob-p ob-lead">Don't scroll the news – talk it through.</p><p class="ob-why">This is your place to keep your English alive. No vocab lists, no tests – just real conversations about things you care about, a few minutes at a time.</p><ul class="ob-pts"><li>Pick a story from the news or last night's shows</li><li>Chat with me over a coffee, on a video call</li><li>I'll gently polish your phrases along the way</li></ul>`;N.textContent="Show me around";
-  const hb=$('#obHear');if(hb)hb.onclick=()=>speakWarm(TOUR_HI);
+  B.innerHTML=`<div class="ob-hero"><div class="ob-av">${JIMMY}</div><small class="lab">Late Night English</small></div><h2 id="onbT" class="ob-h">Hey, I'm Jimmy!</h2><p class="ob-p ob-lead">Don't scroll the news – talk it through.</p><p class="ob-why">This is your place to keep your English alive. No vocab lists, no tests – just real conversations about things you care about, a few minutes at a time.</p><ul class="ob-pts"><li>Pick a story from the news or last night's shows</li><li>Chat with me over a coffee, on a video call</li><li>I'll gently polish your phrases along the way</li></ul>`;N.textContent="Show me around";
+  
  }else if(ob.step===1){
   B.innerHTML=`<h2 id="onbT" class="ob-h">How a show works</h2><div class="ob-tour">
   <div class="ob-t"><span class="ob-n">1</span><div><b>Pick a story</b><small>Last night's monologue from Kimmel, Fallon or Meyers – or one of today's news stories from Austria and the world.</small></div></div>
