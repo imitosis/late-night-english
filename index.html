@@ -451,8 +451,12 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 .recap .rk{font-family:var(--serif);font-size:22px;line-height:1.1}.recap .rl{margin:6px 0 0;font-size:14.5px;color:var(--mute)}.recap .rl b{color:var(--ink)}
 .recap .rt{margin:6px 0 0;font-size:14px}
 .av img,.ob-av img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover}
-.ob-lead{font-size:20px;line-height:1.35;color:var(--ink,#1f1a15);margin-bottom:14px}.ob-pts{list-style:none;padding:0;margin:0 0 18px}.ob-pts li{position:relative;padding-left:20px;margin:7px 0;font-size:16px;color:#5d5348}.ob-pts li::before{content:'';position:absolute;left:2px;top:.5em;width:8px;height:8px;border-radius:50%;background:#4fa1c9}
+.ob-lead{white-space:nowrap;font-size:clamp(15px,4.6vw,20px);line-height:1.35;color:var(--ink,#1f1a15);margin-bottom:14px}.ob-pts{list-style:none;padding:0;margin:0 0 18px}.ob-pts li{position:relative;padding-left:20px;margin:7px 0;font-size:16px;color:#5d5348}.ob-pts li::before{content:'';position:absolute;left:2px;top:.5em;width:8px;height:8px;border-radius:50%;background:#4fa1c9}
 .ob-why{font-size:16px;line-height:1.45;color:#5d5348;margin:0 0 14px}.ob-h+.ob-hear{margin:-4px 0 14px}.ob-sig{font-family:var(--serif,Georgia,serif);font-style:italic;font-size:17px;color:#1f1a15;margin:4px 0 18px}
+.balloon{position:fixed;left:50%;bottom:-200px;z-index:43;pointer-events:none;filter:drop-shadow(3px 5px 4px rgba(31,26,21,.25));animation:bfly 7s cubic-bezier(.5,0,.8,.6) forwards}
+.balloon svg{display:block;animation:bsway 1.6s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes bfly{0%{transform:translate(-50%,40px) scale(.6);opacity:0}12%{opacity:1}100%{transform:translate(-10%,calc(-100vh - 100px)) scale(1)}}
+@keyframes bsway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 </style>
 </head>
 <body data-tab="home">
@@ -1523,7 +1527,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='164';
+const BUILD='165';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -1621,13 +1625,19 @@ function tourPlace(el){const r=el.getBoundingClientRect(),H=$('.thole'),B=$('.tb
  Object.assign(H.style,{left:(r.left-p)+'px',top:top+'px',width:(r.width+2*p)+'px',height:hh+'px',opacity:inTabs?0:1});$('#tour').classList.toggle('dim',inTabs)}
 function tourFinal(){scrollTo({top:0,behavior:'smooth'});document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('thi'));const T=$('#tour');T.classList.add('final');$('.thole').style.opacity=0;const B=$('.tbub');B.style.top='';B.style.bottom='';
  const line="Last two things: allow the microphone and put me on your home screen.";$('#tTx').textContent=line;if(cfg.kO)speak(line);
- $('#tNext').textContent="Start my first show";
+ $('#tNext').textContent="Next";
  const ex=document.createElement('div');ex.className='tex';ex.innerHTML=`<button id="tMic">🎙 Allow microphone</button>${instEv?'<button id="tInst">📲 Add to home screen</button>':(matchMedia('(display-mode: standalone)').matches?'':'<p class="hint">To add me to your home screen: browser menu (⋮ or ☰) → “Install app” / “Add to home screen”.</p>')}<p class="hint" id="tMsg">When the phone asks, choose “While using the app”.</p>`;
  const old=$('.tex');if(old)old.remove();$('.tbf').before(ex);
  $('#tMic').onclick=async()=>{try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());$('#tMic').textContent='Microphone ready ✓';$('#tMic').disabled=true}catch(e){$('#tMsg').textContent='Not allowed – you can switch it on later in the phone settings.'}};
  const ib=$('#tInst');if(ib)ib.onclick=async()=>{instEv.prompt();const c=await instEv.userChoice.catch(()=>null);if(c&&c.outcome==='accepted'){ib.textContent='Added ✓';ib.disabled=true}instEv=null};
+ $('#tNext').onclick=tourBday}
+function tourBday(){const e=$('.tex');if(e)e.remove();
+ const line="And a message from your wife: she wishes you lots of fun with me – and a very happy birthday!";$('#tTx').textContent=line;if(cfg.kO)speak(line);
+ $('#tNext').textContent="Start my first show";
+ const bl=document.createElement('div');bl.className='balloon';bl.innerHTML=`<svg viewBox="0 0 80 190" width="80" height="190"><path d="M40 98 q-7 20 4 40 q9 20 -2 50" fill="none" stroke="#8a7a68" stroke-width="1.6"/><path d="M40 4 C14 4 4 26 4 46 C4 72 26 92 40 96 C54 92 76 72 76 46 C76 26 66 4 40 4Z" fill="#4fa1c9"/><path d="M35 96 L45 96 L43 102 L37 102Z" fill="#3b8db5"/><path d="M22 22 C17 30 16 40 18 48" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/></svg>`;
+ bl.style.bottom=(innerHeight-$('.tbub').getBoundingClientRect().top+6)+'px';document.body.appendChild(bl);setTimeout(()=>bl.remove(),7500);
  $('#tNext').onclick=()=>{tourEnd();const b=$('#lnGo2')||document.querySelector('#news .post');if(b)b.click()}}
-function tourEnd(){tourEl=null;Voice.stop();const T=$('#tour');if(T){T.hidden=true;T.classList.remove('final');const e=$('.tex');if(e)e.remove();$('#tNext').onclick=tourNext}document.body.classList.remove('touring');LS.set('lne_gift',0)}
+function tourEnd(){tourEl=null;document.querySelectorAll('.balloon').forEach(b=>b.remove());Voice.stop();const T=$('#tour');if(T){T.hidden=true;T.classList.remove('final');const e=$('.tex');if(e)e.remove();$('#tNext').onclick=tourNext}document.body.classList.remove('touring');LS.set('lne_gift',0)}
 /* Minimal QR code generator (byte mode, ECC M/L, auto version) – after Project Nayuki's qrcodegen (MIT). Returns a boolean matrix. */
 function qrMatrix(text, ecl) {
   const ECC = {L: [-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
@@ -1713,7 +1723,7 @@ function obRender(){
  $('#obDots').innerHTML=Array.from({length:OB_STEPS},(_,i)=>`<i class="${i<=ob.step?'on':''}"></i>`).join('');
  const B=$('#obBody'),N=$('#obNext');N.disabled=false;$('#obSkip').hidden=ob.step===0;
  if(ob.step===0){
-  B.innerHTML=`<div class="ob-hero"><div class="ob-av">${JIMMY}</div><small class="lab">Late Night English</small></div><h2 id="onbT" class="ob-h">Hey, I'm Jimmy!</h2>${cfg.kO?'<button class="ob-hear" id="obHear">'+IC.spk+' Hear Jimmy</button>':''}<p class="ob-p ob-lead">Don't scroll the news –<br>talk it through.</p><p class="ob-why">This is your place to keep your English alive. No vocab lists, no tests – just real conversations about things you care about, a few minutes at a time.</p><ul class="ob-pts"><li>Pick a story from the news or last night's shows</li><li>Chat with me over a coffee, on a video call</li><li>I'll gently polish your phrases along the way</li></ul><p class="ob-sig">Best regards from your beloved wife</p>`;N.textContent="Show me around";
+  B.innerHTML=`<div class="ob-hero"><div class="ob-av">${JIMMY}</div><small class="lab">Late Night English</small></div><h2 id="onbT" class="ob-h">Hey, I'm Jimmy!</h2>${cfg.kO?'<button class="ob-hear" id="obHear">'+IC.spk+' Hear Jimmy</button>':''}<p class="ob-p ob-lead">Don't scroll the news – talk it through.</p><p class="ob-why">This is your place to keep your English alive. No vocab lists, no tests – just real conversations about things you care about, a few minutes at a time.</p><ul class="ob-pts"><li>Pick a story from the news or last night's shows</li><li>Chat with me over a coffee, on a video call</li><li>I'll gently polish your phrases along the way</li></ul>`;N.textContent="Show me around";
   const hb=$('#obHear');if(hb)hb.onclick=()=>speak(TOUR_HI);
  }else if(ob.step===1){
   B.innerHTML=`<h2 id="onbT" class="ob-h">How a show works</h2><div class="ob-tour">
