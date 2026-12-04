@@ -453,7 +453,7 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 .av img,.ob-av img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover}
 .ob-lead{white-space:nowrap;font-size:clamp(15px,4.6vw,20px);line-height:1.35;color:var(--ink,#1f1a15);margin-bottom:14px}.ob-pts{list-style:none;padding:0;margin:0 0 18px}.ob-pts li{position:relative;padding-left:20px;margin:7px 0;font-size:16px;color:#5d5348}.ob-pts li::before{content:'';position:absolute;left:2px;top:.5em;width:8px;height:8px;border-radius:50%;background:#4fa1c9}
 .ob-why{font-size:16px;line-height:1.45;color:#5d5348;margin:0 0 14px}.ob-h+.ob-hear{margin:-4px 0 14px}.ob-sig{font-family:var(--serif,Georgia,serif);font-style:italic;font-size:17px;color:#1f1a15;margin:4px 0 18px}
-.balloon{position:fixed;left:50%;bottom:-200px;z-index:43;pointer-events:none;filter:drop-shadow(3px 5px 4px rgba(31,26,21,.25));animation:bfly 7s cubic-bezier(.5,0,.8,.6) forwards}
+.balloon{position:fixed;left:50%;bottom:-200px;z-index:43;pointer-events:none;filter:drop-shadow(3px 5px 4px rgba(31,26,21,.25));animation:bfly 9s cubic-bezier(.5,0,.8,.6) forwards}
 .balloon svg{display:block;animation:bsway 1.6s ease-in-out infinite alternate;transform-origin:50% 0}
 @keyframes bfly{0%{transform:translate(-50%,40px) scale(.6);opacity:0}12%{opacity:1}100%{transform:translate(-10%,calc(-100vh - 100px)) scale(1)}}
 @keyframes bsway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
@@ -766,13 +766,13 @@ function unlock(){try{if(!sharedCtx){const A=window.AudioContext||window.webkitA
 document.addEventListener('pointerdown',unlock,{capture:true});document.addEventListener('keydown',unlock,{capture:true});
 const Voice={q:[],playing:null,gen:0,
  useOA(){return !inClaude()&&cfg.voice==='openai'&&!!cfg.kO},
- add(text){
+ add(text,o){o=o||{};
   text=text.trim();if(!text)return;
   if(C.tts){C.tts.add([{text,language:'en'}]).catch(()=>{});return}
   if(this.useOA()){
    const g=this.gen;
-   const p=fetch(OA+'audio/speech',{method:'POST',headers:oaHead(),body:JSON.stringify({model:'gpt-4o-mini-tts',voice:'ash',input:text,response_format:'mp3',instructions:'Energetic American late-night talk show host bantering with a guest. Lively emphasis and a smile in the voice. Keep one steady, natural conversational tempo the whole time, never rushing or speeding up, the same speed for short and long lines.'})}).then(r=>r.ok?r.blob():null).catch(()=>null);
-   this.q.push({p,text,g});this.pump();return;
+   const p=fetch(OA+'audio/speech',{method:'POST',headers:oaHead(),body:JSON.stringify({model:'gpt-4o-mini-tts',voice:'ash',input:text,response_format:'mp3',instructions:o.ins||'Energetic American late-night talk show host bantering with a guest. Lively emphasis and a smile in the voice. Keep one steady, natural conversational tempo the whole time, never rushing or speeding up, the same speed for short and long lines.'})}).then(r=>r.ok?r.blob():null).catch(()=>null);
+   this.q.push({p,text,g,rate:o.rate});this.pump();return;
   }
   try{const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=Math.min(1.5,(cfg.rate||1.3)*.95);const v=bestVoice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}
  },
@@ -782,7 +782,7 @@ const Voice={q:[],playing:null,gen:0,
   const b=await it.p;
   if(it.g!==this.gen){this.playing=null;return this.pump()}
   if(!b){this.playing=null;cfgFallback(it.text);return this.pump()}
-  const a=player;it.a=a;if(a._u)URL.revokeObjectURL(a._u);a._u=URL.createObjectURL(b);a.src=a._u;a.playbackRate=cfg.rate||1.3;a.preservesPitch=true;
+  const a=player;it.a=a;if(a._u)URL.revokeObjectURL(a._u);a._u=URL.createObjectURL(b);a.src=a._u;a.playbackRate=it.rate||cfg.rate||1.3;a.preservesPitch=true;
   a.onended=a.onerror=()=>{this.playing=null;this.pump()};
   a.play().then(()=>{const f=this.onFirst;this.onFirst=null;f&&f()}).catch(()=>{this.playing=null;cfgFallback(it.text);this.pump()});
  },
@@ -791,6 +791,8 @@ const Voice={q:[],playing:null,gen:0,
 };
 function cfgFallback(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';const v=bestVoice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 function speak(t){Voice.stop();splitSentences(t).forEach(s=>Voice.add(s))}
+const WARM='Warm, friendly American late-night host welcoming a good friend into his studio. Genuinely happy and personal, with a real smile in the voice, relaxed and charming, natural pauses, gentle enthusiasm. Not announcer-like, not robotic, not rushed.';
+function speakWarm(t,ins){Voice.stop();Voice.add(t,{ins:ins||WARM,rate:1.08})}
 function splitSentences(t){return(t.match(/[^.!?…]+[.!?…]+["')\]]*|\S[^.!?…]*$/g)||[t]).map(s=>s.trim()).filter(Boolean)}
 
 /* ---------- voice in ---------- */
@@ -1527,7 +1529,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='165';
+const BUILD='166';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -1599,13 +1601,13 @@ const LEVELS=[['stuck','I often get stuck','Jimmy speaks a bit slower and only f
 let ob={step:0,goals:new Set(cfg.goals||[]),level:cfg.level||'',heard:'',done:false};
 const OB_STEPS=1;
 if(!cfg.goals||!cfg.goals.length){cfg.goals=['Meetings','Phone & video calls','Small talk with colleagues'];cfg.level=cfg.level||'ok';LS.set('lne_cfg2',cfg)}
-const TOUR_HI="Hi, I'm Jimmy! Here you don't scroll the news – you talk it through. This is your place to keep your English alive: pick a story, and we chat about it over a coffee. Along the way, I'll gently polish your phrases.";
+const TOUR_HI="Hey, I'm Jimmy – so nice to meet you! Here, you don't scroll the news, you talk it through. Pick a story, grab a coffee, and let's chat – in English. And along the way, I'll help you polish your phrases.";
 const TOUR=[
- {t:'#lastNight',s:"Last night's monologue from Kimmel, Fallon or Meyers. Watch it, tap “Watch & talk” – and I'll call you."},
- {t:'#news .lead,#news .post',s:"Today's paper, fresh every morning. Pick a story and I'll call you."},
- {t:'#wkCard',s:"One talk = one coffee. Three coffees a week is your goal – little and often makes you better. Twelve fill your coffee card."},
- {t:'.tabs [data-v="gym"]',s:"Your phrase notebook: every better way to say something lands here."},
- {t:'.tabs [data-v="me"]',s:"Settings and backup: connect Dropbox once and your coffees are safe."}];
+ {t:'#lastNight',s:"This is last night's monologue – Kimmel, Fallon or Meyers. Watch it, tap “Watch & talk”, and I'll give you a call!"},
+ {t:'#news .lead,#news .post',s:"And here's today's paper, fresh every morning. Just pick a story – and I'll call you!"},
+ {t:'#wkCard',s:"Every talk is a coffee with me. Three a week is our goal – little and often, that's the trick. Twelve fill your coffee card!"},
+ {t:'.tabs [data-v="gym"]',s:"Your phrase notebook! Every better way to say something ends up right here."},
+ {t:'.tabs [data-v="me"]',s:"And your settings. Connect Dropbox once, and your coffees are safe."}];
 let tourI=-1,instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
 function tourStart(){tourI=-1;let T=$('#tour');if(!T){T=document.createElement('div');T.id='tour';T.innerHTML='<div class="thole"></div><div class="tbub" role="dialog" aria-live="polite"><div class="tbh"><span class="av">'+JIMMY+'</span><p id="tTx"></p></div><div class="tbf"><button class="link" id="tSkip">Skip</button><button class="pri" id="tNext">Next</button></div></div>';document.body.append(T);
   $('#tNext').onclick=tourNext;$('#tSkip').onclick=tourEnd}
@@ -1613,7 +1615,7 @@ function tourStart(){tourI=-1;let T=$('#tour');if(!T){T=document.createElement('
 function tourNext(){tourI++;while(tourI<TOUR.length){const el=document.querySelector(TOUR[tourI].t);if(el&&el.offsetHeight)break;tourI++}
  if(tourI>=TOUR.length)return tourFinal();
  const st=TOUR[tourI],el=document.querySelector(st.t);document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('thi',b===el));if(!el.closest('.tabs')){const y=el.getBoundingClientRect().top+scrollY-Math.max(60,innerHeight*.12);scrollTo({top:Math.max(0,y),behavior:'auto'})}tourEl=el;
- $('#tTx').textContent=st.s;$('#tNext').textContent='Next';$('#tour').classList.remove('final');if(cfg.kO)speak(st.s);
+ $('#tTx').textContent=st.s;$('#tNext').textContent='Next';$('#tour').classList.remove('final');if(cfg.kO)speakWarm(st.s);
  requestAnimationFrame(()=>tourPlace(el));setTimeout(()=>tourPlace(el),250)}
 let tourEl=null;addEventListener('scroll',()=>{if(tourEl&&document.body.classList.contains('touring')&&!$('#tour').classList.contains('final'))tourPlace(tourEl)},{passive:true});addEventListener('resize',()=>{if(tourEl&&document.body.classList.contains('touring'))tourPlace(tourEl)});
 function tourPlace(el){const r=el.getBoundingClientRect(),H=$('.thole'),B=$('.tbub'),p=8,tb=$('.tabs'),tabH=tb?tb.getBoundingClientRect().height:70;
@@ -1624,7 +1626,7 @@ function tourPlace(el){const r=el.getBoundingClientRect(),H=$('.thole'),B=$('.tb
  let top=r.top-p,hh=r.height+2*p;if(!inTabs&&top+hh>bTop-10)hh=Math.max(60,bTop-10-top);
  Object.assign(H.style,{left:(r.left-p)+'px',top:top+'px',width:(r.width+2*p)+'px',height:hh+'px',opacity:inTabs?0:1});$('#tour').classList.toggle('dim',inTabs)}
 function tourFinal(){scrollTo({top:0,behavior:'smooth'});document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('thi'));const T=$('#tour');T.classList.add('final');$('.thole').style.opacity=0;const B=$('.tbub');B.style.top='';B.style.bottom='';
- const line="Last two things: allow the microphone and put me on your home screen.";$('#tTx').textContent=line;if(cfg.kO)speak(line);
+ const line="Almost done! Just allow the microphone – and put me on your home screen.";$('#tTx').textContent=line;if(cfg.kO)speakWarm(line);
  $('#tNext').textContent="Next";
  const ex=document.createElement('div');ex.className='tex';ex.innerHTML=`<button id="tMic">🎙 Allow microphone</button>${instEv?'<button id="tInst">📲 Add to home screen</button>':(matchMedia('(display-mode: standalone)').matches?'':'<p class="hint">To add me to your home screen: browser menu (⋮ or ☰) → “Install app” / “Add to home screen”.</p>')}<p class="hint" id="tMsg">When the phone asks, choose “While using the app”.</p>`;
  const old=$('.tex');if(old)old.remove();$('.tbf').before(ex);
@@ -1632,10 +1634,10 @@ function tourFinal(){scrollTo({top:0,behavior:'smooth'});document.querySelectorA
  const ib=$('#tInst');if(ib)ib.onclick=async()=>{instEv.prompt();const c=await instEv.userChoice.catch(()=>null);if(c&&c.outcome==='accepted'){ib.textContent='Added ✓';ib.disabled=true}instEv=null};
  $('#tNext').onclick=tourBday}
 function tourBday(){const e=$('.tex');if(e)e.remove();
- const line="And a message from your wife: she wishes you lots of fun with me – and a very happy birthday!";$('#tTx').textContent=line;if(cfg.kO)speak(line);
+ const line="Oh, and one more thing – a message from your wife: she wishes you loads of fun with me… and a very, very happy birthday!";$('#tTx').textContent=line;if(cfg.kO)speakWarm(line,WARM+" For this line: heartfelt and joyful, like passing on a loving birthday message.");
  $('#tNext').textContent="Start my first show";
- const bl=document.createElement('div');bl.className='balloon';bl.innerHTML=`<svg viewBox="0 0 80 190" width="80" height="190"><path d="M40 98 q-7 20 4 40 q9 20 -2 50" fill="none" stroke="#8a7a68" stroke-width="1.6"/><path d="M40 4 C14 4 4 26 4 46 C4 72 26 92 40 96 C54 92 76 72 76 46 C76 26 66 4 40 4Z" fill="#4fa1c9"/><path d="M35 96 L45 96 L43 102 L37 102Z" fill="#3b8db5"/><path d="M22 22 C17 30 16 40 18 48" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/></svg>`;
- bl.style.bottom=(innerHeight-$('.tbub').getBoundingClientRect().top+6)+'px';document.body.appendChild(bl);setTimeout(()=>bl.remove(),7500);
+ const bl=document.createElement('div');bl.className='balloon';bl.innerHTML=`<svg viewBox="0 0 80 190" width="130" height="309"><path d="M40 98 q-7 20 4 40 q9 20 -2 50" fill="none" stroke="#8a7a68" stroke-width="1.6"/><path d="M40 4 C14 4 4 26 4 46 C4 72 26 92 40 96 C54 92 76 72 76 46 C76 26 66 4 40 4Z" fill="#4fa1c9"/><path d="M35 96 L45 96 L43 102 L37 102Z" fill="#3b8db5"/><path d="M22 22 C17 30 16 40 18 48" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/></svg>`;
+ bl.style.bottom=(innerHeight-$('.tbub').getBoundingClientRect().top+6)+'px';document.body.appendChild(bl);setTimeout(()=>bl.remove(),9500);
  $('#tNext').onclick=()=>{tourEnd();const b=$('#lnGo2')||document.querySelector('#news .post');if(b)b.click()}}
 function tourEnd(){tourEl=null;document.querySelectorAll('.balloon').forEach(b=>b.remove());Voice.stop();const T=$('#tour');if(T){T.hidden=true;T.classList.remove('final');const e=$('.tex');if(e)e.remove();$('#tNext').onclick=tourNext}document.body.classList.remove('touring');LS.set('lne_gift',0)}
 /* Minimal QR code generator (byte mode, ECC M/L, auto version) – after Project Nayuki's qrcodegen (MIT). Returns a boolean matrix. */
@@ -1724,7 +1726,7 @@ function obRender(){
  const B=$('#obBody'),N=$('#obNext');N.disabled=false;$('#obSkip').hidden=ob.step===0;
  if(ob.step===0){
   B.innerHTML=`<div class="ob-hero"><div class="ob-av">${JIMMY}</div><small class="lab">Late Night English</small></div><h2 id="onbT" class="ob-h">Hey, I'm Jimmy!</h2>${cfg.kO?'<button class="ob-hear" id="obHear">'+IC.spk+' Hear Jimmy</button>':''}<p class="ob-p ob-lead">Don't scroll the news – talk it through.</p><p class="ob-why">This is your place to keep your English alive. No vocab lists, no tests – just real conversations about things you care about, a few minutes at a time.</p><ul class="ob-pts"><li>Pick a story from the news or last night's shows</li><li>Chat with me over a coffee, on a video call</li><li>I'll gently polish your phrases along the way</li></ul>`;N.textContent="Show me around";
-  const hb=$('#obHear');if(hb)hb.onclick=()=>speak(TOUR_HI);
+  const hb=$('#obHear');if(hb)hb.onclick=()=>speakWarm(TOUR_HI);
  }else if(ob.step===1){
   B.innerHTML=`<h2 id="onbT" class="ob-h">How a show works</h2><div class="ob-tour">
   <div class="ob-t"><span class="ob-n">1</span><div><b>Pick a story</b><small>Last night's monologue from Kimmel, Fallon or Meyers – or one of today's news stories from Austria and the world.</small></div></div>
