@@ -1427,12 +1427,12 @@ function gamiFor(n,wkBefore){
  const g=RT.gMs||0,j=RT.jMs||0,share=g+j>20000?Math.round(100*g/(g+j)):null;
  const seg=Array.from({length:SEASON},(_,i)=>`<i class="${i<ep-1?'on':i===ep-1?'new':''}"></i>`).join('');
  const dots=Array.from({length:WEEK_GOAL},(_,i)=>`<i class="${i<wkBefore?'on':i===wkBefore?'new':''}"></i>`).join('');
- const html=`<div class="card gami">
+ const html=`${share!=null?`<div class="card gami">
  
  ${share!=null?`<div class="grow tshh"><small class="lab">Talk time</small><span class="gnum">You ${share}% · Jimmy ${100-share}%</span></div>
  <div class="tsh"><div class="bar"><b style="--w:${share}%"></b></div><p class="hint">${share>=60?'Great – you did most of the talking.':share>=45?'Nice balance. Next time try to talk a bit more.':'Jimmy talked a lot today – next time, answer with a bit more detail.'}</p></div>`:''}
 
-</div>`;
+</div>`:''}`;
  return {html,party:false,ms,wk}}
 function confetti(host){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const box=document.createElement('div');box.className='cfx';box.setAttribute('aria-hidden','true');
  const cols=['var(--gold)','var(--ink)','#4aa3cc','#6b4a32','#e9a58c'];
@@ -1505,7 +1505,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='156';
+const BUILD='157';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
