@@ -462,6 +462,30 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 #tour.intro .tjim{display:block;width:170px;margin:-96px auto 4px;filter:drop-shadow(0 6px 10px rgba(31,26,21,.18))}
 #tour.intro .tbh .av{display:none}
 #tour.intro #tTx{font-size:18px;line-height:1.45}
+
+.tabs .ti{position:relative}.tbadge{position:absolute;top:-4px;right:-9px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#4fa1c9;color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center}
+.cookie{width:18px;height:18px;vertical-align:-4px;filter:drop-shadow(1px 1px 0 rgba(31,26,21,.15))}
+.ckn{white-space:nowrap}
+.card.warm{display:flex;align-items:center;gap:12px;background:#fffaf0;border:1.5px solid #4fa1c9}
+.card.warm .av{width:46px;height:46px;flex:none}.card.warm .wtx{flex:1;display:flex;flex-direction:column;gap:2px}.card.warm b{font-size:17px}.card.warm .hint{margin:0}
+.card.warm.wdone{border-color:#eadcc4}
+.lvl{display:flex;gap:3px;margin-bottom:4px}.lvl i{width:7px;height:7px;border-radius:50%;background:#eadcc4}.lvl i.on{background:#4fa1c9}.lvl .star{font-size:13px;line-height:1}
+#flash{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;animation:shin .3s ease}
+#flash.out{opacity:0;transition:opacity .25s}
+#flash .fin{width:100%;max-width:520px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+.ftop{display:flex;align-items:center;justify-content:space-between}.fdots{display:flex;gap:6px}.fdots i{width:9px;height:9px;border-radius:50%;background:#eadcc4}.fdots i.on{background:#4fa1c9}.fdots i.cur{background:#1f1a15}
+.fcard{position:relative;flex:1;min-height:300px;perspective:1200px;cursor:pointer}
+.fface{position:absolute;inset:0;border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;justify-content:center;gap:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s cubic-bezier(.3,1.2,.5,1);box-shadow:0 2px 0 #eadcc4,0 12px 26px rgba(43,40,37,.12)}
+.ffront{background:#fffaf0;border:1.5px dashed #d9c7a6}
+.fback{background:#4fa1c9;color:#fff;transform:rotateY(180deg)}.fback .lab{color:#e3f2fa}
+.fcard.flip .ffront{transform:rotateY(-180deg)}.fcard.flip .fback{transform:rotateY(0)}
+.fsaid{font-size:22px;line-height:1.35;margin:0 0 10px;color:#7a6c5c;text-decoration:line-through;text-decoration-color:rgba(160,80,60,.5)}.fsaid.de{text-decoration:none;color:#1f1a15}
+.fhint{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:13px;color:#a8977f}
+.fen{font-family:var(--serif,Georgia,serif);font-size:30px;line-height:1.2;margin:0}.fde{margin:0;opacity:.85}
+.fsay{align-self:flex-start;background:rgba(255,255,255,.2);color:#fff;border:0}
+.fbtns{display:flex;gap:12px}.fbtns[hidden]{display:none}.fbtns button{flex:1;min-height:54px;font-size:17px}.fbtns .sec2{background:transparent;border:1.5px solid #1f1a15;border-radius:999px;color:#1f1a15;font-weight:600}
+.fend{justify-content:center;text-align:center;align-items:center}.fcookie .cookie{width:110px;height:110px;animation:ckpop .7s cubic-bezier(.3,1.5,.5,1) both}@keyframes ckpop{from{transform:scale(.3) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+.usedwrap{border:1.5px solid #4fa1c9}
 </style>
 </head>
 <body data-tab="home">
@@ -573,10 +597,9 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 
 <section id="v-gym" class="view">
  
- <div class="seg" role="tablist"><button data-g="phr" aria-selected="true">Phrases</button></div>
+ 
  <div id="gPhr">
- <div class="nbhead"><p class="hint" style="margin:0">Your phrase notebook. Learn them, then use them in your shows – Jimmy notices.</p><button class="wchip" id="quiz" aria-pressed="false">Test me</button></div>
- <div id="tonight"></div><div id="mine"></div><div id="phr"></div>
+ <div id="warm"></div><div id="tonight"></div><div id="mine"></div><div id="phr"></div>
  </div>
  <div id="gAcc" hidden>
  <p class="hint">The sounds German speakers find tricky. Tap a word to hear it, then record the sentences – Jimmy listens for exactly that sound.</p>
@@ -972,7 +995,7 @@ function renderNews(items,state){
  $('#news').innerHTML=`<div class="cards">${items.map(card).join('')}</div>`+(!state&&items.length&&!inClaude()&&cfg.kO?`<button id="moreNews" class="morebtn">More stories</button>`:'')+(state?`<div class="loading"><span class="dots"><i></i><i></i><i></i></span> ${esc(state)}</div>`:'');
  if(!state)fetchImgs(items);
 }
-const TITLES={home:null,gym:'Phrase Gym',mis:"Today's mission",me:'Profile'};
+const TITLES={home:null,gym:'Your phrases',mis:"Today's mission",me:'Profile'};
 function greet(){const v=document.body.dataset.tab||'home';const hr=new Date().getHours();
  $('#kick').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
  $('#ttl').textContent=TITLES[v]||(hr<11?'Good morning':hr<17?'Good afternoon':'Good evening')}
@@ -1056,9 +1079,11 @@ function pendingMe(){if($('#chat .me.pending'))return;
  d.innerHTML='<span class="vm">'+out.map(v=>'<i style="height:'+Math.max(3,Math.round(v*22))+'px"></i>').join('')+'</span><span class="vmt">'+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'</span>';
  $('#chat').append(d);toBottom(true)}
 function dropPending(){const p=$('#chat .me.pending');if(p)p.remove()}
-let sessFix=[];
+let sessFix=[],sessUsed=[];
+function phraseHit(t){return [...st.saved.map(p=>p.en),...PHRASES.map(p=>p[1])].filter((p,i,a)=>a.indexOf(p)===i).find(p=>{const W=words(p.replace(/\.\.\.|…/g,''));return W.length>=3&&compare(p.replace(/\.\.\.|…/g,''),t).p>=85})}
+function usedPhrase(hit){st.used=st.used||{};st.used[hit]=(st.used[hit]||0)+1;wkData(weekKey()).used++;st.cards=st.cards||{};const c=st.cards[hit]||(st.cards[hit]={lv:0,due:0});c.star=1;if(!sessUsed.includes(hit))sessUsed.push(hit);save()}
 function addTip(t){if(!t||!t.better)return;sessFix.push({said:t.said||'',better:t.better});VC.tip(t);{const w=wkData(weekKey());w.tips=(w.tips||[]).concat(t.better).slice(-5);save()}const d=document.createElement('div');d.className='tip';d.innerHTML=`<s>${esc(t.said)}</s> → <b>${esc(t.better)}</b><br><span class="hint">${esc(t.why)}</span><div class="row" style="margin-top:8px"><button class="ib" aria-label="Listen">${IC.spk}</button><button style="min-height:40px;padding:6px 14px">Save</button></div>`;const [p,k]=d.querySelectorAll('button');p.onclick=()=>speak(t.better);k.onclick=()=>{keep(t.better,t.why);k.textContent='Saved';k.disabled=true};$('#chat').append(d)}
-function keep(en,de){if(!st.saved.some(p=>p.en===en)){st.saved.unshift({en,de:de||''});save();renderMine();renderStats()}}
+function keep(en,de,said){if(!st.saved.some(p=>p.en===en)){st.saved.unshift({en,de:de||'',said:said||''});save();renderMine();renderStats()}}
 function errLine(e){const c=e&&e.code;return c==='no_key'?'Jimmy needs an OpenAI key to answer. Add it under Profile.':c==='bad_key'?'That key doesn\'t work. Please check it under Profile.':c==='no_credit'?'Your OpenAI credit is used up or not topped up yet.':c==='rate_limited'?'Quick commercial break – please try again in a moment.':'Connection failed. Send again?'}
 const firstChunk=s=>{const m=s.match(/^[\s\S]*?[.!?…]["')\]]*(?=\s)/);if(m)return m[0];const c=s.indexOf(', ',28);return c>0&&c<110?s.slice(0,c+1):null};
 function waitVoice(ms){return new Promise(res=>{const t0=Date.now();const w=setInterval(()=>{if(!Voice.busy()||Date.now()-t0>20000){clearInterval(w);setTimeout(res,ms)}},150)})}
@@ -1214,7 +1239,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
   try{r=await ai(`An Austrian learner (B1-B2) said this in a spoken English chat (speech recognition, ignore punctuation and capitals): "${t}"\nBe fair: the text comes from speech recognition and can be wrong. If a word could simply be misheard (were/are, then/than, a/the, missing -s or -ed), assume he said it correctly. If he corrected himself ("I think, I thought", "he go, he goes"), that is NOT a mistake – the last version counts. Never correct spelling – the spelling comes from the speech recognition, not from him; a strange or misspelled word (e.g. \"fludded\") simply means it was misheard: treat it as the correct word (\"flooded\"). Only if there is a clear, real grammar or word mistake, or a clearly German-sounding or clumsy phrase, give ONE improvement. Otherwise none.\nFormat: {"type":"fix"|"phrase"|"none","said":"the exact wrong or clumsy part, max 8 words","better":"natural version, max 12 words","de":"German meaning of the better version"}`)}catch(e){return}
   if(!this.on||!r||r.type==='none'||!r.better||(this.lastTool||0)>t0)return;
   if(Date.now()-(this.lastCap||0)<9000)return;this.lastCap=Date.now();
-  if(r.type==='fix')addTip({said:r.said,better:r.better});else{keep(r.better,r.de||'');sessFix.push({said:r.said||'',better:r.better});VC.tip({better:r.better,sub:r.said?('instead of “'+r.said+'”'):'saved to your phrases'},'SAY IT')}
+  if(r.type==='fix')addTip({said:r.said,better:r.better});else{keep(r.better,r.de||'',r.said||'');sessFix.push({said:r.said||'',better:r.better});VC.tip({better:r.better,sub:r.said?('instead of “'+r.said+'”'):'saved to your phrases'},'SAY IT')}
   this.send({type:'conversation.item.create',item:{type:'message',role:'system',content:[{type:'input_text',text:`Coach note (already shown on screen as a caption): the guest said "${r.said}", more natural is "${r.better}". In your next turn, mention it in one short, warm line (a quick "by the way, you can also say …"), then carry on with the debate.`}]}})},
  mic(){const open=!this.muted&&!this.gate;try{this.stream&&this.stream.getAudioTracks().forEach(x=>x.enabled=open)}catch(e){}},
  hold(on){clearTimeout(this.gt);if(on){this.gate=true;this.mic()}else this.gt=setTimeout(()=>{this.gate=false;this.mic();VC.tick()},450)},
@@ -1266,7 +1291,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
    case 'response.created':this.toolUsed=false;break;
    case 'response.output_audio_transcript.done':{const t=(e.transcript||this.txt||'').trim();if(t&&!this.toolUsed&&$('#lower').hidden){const b=spokenFix(t);if(b){VC.tip({better:b,sub:''},'BETTER');sessFix.push({said:'',better:b})}}if(this.bubble)this.bubble.querySelector('.tx').textContent=t;if(t)hist.push({r:'host',t});this.bubble=null;this.txt='';break}
    case 'conversation.item.input_audio_transcription.completed':{const t=(e.transcript||'').trim();if(!t)break;
-    hist.push({r:'me',t});addMe(t);mark();this.coach(t);wkData(weekKey()).words+=(t.match(/[A-Za-z']+/g)||[]).length;save();break}
+    hist.push({r:'me',t});addMe(t);mark();this.coach(t);{const hit=phraseHit(t);if(hit&&!sessUsed.includes(hit)){usedPhrase(hit);VC.tip({better:hit,sub:'one of your phrases ⭐'},'YOU USED IT');renderMine()}}wkData(weekKey()).words+=(t.match(/[A-Za-z']+/g)||[]).length;save();break}
    case 'response.function_call_arguments.done':this.toolUsed=true;this.lastTool=Date.now();this.lastCap=Date.now();
     if(e.name==='show_phrase'){let a={};try{a=JSON.parse(e.arguments||'{}')}catch(x){}if(a.phrase){keep(a.phrase,a.de||'');VC.tip({better:a.phrase,sub:'saved to your phrases'},'SAY IT');}
      this.send({type:'conversation.item.create',item:{type:'function_call_output',call_id:e.call_id,output:'{"shown":true}'}});this.pendingCall=true}
@@ -1294,7 +1319,7 @@ async function goLive(mode,opener,away){
  catch(e){RT.stop();const m=String(e.message||e);RT.why=/^401/.test(m)?'key':/insufficient_quota|billing|^402|quota/i.test(m)?'credit':/NotAllowed|Permission|denied/i.test(m)?'mic':/^429/.test(m)?'busy':'other';return false}
 }
 function startShow(t,g,opener,mode){
- topic=t;gist=g;hist=[];sessFix=[];RT.secs=0;RT.gMs=0;RT.jMs=0;$('#chat').innerHTML='';VC.lastText='';$('#subs').textContent='';$('#lower').hidden=true;document.body.classList.remove('trans');$('#trBtn').setAttribute('aria-pressed',false);VC.apply();
+ topic=t;gist=g;hist=[];sessFix=[];sessUsed=[];RT.secs=0;RT.gMs=0;RT.jMs=0;$('#chat').innerHTML='';VC.lastText='';$('#subs').textContent='';$('#lower').hidden=true;document.body.classList.remove('trans');$('#trBtn').setAttribute('aria-pressed',false);VC.apply();
  document.body.classList.add('talking');$('#home').hidden=true;$('#summary').hidden=true;$('#talk').hidden=false;$('#talkTopic').textContent='Coffee No. '+((st.shows||0)+1)+' · '+t;scrollTo(0,0);
  const lastDay=st.days.slice().sort().pop(),away=lastDay&&lastDay!==today()&&(new Date(today())-new Date(lastDay))/864e5>=7;
  if(inClaude()){startShowChat(opener,mode,away);return}
@@ -1311,8 +1336,8 @@ async function send(){
  if(Mic.on)Mic.stop();
  wkData(weekKey()).words+=(t.match(/[A-Za-z']+/g)||[]).length;
  $('#answer').value='';grow();$('#live').textContent=convo?'Jimmy is thinking …':'';hist.push({r:'me',t});addMe(t);mark();
- {const hit=[...st.saved.map(p=>p.en),...PHRASES.map(p=>p[1])].filter((p,i,a)=>a.indexOf(p)===i).find(p=>{const W=words(p.replace(/\.\.\.|…/g,''));return W.length>=3&&compare(p.replace(/\.\.\.|…/g,''),t).p>=85});
-  if(hit){st.used=st.used||{};st.used[hit]=(st.used[hit]||0)+1;wkData(weekKey()).used++;save();const c=document.createElement('div');c.className='tip usedcard';c.innerHTML=`<b>✓ Phrase used</b> · “${esc(hit)}”${st.used[hit]===2?' <span class="hint">– that one\'s yours now!</span>':''}`;$('#chat').append(c);try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}renderMine()}}
+ {const hit=phraseHit(t);
+  if(hit){usedPhrase(hit);const c=document.createElement('div');c.className='tip usedcard';c.innerHTML=`<b>✓ Phrase used</b> · “${esc(hit)}”${st.used[hit]===2?' <span class="hint">– that one\'s yours now!</span>':''}`;$('#chat').append(c);try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}renderMine()}}
  await hostTurn(nextMove()+"\nWrite your next line. Then ###TIP### and the tip for the guest's last answer.");
  afterJimmy();
 }
@@ -1350,11 +1375,12 @@ $('#end').onclick=async()=>{
  let r=null;try{r=await ai(`An Austrian learner finished a spoken English practice chat with a late-night host about "${topic}".\nTranscript:\n${transcript()}\n\nFormat: {"praise":"one encouraging, specific sentence in simple English","phrases":[{"said":"what the guest actually said, copied word for word from the transcript (short, max 12 words), or empty if this is a new phrase","en":"natural phrase for this kind of chat, ideally an improved version of something they tried to say","de":"German meaning"}],"fixes":[{"said":"the guest's exact words with a mistake, copied from the transcript, max 12 words","better":"corrected version"}],"next":"one concrete speaking task for outside the app, simple English, max 25 words"} with exactly 3 phrases and up to 4 fixes (only real mistakes; empty list if none). The transcript comes from speech recognition: ignore anything that could just be misheard (were/are, then/than, a/the, missing endings), never correct spelling, and treat garbled or misspelled words as the correct word he meant, and never count self-corrections (\"I think, I thought\") as mistakes – the last version counts.`)}catch(e){}
  busy=false;$('#end').textContent='End show';
  document.body.classList.remove('talking');$('#talk').hidden=true;const s=$('#summary');s.hidden=false;window.scrollTo(0,0);
- const ps=(r&&r.phrases)||[];ps.forEach(p=>keep(p.en,p.de));LOGE.ph=ps.length+(sessFix||[]).length;mark();
+ const ps=(r&&r.phrases)||[];ps.forEach(p=>keep(p.en,p.de,p.said));LOGE.ph=ps.length+(sessFix||[]).length;mark();
  const fx=[];const seen=new Set();for(const f of [...((r&&r.fixes)||[]),...sessFix]){const k=(f.better||'').toLowerCase().replace(/[^a-z ]/g,'');if(!f.better||seen.has(k))continue;seen.add(k);if(!f.said){const m=(r&&r.fixes||[]).find(x=>x.better&&x.better.toLowerCase()===f.better.toLowerCase());if(m)f.said=m.said}fx.push(f)}fx.splice(5);
  s.innerHTML=`<div class="sec wraphead"><small class="lab">Thanks for the coffee!</small><h2 class="epn">Coffee No. <span id="epN">${Math.max(0,st.shows-1)}</span></h2><p class="epmeta">${RT.secs?`<b>✓ ${Math.max(1,Math.round(RT.secs/60))} min</b> · `:''}${esc(topic)}</p></div>
 ${G.html}
 <div class="wrapq"><span class="av">${JIMMY}</span><div><small class="lab">Jimmy says</small><p>${esc((r&&r.praise)||'Nice work – every show counts.')}</p></div></div>
+${sessUsed.length?`<div class="card wrapc usedwrap"><small class="lab">⭐ You used ${sessUsed.length===1?'one of your phrases':sessUsed.length+' of your phrases'}!</small>${sessUsed.map(x=>`<div class="fx"><b>${esc(x)}</b></div>`).join('')}</div>`:''}
 ${fx.length?`<div class="card wrapc"><small class="lab">What you said → better</small>${fx.map(f=>`<div class="fx">${f.said?`<s>${esc(f.said)}</s>`:''}<b>${esc(f.better)}</b></div>`).join('')}</div>`:''}
 ${ps.length?`<div class="card wrapc"><small class="lab">Saved to your phrases</small>${ps.map(p=>`<div class="ph">${p.said?`<s class="was">${esc(p.said)}</s>`:''}<div class="en">${esc(p.en)}</div><div class="de">${esc(p.de)}</div><div class="acts"><button class="ib" data-say="${esc(p.en)}" aria-label="Listen">${IC.spk}</button></div></div>`).join('')}</div>`:''}
 <button class="pri big" id="again">Back to the paper</button>`;
@@ -1369,12 +1395,44 @@ ${ps.length?`<div class="card wrapc"><small class="lab">Saved to your phrases</s
 const words=s=>s.toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
 function compare(a,b){const A=words(a),B=words(b);const miss=A.filter(w=>!B.includes(w));return{p:Math.round((A.length-miss.length)/A.length*100),miss}}
 const phRow=(en,de,id)=>{const u=(st.used||{})[en]||0;return `<div class="ph" data-i="${id}"><div class="en">${esc(en)}${u&&id[0]!=='a'?` <span class="usedb">used ${u}×</span>`:''}</div><div class="de">${esc(de)}</div><div class="acts"><button class="ib" data-a="say" aria-label="Listen">${IC.spk}</button>${id[0]==='a'?`<button class="ib" data-a="rep" aria-label="Say it and check pronunciation">${IC.mic}</button>`:''}</div><div class="score"></div></div>`};
-function renderGym(){const cats=[...new Set(PHRASES.map(p=>p[0]))];$('#phr').innerHTML=cats.map(c=>`<div class="card"><h3>${c}</h3>${PHRASES.map((p,i)=>p[0]===c?phRow(p[1],p[2],'p'+i):'').join('')}</div>`).join('')}
+function renderGym(){const cats=[...new Set(PHRASES.map(p=>p[0]))];$('#phr').innerHTML='<p class="hint" style="margin:18px 2px 8px">Starter phrases – until Jimmy has collected your own.</p>'+cats.map(c=>`<div class="card"><h3>${c}</h3>${PHRASES.map((p,i)=>p[0]===c?phRow(p[1],p[2],'p'+i):'').join('')}</div>`).join('')}
 function targets(){const used=st.used||{},pool=[...st.saved.map(p=>[p.en,p.de]),...PHRASES.map(p=>[p[1],p[2]])].filter(p=>(used[p[0]]||0)<2);const seen=new Set(),out=[];const n=Math.floor(Date.now()/864e5);
- const sv=pool.slice(0,st.saved.length),rest=pool.slice(st.saved.length);rest.sort((a,b)=>((a[0].length*31+n)%97)-((b[0].length*31+n)%97));
+ const sv=pool.slice(0,st.saved.length).sort((a,b)=>(((st.cards||{})[b[0]]||{}).last||0)-(((st.cards||{})[a[0]]||{}).last||0)),rest=pool.slice(st.saved.length);rest.sort((a,b)=>((a[0].length*31+n)%97)-((b[0].length*31+n)%97));
  for(const p of [...sv,...rest]){if(seen.has(p[0]))continue;seen.add(p[0]);out.push(p);if(out.length>=3)break}return out}
-function renderTonight(){const t=targets();$('#tonight').innerHTML=t.length?`<div class="card tcard"><span class="badge">Use tonight</span><p class="hint" style="margin:4px 0 6px">Try to slip these into your next show – Jimmy will notice.</p>${t.map((p,i)=>phRow(p[0],p[1],'t'+i)).join('')}</div>`:''}
-function renderMine(){renderTonight();$('#mine').innerHTML=st.saved.length?`<div class="card"><h3>Your collection</h3>${st.saved.slice(0,30).map((p,i)=>phRow(p.en,p.de,'m'+i)).join('')}</div>`:''}
+/* ---------- phrase cards (spaced repetition) ---------- */
+const COOKIE='<svg class="cookie" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#d9a066"/><circle cx="12" cy="12" r="10" fill="none" stroke="#b9824d" stroke-width="1.2"/><circle cx="8" cy="9" r="1.6" fill="#5a3a24"/><circle cx="14.5" cy="7.5" r="1.3" fill="#5a3a24"/><circle cx="15" cy="14" r="1.7" fill="#5a3a24"/><circle cx="9" cy="15.5" r="1.3" fill="#5a3a24"/></svg>';
+const dayN=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+const IVL=[1,3,7,14];
+function deck(){const C=st.cards=st.cards||{},src=st.saved.length?st.saved.map(p=>({en:p.en,de:p.de,said:p.said})):PHRASES.slice(0,8).map(p=>({en:p[1],de:p[2]}));
+ return src.map(p=>Object.assign(p,{c:C[p.en]||{lv:0,due:0}}))}
+function dueCards(){const d=dayN();return deck().filter(p=>!p.c.star&&(p.c.due||0)<=d).sort((a,b)=>(a.c.due||0)-(b.c.due||0)).slice(0,5)}
+function pracDone(){return ((st.wk||{})[weekKey()]||{}).prac||[]}
+function tabBadge(){const b=document.querySelector('.tabs [data-v="gym"]');if(!b)return;const n=pracDone().includes(dayN())?0:dueCards().length;let s=b.querySelector('.tbadge');if(!s){s=document.createElement('span');s.className='tbadge';b.querySelector('.ti').append(s)}s.textContent=n||'';s.hidden=!n}
+function renderWarm(){const W=$('#warm');if(!W)return;const n=dueCards().length,done=pracDone().includes(dayN());
+ W.innerHTML=`<div class="card warm ${done?'wdone':''}"><span class="av">${JIMMY}</span><div class="wtx"><small class="lab">Warm-up before coffee</small>${done?`<b>Done for today ${COOKIE}</b><span class="hint">Nice! Jimmy will listen for your phrases tonight.</span>`:n?`<b>${n} card${n>1?'s':''} ready · 1 minute</b><span class="hint">Say it out loud, flip, done. Earns you a cookie.</span>`:`<b>All caught up</b><span class="hint">New cards come from your next coffee with Jimmy.</span>`}</div>${!done&&n?'<button class="pri" id="warmGo">Start</button>':''}</div>`;
+ const g=$('#warmGo');if(g)g.onclick=()=>flashStart()}
+function flashStart(){const q=dueCards();if(!q.length)return;let i=0,again=new Set();const total=q.length;
+ const d=document.createElement('div');d.id='flash';d.setAttribute('role','dialog');document.body.append(d);document.body.classList.add('flashing');
+ const close=()=>{d.classList.add('out');setTimeout(()=>{d.remove();document.body.classList.remove('flashing')},250);renderMine()};
+ const show=()=>{const p=q[i];if(!p)return finish();const front=p.said?`<small class="lab">You said</small><p class="fsaid">${esc(p.said)}</p><small class="lab">How do you say it better?</small>`:`<small class="lab">How do you say it in English?</small><p class="fsaid de">${esc(p.de||'…')}</p>`;
+  d.innerHTML=`<div class="fin"><div class="ftop"><button class="link" id="fX" aria-label="Close">✕</button><span class="fdots">${q.map((_,k)=>`<i class="${k<i?'on':k===i?'cur':''}"></i>`).join('')}</span><span></span></div>
+  <div class="fcard" id="fCard"><div class="fface ffront">${front}<span class="fhint">Say it out loud – then tap to flip</span></div>
+  <div class="fface fback"><small class="lab">Better</small><p class="fen">${esc(p.en)}</p>${p.de&&p.said?`<p class="fde">${esc(p.de)}</p>`:''}<button class="ib fsay" aria-label="Listen">${IC.spk}</button></div></div>
+  <div class="fbtns" hidden><button class="sec2" id="fAgain">Again</button><button class="pri" id="fOk">Got it</button></div></div>`;
+  $('#fX').onclick=close;const cd=$('#fCard');
+  cd.onclick=e=>{if(e.target.closest('.fsay')){speak(p.en);return}if(!cd.classList.contains('flip')){cd.classList.add('flip');d.querySelector('.fbtns').hidden=false;speak(p.en)}};
+  $('#fOk').onclick=()=>grade(p,true);$('#fAgain').onclick=()=>grade(p,false)};
+ const grade=(p,ok)=>{const C=st.cards=st.cards||{},c=C[p.en]=Object.assign({lv:0,due:0},C[p.en]);c.last=Date.now();
+  if(ok){if(!again.has(p.en))c.lv=Math.min(3,(c.lv||0)+1);c.due=dayN()+IVL[Math.max(0,c.lv-1)]}else{c.lv=Math.max(0,(c.lv||0)-1);c.due=dayN()+1;if(!again.has(p.en)){again.add(p.en);q.push(p)}}
+  save();i++;show()};
+ const finish=()=>{const w=wkData(weekKey());w.prac=w.prac||[];const first=!w.prac.includes(dayN());if(first)w.prac.push(dayN());save();
+  d.innerHTML=`<div class="fin fend"><div class="fcookie">${COOKIE}</div><h2 class="ob-h">Warm-up done!</h2><p class="ob-p">${first?'You earned a cookie for your coffee.':'Extra practice – nice.'} Try one of these phrases in your next talk – Jimmy will notice.</p><button class="pri big" id="fDone">Back to my phrases</button></div>`;
+  $('#fDone').onclick=close;try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}renderStats()};
+ show()}
+function renderTonight(){const t=targets();$('#tonight').innerHTML=t.length?`<div class="card tcard"><span class="badge">Jimmy listens for</span><p class="hint" style="margin:4px 0 6px">Slip one into your next talk – it becomes a star ⭐</p>${t.map((p,i)=>phRow(p[0],p[1],'t'+i)).join('')}</div>`:''}
+function renderMine(){renderWarm();renderTonight();const C=st.cards||{};
+ $('#mine').innerHTML=st.saved.length?`<div class="card"><h3>Your collection</h3>${st.saved.slice(0,40).map((p,i)=>{const c=C[p.en]||{};return phRow(p.en,p.de,'m'+i).replace('<div class="en">',`<div class="lvl" aria-label="Level">${c.star?'<b class="star">⭐</b>':[0,1,2].map(k=>`<i class="${k<(c.lv||0)?'on':''}"></i>`).join('')}</div><div class="en">`)}).join('')}</div>`:'';
+ $('#phr').hidden=st.saved.length>=3;tabBadge()}
 const ACCENT=[
  {k:'th1',t:'TH as in “think”',f:'the voiceless th /θ/ (not s, t or f)',de:'Zungenspitze leicht zwischen die Zähne, Luft sanft drüberblasen – kein s, kein f, kein t.',w:['think','sink','three','free','thank','tank','mouth','mouse'],s:[['I think three things went wrong.','Ich glaube, drei Dinge sind schiefgelaufen.'],['Thanks for the birthday present.','Danke für das Geburtstagsgeschenk.']]},
  {k:'th2',t:'TH as in “this”',f:'the voiced th /ð/ (not d or z)',de:'Gleiche Zunge wie beim „think“, aber mit Stimme – es summt. Kein d, kein z.',w:['they','day','then','den','breathe','breeze','other','udder'],s:[['They would rather do it together.','Sie würden es lieber gemeinsam machen.'],['This is the other one.','Das ist der andere.']]},
@@ -1489,7 +1547,7 @@ function wkCardHTML(w,drop,head,sub){const done=w>=WEEK_GOAL,extra=Math.max(0,w-
  const marks=Array.from({length:WEEK_GOAL},(_,k)=>`<i class="mug ${k<w?'on':''} ${drop&&k===Math.min(w,WEEK_GOAL)-1?'drop':''}" style="--r:${[-4,3,-2][k]}deg">${MUGSVG}</i>`).join('');
  let conf=(done&&head==='burst')?CONF:'';
  const st2=done?(extra?w+' coffees this week – '+extra+' more than your goal!':'3 of 3 – see you next week'):w?w+' of '+WEEK_GOAL+' coffees · '+(WEEK_GOAL-w)+' to go':'One talk = one coffee';
- return `${conf}<span class="wkbody"><small class="lab">Coffee with Jimmy</small><b>${head||(done?'Goal reached!':'Your weekly goal')}</b><span class="oas">${marks}</span><span class="wksub">${sub||st2}</span></span><img class="wkjim ${done?'yay':''}" src="vc/peek${done?2:w?1:0}.png" alt="">`}
+ return `${conf}<span class="wkbody"><small class="lab">Coffee with Jimmy</small><b>${head||(done?'Goal reached!':'Your weekly goal')}</b><span class="oas">${marks}</span><span class="wksub">${sub||st2}${(()=>{const n=(((st.wk||{})[weekKey()]||{}).prac||[]).length;return n&&!sub?` <span class="ckn">· ${COOKIE}${n>1?'×'+n:''}</span>`:''})()}</span></span><img class="wkjim ${done?'yay':''}" src="vc/peek${done?2:w?1:0}.png" alt="">`}
 function wkCardRender(w){$('#wkCard').classList.toggle('wkdone',w>=WEEK_GOAL);$('#wkCard').innerHTML=wkCardHTML(w)}
 /* celebration screen after every coffee, before the summary */
 function callTrouble(w){const T={key:['Jimmy can\'t get through','The OpenAI key doesn\'t work anymore. Open Profile → Your key and paste a new one.'],
@@ -1539,7 +1597,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='173';
+const BUILD='174';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -1617,7 +1675,7 @@ const TOUR=[
  {t:'#news .lead,#news .post',s:"And here's today's paper, fresh every morning. Just pick a story – and I'll call you!"},
  {t:'#wkCard',s:"Every talk is a coffee with me. Three a week is our goal – little and often, that's the trick. Twelve fill your coffee card!"},
  {t:'#seasonBar',open:1,s:"And this is your coffee card: twelve stamps, one for every coffee. Fill it up – and we celebrate together!"},
- {t:'.tabs [data-v="gym"]',s:"Your phrase notebook! Every better way to say something ends up right here."},
+ {t:'.tabs [data-v="gym"]',s:"Your phrase notebook! Every better way to say something ends up here – as little cards. Warm up with them before our coffee, and you get a cookie!"},
  {t:'.tabs [data-v="me"]',s:"And your settings. Connect Dropbox once, and your coffees are safe."}];
 const TOUR_INTRO="Hey, I'm Jimmy – your host! Every night I catch the late-night shows and read up on the news, so we always have something to chat about. You pick a story, we sit down over a nice cup of coffee – and talk it all through, in English. Come on, let me show you around!",TOUR_LAST="Almost done! Just allow the microphone – and put me on your home screen.",TOUR_BDAY="Oh, and one more thing – a message from your wife: she wishes you loads of fun with me… and a very, very happy birthday!",TOUR_BDAY_INS=" For this line: heartfelt and joyful, like passing on a loving birthday message.";
 let tourI=-1,instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
