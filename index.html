@@ -379,13 +379,13 @@ body.rt .callbar{display:flex;position:fixed;left:0;right:0;bottom:calc(22px + e
 .ccstage{position:relative;margin:34px 0 90px}.ccstage .ccard{position:relative;z-index:2;animation:ccpop .7s cubic-bezier(.3,1.5,.5,1) 1.55s both}
 @keyframes ccpop{0%{transform:scale(1);box-shadow:0 2px 0 #eadcc4,0 8px 16px rgba(43,40,37,.08)}55%{transform:scale(1.08)}100%{transform:scale(1.04);box-shadow:0 0 0 3px #4aa3cc,0 14px 34px rgba(74,163,204,.45)}}
 .ccstage .stp.new{animation-delay:.6s!important}
-.rays{position:absolute;left:50%;top:50%;width:620px;height:620px;margin:-310px 0 0 -310px;z-index:0;border-radius:50%;opacity:0;background:repeating-conic-gradient(rgba(74,163,204,.22) 0 10deg,rgba(74,163,204,0) 10deg 20deg);
+.rays{pointer-events:none;position:absolute;left:50%;top:50%;width:620px;height:620px;margin:-310px 0 0 -310px;z-index:0;border-radius:50%;opacity:0;background:repeating-conic-gradient(rgba(74,163,204,.22) 0 10deg,rgba(74,163,204,0) 10deg 20deg);
  -webkit-mask:radial-gradient(circle,#000 18%,transparent 62%);mask:radial-gradient(circle,#000 18%,transparent 62%);animation:raysin .8s ease 1.6s forwards,spin 40s linear 1.6s infinite}
 @keyframes raysin{to{opacity:1}}@keyframes spin{to{transform:rotate(360deg)}}
-.fulljim{position:absolute;right:-4px;bottom:-96px;z-index:3;width:130px;opacity:0;animation:jimup .7s cubic-bezier(.3,1.5,.5,1) 2.1s both}.fulljim img{width:100%;display:block;filter:drop-shadow(0 6px 10px rgba(43,40,37,.25))}
+.fulljim{pointer-events:none;position:absolute;right:-4px;bottom:-96px;z-index:3;width:130px;opacity:0;animation:jimup .7s cubic-bezier(.3,1.5,.5,1) 2.1s both}.fulljim img{width:100%;display:block;filter:drop-shadow(0 6px 10px rgba(43,40,37,.25))}
 @keyframes jimup{0%{opacity:0;transform:translateY(60px) rotate(6deg)}100%{opacity:1;transform:none}}
 .fulljim .bub{position:absolute;right:112px;top:18px;white-space:nowrap;background:var(--ink);color:var(--bg);font-family:var(--serif);font-size:20px;padding:8px 14px;border-radius:16px 16px 4px 16px;opacity:0;animation:fin .4s ease 2.6s both}
-#cele.full{overflow-x:hidden}#cele.full .cchint{visibility:hidden}
+#cele.full{overflow-x:hidden}#cele #celeGo{position:relative;z-index:5}#cele.full .cchint{visibility:hidden}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(246,241,231,.4);border-top-color:var(--bg);border-radius:50%;animation:spinr .8s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes spinr{to{transform:rotate(360deg)}}#celeGo:disabled{opacity:.75}
 #cele .ob-h{font-size:46px;margin:2px 0 0}#cele .wkcard{margin:52px 0 16px;cursor:default}#cele .lab{margin:0}
 .ccard{background:#fbf3e4;border:1.5px solid #e4d5bb;border-radius:16px;padding:14px 14px 12px;box-shadow:0 2px 0 #eadcc4, 0 8px 16px rgba(43,40,37,.08);position:relative}
@@ -1204,7 +1204,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
  mute(on){this.muted=on;this.mic();VC.tick()},
  send(o){try{this.dc&&this.dc.readyState==='open'&&this.dc.send(JSON.stringify(o))}catch(e){}},
  async start(openPrompt){
-  const keepT=/continuing the same conversation/.test(openPrompt||'')?(this.secs||0):0;const keepTalk=keepT?[this.gMs||0,this.jMs||0]:[0,0];this.stop();wake(true);this.prev=keepT;this.gMs=keepTalk[0];this.jMs=keepTalk[1];this.gT=0;this.jT=0;this.secs=keepT;this.finale=keepT>=540;this.on=true;this.conn=true;this.muted=false;setTimeout(()=>{if(this.conn){this.conn=false;VC.tick()}},12000);this.t0=Date.now();document.body.classList.add('rt');this.thinking=true;VC.tick();
+  const keepT=/continuing the same conversation/.test(openPrompt||'')?(this.secs||0):0;const keepTalk=keepT?[this.gMs||0,this.jMs||0]:[0,0];this.stop();wake(true);this.prev=keepT;{const s=keepT,ct=$('#cTime'),fg=$('#gFg');if(ct)ct.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(fg)fg.style.strokeDashoffset=(50.27*(1-Math.min(1,s/600))).toFixed(2);const cw=document.querySelector('.ctime');if(cw)cw.classList.toggle('done',s>=600)}this.gMs=keepTalk[0];this.jMs=keepTalk[1];this.gT=0;this.jT=0;this.secs=keepT;this.finale=keepT>=540;this.on=true;this.conn=true;this.muted=false;setTimeout(()=>{if(this.conn){this.conn=false;VC.tick()}},12000);this.t0=Date.now();document.body.classList.add('rt');this.thinking=true;VC.tick();
   const pc=new RTCPeerConnection();this.pc=pc;
   const a=this.audio||(this.audio=document.createElement('audio'));a.autoplay=true;a.setAttribute('playsinline','');
   let ready=0;const go=()=>{if(++ready===2)setTimeout(()=>this.on&&this.send({type:'response.create',response:{instructions:openPrompt}}),400)};
@@ -1521,7 +1521,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='158';
+const BUILD='159';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
