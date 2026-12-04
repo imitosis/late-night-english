@@ -452,6 +452,7 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 .recap .rt{margin:6px 0 0;font-size:14px}
 .av img,.ob-av img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover}
 .ob-lead{font-size:20px;line-height:1.35;color:var(--ink,#1f1a15);margin-bottom:14px}.ob-pts{list-style:none;padding:0;margin:0 0 18px}.ob-pts li{position:relative;padding-left:20px;margin:7px 0;font-size:16px;color:#5d5348}.ob-pts li::before{content:'';position:absolute;left:2px;top:.5em;width:8px;height:8px;border-radius:50%;background:#4fa1c9}
+.ob-why{font-size:16px;line-height:1.45;color:#5d5348;margin:0 0 14px}.ob-h+.ob-hear{margin:-4px 0 14px}.ob-sig{font-family:var(--serif,Georgia,serif);font-style:italic;font-size:17px;color:#1f1a15;margin:4px 0 18px}
 </style>
 </head>
 <body data-tab="home">
@@ -1522,7 +1523,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='163';
+const BUILD='164';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -1594,7 +1595,7 @@ const LEVELS=[['stuck','I often get stuck','Jimmy speaks a bit slower and only f
 let ob={step:0,goals:new Set(cfg.goals||[]),level:cfg.level||'',heard:'',done:false};
 const OB_STEPS=1;
 if(!cfg.goals||!cfg.goals.length){cfg.goals=['Meetings','Phone & video calls','Small talk with colleagues'];cfg.level=cfg.level||'ok';LS.set('lne_cfg2',cfg)}
-const TOUR_HI="Hi, I'm Jimmy! Here you don't scroll the news – you talk it through. Pick a story, and we chat about it over a coffee, in English.";
+const TOUR_HI="Hi, I'm Jimmy! Here you don't scroll the news – you talk it through. This is your place to keep your English alive: pick a story, and we chat about it over a coffee. Along the way, I'll gently polish your phrases.";
 const TOUR=[
  {t:'#lastNight',s:"Last night's monologue from Kimmel, Fallon or Meyers. Watch it, tap “Watch & talk” – and I'll call you."},
  {t:'#news .lead,#news .post',s:"Today's paper, fresh every morning. Pick a story and I'll call you."},
@@ -1712,7 +1713,7 @@ function obRender(){
  $('#obDots').innerHTML=Array.from({length:OB_STEPS},(_,i)=>`<i class="${i<=ob.step?'on':''}"></i>`).join('');
  const B=$('#obBody'),N=$('#obNext');N.disabled=false;$('#obSkip').hidden=ob.step===0;
  if(ob.step===0){
-  B.innerHTML=`<div class="ob-hero"><div class="ob-av">${JIMMY}</div><small class="lab">Late Night English</small></div><h2 id="onbT" class="ob-h">Hey, I'm Jimmy!</h2><p class="ob-p ob-lead">Don't scroll the news –<br>talk it through.</p><ul class="ob-pts"><li>Pick a story</li><li>Chat with me over a coffee</li><li>Sound more natural in English</li></ul>${cfg.kO?'<button class="ob-hear" id="obHear">'+IC.spk+' Hear Jimmy</button>':''}`;N.textContent="Show me around";
+  B.innerHTML=`<div class="ob-hero"><div class="ob-av">${JIMMY}</div><small class="lab">Late Night English</small></div><h2 id="onbT" class="ob-h">Hey, I'm Jimmy!</h2>${cfg.kO?'<button class="ob-hear" id="obHear">'+IC.spk+' Hear Jimmy</button>':''}<p class="ob-p ob-lead">Don't scroll the news –<br>talk it through.</p><p class="ob-why">This is your place to keep your English alive. No vocab lists, no tests – just real conversations about things you care about, a few minutes at a time.</p><ul class="ob-pts"><li>Pick a story from the news or last night's shows</li><li>Chat with me over a coffee, on a video call</li><li>I'll gently polish your phrases along the way</li></ul><p class="ob-sig">Best regards from your beloved wife</p>`;N.textContent="Show me around";
   const hb=$('#obHear');if(hb)hb.onclick=()=>speak(TOUR_HI);
  }else if(ob.step===1){
   B.innerHTML=`<h2 id="onbT" class="ob-h">How a show works</h2><div class="ob-tour">
