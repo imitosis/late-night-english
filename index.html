@@ -920,10 +920,12 @@ const Mic={on:false,cb:null,partial:null,end:null,rec:null,
 /* ---------- recorder for the pronunciation check ---------- */
 const Rec={mr:null,chunks:[],
  ok(){return !inClaude()&&!!cfg.kO&&!!(navigator.mediaDevices&&window.MediaRecorder)},
- async start(onLevel){const s=await navigator.mediaDevices.getUserMedia({audio:true});this.chunks=[];this.mr=new MediaRecorder(s);this.mr.ondataavailable=e=>this.chunks.push(e.data);this.mr.start();
+ keep:null,
+ async start(onLevel){const s=(this.keep&&this.keep.active)?this.keep:await navigator.mediaDevices.getUserMedia({audio:true});if(this.keepOn)this.keep=s;this.chunks=[];this.mr=new MediaRecorder(s);this.mr.ondataavailable=e=>this.chunks.push(e.data);this.mr.start();
   if(onLevel){try{const ctx=sharedCtx||new (window.AudioContext||window.webkitAudioContext)();sharedCtx=ctx;ctx.resume&&ctx.resume();const src=ctx.createMediaStreamSource(s),an=ctx.createAnalyser();an.fftSize=512;src.connect(an);const d=new Uint8Array(an.fftSize);
    const tick=()=>{if(!this.mr){try{src.disconnect()}catch(e){}return}an.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));onLevel(Math.min(1,m/60));requestAnimationFrame(tick)};tick()}catch(e){}}},
- stop(){return new Promise(res=>{const mr=this.mr;if(!mr)return res(null);mr.onstop=()=>{mr.stream.getTracks().forEach(t=>t.stop());res(new Blob(this.chunks,{type:mr.mimeType}))};mr.stop();this.mr=null})}
+ release(){this.keepOn=false;if(this.keep){this.keep.getTracks().forEach(t=>t.stop());this.keep=null}},
+ stop(){return new Promise(res=>{const mr=this.mr;if(!mr)return res(null);mr.onstop=()=>{if(mr.stream!==this.keep)mr.stream.getTracks().forEach(t=>t.stop());res(new Blob(this.chunks,{type:mr.mimeType}))};mr.stop();this.mr=null})}
 };
 async function toWav16k(blob){
  const ctx=new (window.AudioContext||window.webkitAudioContext)();
@@ -1420,20 +1422,20 @@ function renderWarm(){const W=$('#warm');if(!W)return;const n=dueCards().length,
  const g=$('#warmGo');if(g)g.onclick=()=>flashStart();const m=$('#warmMore');if(m)m.onclick=()=>flashStart(true)}
 let fRec=null;
 async function flashMic(b,p,flip){const res=$('#fRes');
- if(fRec){fRec=null;d0();b.disabled=true;b.innerHTML='<span class="spin"></span> Listening …';
+ if(fRec){if(!Rec.mr)return;fRec=null;d0();b.disabled=true;b.innerHTML='<span class="spin"></span> Listening …';
   try{const blob=await Rec.stop();if(Date.now()-Rec.t0<600||Rec.peak<.08){res.innerHTML='I didn\'t hear anything – try again a bit louder.';flip();return reset()}
    let heard='';try{heard=await transcribe(blob)}catch(e){}
    const sc=heard?compare(p.en.replace(/\.\.\.|…/g,''),heard).p:0;flip();
    res.innerHTML=heard?`<span class="fheard">You said: “${esc(heard)}”</span><b>${sc>=85?'Spot on! ✓':sc>=55?'Almost – listen and try once more.':'Not quite – listen, then try again.'}</b>`:'Couldn\'t catch that – try again.';
    if(sc>=85){try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}}else speak(p.en)}catch(err){res.textContent=err&&err.name==='NotAllowedError'?'Microphone blocked – allow it in the phone settings.':'Hiccup – try again.';flip()}
   return reset()}
- try{Voice.stop();Rec.peak=0;Rec.loud=0;Rec.t0=Date.now();await Rec.start(l=>{if(l>Rec.peak)Rec.peak=l});fRec=b;document.querySelectorAll('#flash .fmic').forEach(x=>{x.classList.add('rec');x.innerHTML='<span class="recdot"></span> Tap when done'})}
- catch(err){flip();res.textContent='Microphone blocked – allow it in the phone settings.'}
+ try{Voice.stop();fRec=b;document.querySelectorAll('#flash .fmic').forEach(x=>{x.classList.add('rec');x.innerHTML='<span class="recdot"></span> Speak now – tap when done'});Rec.keepOn=true;Rec.peak=0;Rec.loud=0;await Rec.start(l=>{if(l>Rec.peak)Rec.peak=l});Rec.t0=Date.now()}
+ catch(err){fRec=null;reset();flip();res.textContent='Microphone blocked – allow it in the phone settings.'}
  function d0(){document.querySelectorAll('#flash .fmic').forEach(x=>x.classList.remove('rec'))}
  function reset(){document.querySelectorAll('#flash .fmic').forEach(x=>{x.disabled=false;x.classList.remove('rec');x.innerHTML=IC.mic+' Try again'})}}
 function flashStart(more){const q=more?deck().filter(p=>!p.c.star).sort(()=>Math.random()-.5).slice(0,5):dueCards();if(!q.length)return;let i=0,again=new Set();const total=q.length;
  const d=document.createElement('div');d.id='flash';d.setAttribute('role','dialog');document.body.append(d);document.body.classList.add('flashing');
- const close=()=>{if(fRec){fRec=null;Rec.stop().catch(()=>{})}d.classList.add('out');setTimeout(()=>{d.remove();document.body.classList.remove('flashing')},250);renderMine()};
+ const close=()=>{if(fRec){fRec=null;Rec.stop().catch(()=>{})}setTimeout(()=>Rec.release(),300);d.classList.add('out');setTimeout(()=>{d.remove();document.body.classList.remove('flashing')},250);renderMine()};
  const show=()=>{const p=q[i];if(!p)return finish();const front=p.said?`<small class="lab">You said</small><p class="fsaid">${esc(p.said)}</p><small class="lab">How do you say it better?</small>`:`<small class="lab">How do you say it in English?</small><p class="fsaid de">${esc(p.de||'…')}</p>`;
   d.innerHTML=`<div class="fin"><div class="ftop"><button class="link" id="fX" aria-label="Close">✕</button><span class="fdots">${q.map((_,k)=>`<i class="${k<i?'on':k===i?'cur':''}"></i>`).join('')}</span><span></span></div>
   <div class="fcard" id="fCard"><div class="fface ffront">${front}<span class="fhint">Think it – or say it – then tap to flip</span><button class="fmic" data-m="1">${IC.mic} Say it</button></div>
@@ -1618,7 +1620,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='178';
+const BUILD='179';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
