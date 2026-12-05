@@ -1,297 +1,297 @@
 {
- "date": "2026-12-04",
+ "date": "2026-12-05",
  "items": [
   {
-   "title": "Ukrainian cities hit in Russian strikes",
-   "gist": "Fresh attacks have killed civilians as Ukraine faces continuing pressure on its air defences. The strikes also renew concern about damage to the country’s energy system.",
-   "summary": "Russian strikes hit a shopping centre and other sites in Ukraine on Thursday, December 3. Local officials said five civilians were killed. Russia has increased drone and missile attacks, including against power infrastructure. Ukraine is facing shortages of air-defence systems. The reported civilian deaths and damage underline the continuing human cost of the war.",
+   "title": "Austria Wins Another Asylum Exemption",
+   "gist": "Austria will not have to contribute to the EU’s 2027 asylum-solidarity scheme. The agreement leaves questions about how other countries will share the burden.",
+   "summary": "EU interior ministers reached a political agreement in Brussels on Thursday, December 3. It sets out how member states will contribute to asylum solidarity in 2027. Austria secured an exemption from its obligations. Under the EU pact, countries can help by taking in asylum seekers, giving money or providing other support. The agreement concerns how the EU shares responsibility for migration pressure.",
    "words": [
     {
-     "en": "air defence",
-     "de": "Luftabwehr"
+     "en": "exemption",
+     "de": "Ausnahme"
     },
     {
-     "en": "power grid",
-     "de": "Stromnetz"
+     "en": "solidarity",
+     "de": "Solidarität"
     },
     {
-     "en": "civilian casualties",
-     "de": "Opfer unter der Zivilbevölkerung"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Ukraine",
-   "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/c46876006df0b3579938a48d934652c6"
-   },
-   "host_open": "The news from Ukraine is deeply troubling. How does this latest report make you feel?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Gaza faces winter flooding and hardship",
-   "gist": "Heavy rain has flooded areas where displaced families are living. Aid groups warn that damaged buildings and cold weather add to the risks.",
-   "summary": "A winter storm brought heavy rain to Gaza this week. The flooding affected more than 4,900 families, according to Gaza’s emergency committee. A five-year-old child died in a flooded agricultural pool, the committee said. Civil defence officials warned that thousands of war-damaged buildings could collapse during storms. The Israeli military and Palestinian groups remain part of a conflict whose effects continue to shape daily life. Humanitarian groups have called for more reliable supplies and support for displaced people.",
-   "words": [
-    {
-     "en": "displaced families",
-     "de": "vertriebene Familien"
-    },
-    {
-     "en": "flooding",
-     "de": "Überschwemmung"
-    },
-    {
-     "en": "collapse",
-     "de": "einstürzen"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Gaza Strip",
-   "source": {
-    "name": "El País",
-    "url": "https://elpais.com/internacional/2026-12-03/un-nuevo-temporal-de-lluvias-agrava-la-penuria-de-los-miles-de-palestinos-desplazados-en-gaza.html"
-   },
-   "host_open": "For families living in damaged shelters, winter rain brings real danger. How does this news affect you?",
-   "img": "news_img/20261204-1.jpg",
-   "img_from": "article"
-  },
-  {
-   "title": "India passes electoral reform bills",
-   "gist": "India’s Parliament has approved legislation linking women’s seat quotas to a major redrawing of electoral boundaries. Supporters call it a step for representation; critics warn of political consequences.",
-   "summary": "India’s Parliament approved three bills on Thursday, December 3. They provide for a larger legislature and 33 percent seats for women after electoral boundaries are redrawn. The government says the change will strengthen women’s representation. Critics say the boundary changes could affect the balance of political power. The bills still require ratification by at least half of India’s state legislatures. The reform could shape the next national election, expected in 2029.",
-   "words": [
-    {
-     "en": "electoral boundary",
-     "de": "Wahlkreisgrenze"
-    },
-    {
-     "en": "seat quota",
-     "de": "Sitzquote"
-    },
-    {
-     "en": "ratification",
-     "de": "Ratifizierung"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Parliament of India",
-   "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/8cc0a99f68b8a9b778668dc35bf1d019"
-   },
-   "host_open": "India’s electoral map may soon look very different. What stands out to you about this reform?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "US plans possible Gaza force",
-   "gist": "A US general says hundreds of troops could join a new international mission in Gaza. The proposal raises questions about the force’s role and its limits.",
-   "summary": "A US general said up to 500 troops could deploy to Gaza within 60 days. The proposed force is part of an international stabilization effort. The general said its rules would require defensive operations. He also said troops would avoid conflict with Israel’s military, which remains active in the area. The announcement came after a ceasefire halted the heaviest fighting in October 2025. The plan’s practical role and timing remain important questions.",
-   "words": [
-    {
-     "en": "deploy",
-     "de": "stationieren"
-    },
-    {
-     "en": "stabilization force",
-     "de": "Stabilisierungstruppe"
-    },
-    {
-     "en": "rules of engagement",
-     "de": "Einsatzregeln"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Gaza Strip",
-   "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/be41149543a64bbe6f48dde616505b0d"
-   },
-   "host_open": "Any international mission in Gaza would face difficult limits. How do you view this proposal?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "EU sets out fusion energy roadmap",
-   "gist": "The European Commission wants to turn fusion research into an industrial opportunity. Its new strategy sets a target date for commercial power plants.",
-   "summary": "The European Commission presented a new fusion-energy strategy on December 3. It aims to build on Europe’s research strengths and develop a competitive industry. The plan identifies scientific and engineering challenges that must be solved. It sets out a roadmap toward commercial fusion power by 2034. The Commission hopes the world’s first fusion power plants will be built in the EU. Fusion remains a developing technology, so the target depends on major technical progress.",
-   "words": [
-    {
-     "en": "fusion energy",
-     "de": "Fusionsenergie"
-    },
-    {
-     "en": "roadmap",
-     "de": "Fahrplan"
-    },
-    {
-     "en": "commercial power plant",
-     "de": "kommerzielles Kraftwerk"
-    }
-   ],
-   "shows": [],
-   "category": "tech",
-   "wiki": "Nuclear fusion",
-   "source": {
-    "name": "Science|Business",
-    "url": "https://sciencebusiness.net/live-blog/beyond-horizon-science-and-competitiveness-brief?entry=21352&page=0&redirected=1"
-   },
-   "host_open": "Fusion promises clean power, but the engineering challenge is enormous. Does this target date surprise you?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "France seeks European AI champions",
-   "gist": "France is promoting closer cooperation among European technology companies. The goal is to compete with US and Chinese firms and reduce reliance on outside suppliers.",
-   "summary": "France presented a new initiative focused on technology creators and artificial intelligence. President Emmanuel Macron said Europe should depend less on other powers for key technologies. The initiative aims to encourage European investment and collaboration. The push comes amid competition with large US and Chinese technology firms. Supporters see stronger European companies as a way to protect strategic independence. The plan’s effect will depend on investment and cooperation across countries.",
-   "words": [
-    {
-     "en": "reliance",
-     "de": "Abhängigkeit"
-    },
-    {
-     "en": "strategic independence",
-     "de": "strategische Unabhängigkeit"
-    },
-    {
-     "en": "investment",
-     "de": "Investition"
-    }
-   ],
-   "shows": [],
-   "category": "tech",
-   "wiki": "Grand Palais",
-   "source": {
-    "name": "Le Monde",
-    "url": "https://www.lemonde.fr/en/economy/article/2026/12/03/france-promotes-a-european-ai-team-to-counter-us-and-chinese-dominance_6793877_19.html"
-   },
-   "host_open": "Europe wants its own stronger technology companies. How does that idea look from Austria?",
-   "img": "news_img/20261204-5.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "Lagarde expected to lead Davos forum",
-   "gist": "Christine Lagarde is expected to take a new leadership role at the World Economic Forum. The appointment would link the central banker to one of the world’s best-known business gatherings.",
-   "summary": "Christine Lagarde is expected to be named president of the World Economic Forum on Friday, December 4. The expectation was reported ahead of the announcement. Lagarde currently leads the European Central Bank. The forum holds its annual meeting in Davos, Switzerland. A leadership change could shape the organisation’s public agenda and influence. The appointment was reported by Le Monde, citing Reuters and Bloomberg.",
-   "words": [
-    {
-     "en": "appointment",
-     "de": "Ernennung"
-    },
-    {
-     "en": "central banker",
-     "de": "Zentralbankerin"
-    },
-    {
-     "en": "annual meeting",
-     "de": "Jahrestreffen"
-    }
-   ],
-   "shows": [],
-   "category": "economy",
-   "wiki": "World Economic Forum",
-   "source": {
-    "name": "Le Monde",
-    "url": "https://www.lemonde.fr/en/economy/article/2026/12/02/christine-lagarde-set-to-lead-davos-distances-herself-from-french-presidential-bid_6793459_19.html"
-   },
-   "host_open": "A central banker may soon lead a major global forum. Did that surprise you?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Trump signs faster energy permits bill",
-   "gist": "A new US law aims to speed approval for energy and infrastructure projects. It also addresses electricity costs linked to large data centres.",
-   "summary": "President Donald Trump signed an energy and infrastructure permitting bill on Thursday, December 3. The law is intended to shorten the federal approval process for projects. It includes a provision aimed at preventing new AI data centres from raising consumer electricity bills. Trump said the measure would support investment and competition with China. The bill received bipartisan support. Its effects will depend on how agencies put the new rules into practice.",
-   "words": [
-    {
-     "en": "permitting",
-     "de": "Genehmigungsverfahren"
-    },
-    {
-     "en": "infrastructure",
-     "de": "Infrastruktur"
-    },
-    {
-     "en": "electricity bill",
-     "de": "Stromrechnung"
-    }
-   ],
-   "shows": [
-    "Fallon"
-   ],
-   "category": "politics",
-   "wiki": "White House",
-   "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/e36c563b6bb8bdb4d8a090db4729a2bc"
-   },
-   "host_open": "Faster permits sound simple until the paperwork arrives. How do you feel about this law?",
-   "img": "news_img/20261204-7.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "A new look at India’s Parliament",
-   "gist": "India’s proposed changes could expand the lower house and redraw constituencies. The debate is about representation as well as political advantage.",
-   "summary": "India’s reform bills would allow a major expansion of Parliament. They also connect a 33 percent women’s quota to a redrawing of electoral boundaries. Supporters say more women should have a stronger voice in government. Opposition figures have raised concerns that delimitation could favour the ruling party. The changes require state-level ratification before they can take effect. Their impact may extend well beyond the next election.",
-   "words": [
-    {
-     "en": "constituency",
-     "de": "Wahlkreis"
-    },
-    {
-     "en": "ruling party",
-     "de": "Regierungspartei"
-    },
-    {
-     "en": "representation",
-     "de": "Vertretung"
+     "en": "asylum seeker",
+     "de": "Asylwerber/in"
     }
    ],
    "shows": [],
    "category": "politics",
-   "wiki": "Parliament of India",
+   "wiki": "European Union",
    "source": {
-    "name": "Le Monde",
-    "url": "https://www.lemonde.fr/en/international/article/2026/12/02/india-s-lower-house-passes-historic-electoral-reform-giving-modi-s-party-the-upper-hand_6793327_4.html"
+    "name": "The Local Austria",
+    "url": "https://www.thelocal.at/20261204/today-in-austria-a-roundup-of-the-latest-news-on-friday-269"
    },
-   "host_open": "Changing electoral boundaries can change who gets heard. What concerns would you have?",
+   "host_open": "Austria has sidestepped this round of shared EU duties. How does that look from Austria?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Austrian retail workers threaten strikes",
-   "gist": "Pay talks for hundreds of thousands of retail workers ended without agreement. The union says the employers’ latest offer does not go far enough.",
-   "summary": "Austria’s fourth bargaining round for a retail-sector agreement ended without a deal. The talks cover about 420,000 retail employees. The union reduced its wage-rise demand to 3.5 percent. It rejected the employers’ improved offer as insufficient. The inflation measure used in the negotiations stands at 3.3 percent. Warning strikes are planned at some retailers next week, while Thalia stores are not currently expected to strike.",
+   "title": "IT Workers Plan Demonstration",
+   "gist": "Austrian IT workers say failed pay talks have prompted plans for a demonstration. The dispute puts attention on wages and negotiations between workers and employers.",
+   "summary": "IT workers in Austria have announced a demonstration after pay talks failed. The announcement was reported on Friday, December 4. The available report does not give the planned demonstration’s location or date. It also does not provide details of the workers’ pay demands. The demonstration signals that negotiations have not resolved the dispute.",
    "words": [
     {
-     "en": "wage bargaining",
+     "en": "pay talks",
      "de": "Lohnverhandlungen"
     },
     {
-     "en": "warning strike",
-     "de": "Warnstreik"
+     "en": "demonstration",
+     "de": "Demonstration"
     },
     {
-     "en": "wage increase",
-     "de": "Lohnerhöhung"
+     "en": "employer",
+     "de": "Arbeitgeber/in"
+    }
+   ],
+   "shows": [],
+   "category": "politics",
+   "wiki": "",
+   "source": {
+    "name": "The Local Austria",
+    "url": "https://www.thelocal.at/20261204/today-in-austria-a-roundup-of-the-latest-news-on-friday-269"
+   },
+   "host_open": "Pay talks can get tense fast. How do you feel about workers taking their case to the street?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "Krampus Parades Mark December 5",
+   "gist": "Traditional Krampus parades are planned in Salzburg and Tyrol for Krampus Day. The events bring a noisy Alpine custom into the Advent season.",
+   "summary": "December 5 is Krampus Day in Austria. Traditional parades are scheduled at Hellbrunn Palace in Salzburg and in Seefeld in Tyrol. Both are due to start at 6 p.m. Krampus figures traditionally accompany St Nicholas in Alpine customs. These public events are part of the seasonal celebrations in both places.",
+   "words": [
+    {
+     "en": "parade",
+     "de": "Umzug"
+    },
+    {
+     "en": "custom",
+     "de": "Brauch"
+    },
+    {
+     "en": "seasonal",
+     "de": "saisonal"
+    }
+   ],
+   "shows": [],
+   "category": "fun",
+   "wiki": "Krampus",
+   "source": {
+    "name": "The Local Austria",
+    "url": "https://www.thelocal.at/20261204/today-in-austria-a-roundup-of-the-latest-news-on-friday-269"
+   },
+   "host_open": "A parade of horned figures is quite an Advent spectacle. Have you ever seen a Krampus run?",
+   "img": "news_img/20261205-2.jpg",
+   "img_from": "wikipedia"
+  },
+  {
+   "title": "Gaza Faces Rising Winter Health Risks",
+   "gist": "Cold and rain are adding to the difficulties faced by families living in tents in Gaza. Aid access and shelter remain key concerns as winter sets in.",
+   "summary": "Temperatures in Gaza have dropped in recent days, according to the report. Many families are living in tents as winter arrives. Cold and wet conditions can increase health risks for people without secure shelter. Israel has limited the entry of some materials, saying they could be diverted by militants or used for reconstruction. Israel says reconstruction is tied to Hamas disarming under the ceasefire plan.",
+   "words": [
+    {
+     "en": "shelter",
+     "de": "Unterkunft"
+    },
+    {
+     "en": "aid access",
+     "de": "Zugang für Hilfsgüter"
+    },
+    {
+     "en": "ceasefire",
+     "de": "Waffenstillstand"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "Gaza Strip",
+   "source": {
+    "name": "Associated Press",
+    "url": "https://apnews.com/article/ae4c7e30eff2c5b5561dd0dfa1d9017e"
+   },
+   "host_open": "Winter makes life even harder for families without solid shelter. What concerns you most about the humanitarian situation?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "International Force Could Enter Gaza",
+   "gist": "A proposed international force could begin arriving in Gaza within weeks, its leader told the Associated Press. Its timing and role remain important questions.",
+   "summary": "The head of the Board of Peace told the Associated Press that an international force could enter Gaza in about a month. The force is part of a plan linked to the ceasefire that began in October 2025. The report says Palestinians are concentrated in part of the territory, while Israel controls the rest. The plan connects further Israeli withdrawals with the force’s deployment and Hamas giving up its weapons. The proposed timeline is not a confirmed deployment date.",
+   "words": [
+    {
+     "en": "deployment",
+     "de": "Einsatz"
+    },
+    {
+     "en": "withdrawal",
+     "de": "Abzug"
+    },
+    {
+     "en": "proposed",
+     "de": "vorgeschlagen"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "Gaza Strip",
+   "source": {
+    "name": "Associated Press",
+    "url": "https://apnews.com/article/a9a26a15dae6dd493e525a98005a4f46"
+   },
+   "host_open": "A possible international deployment could change the situation on the ground. How do you feel about that plan?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "Allies Target Russia’s Shadow Fleet",
+   "gist": "Countries meeting in Paris discussed stronger action against ships helping Russia move oil. The proposed steps aim to increase pressure on Moscow’s maritime trade.",
+   "summary": "A conference hosted by France and Britain took place in Paris on December 4. About 40 countries agreed to coordinate action against Russia’s so-called shadow fleet, according to a daily briefing. The plans include sanctions on captains and coordinated ship boardings. The measures are expected to be included in a future EU sanctions package. The briefing says the steps are intended to constrain Russian maritime routes.",
+   "words": [
+    {
+     "en": "shadow fleet",
+     "de": "Schattenflotte"
+    },
+    {
+     "en": "sanction",
+     "de": "Sanktion"
+    },
+    {
+     "en": "boarding",
+     "de": "Betreten eines Schiffs"
+    }
+   ],
+   "shows": [],
+   "category": "europe",
+   "wiki": "Paris",
+   "source": {
+    "name": "Le Monde",
+    "url": "https://www.lemonde.fr/en/international/article/2026/12/04/war-in-ukraine-allies-want-to-unite-with-kyiv-to-choke-off-russian-maritime-routes_6795043_4.html"
+   },
+   "host_open": "The pressure is moving from the battlefield to shipping routes. Did that surprise you?",
+   "img": "news_img/20261205-5.jpg",
+   "img_from": "wikipedia"
+  },
+  {
+   "title": "EU Adds Research Funding",
+   "gist": "The European Commission announced €700 million in additional science funding. It says the increase will help Europe attract researchers and support research projects.",
+   "summary": "The European Commission announced the extra funding on December 3 in Munich. It will go to the European Research Council under the Choose Europe for Science initiative. The new amount brings total EU funding for the initiative to €1.85 billion. Commission President Ursula von der Leyen made the announcement at a conference on research. The initiative aims to make Europe more attractive to researchers.",
+   "words": [
+    {
+     "en": "funding",
+     "de": "Fördermittel"
+    },
+    {
+     "en": "researcher",
+     "de": "Forscher/in"
+    },
+    {
+     "en": "initiative",
+     "de": "Initiative"
+    }
+   ],
+   "shows": [],
+   "category": "europe",
+   "wiki": "European Research Council",
+   "source": {
+    "name": "European Commission",
+    "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2675/IP_26_2675_EN.pdf"
+   },
+   "host_open": "Europe is putting more money behind research. Do you think that will help attract scientists?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "Trump Renews Nobel Prize Complaint",
+   "gist": "Jimmy Kimmel’s recent monologue covered Donald Trump’s renewed complaint about not winning the Nobel Peace Prize. The underlying story is a public dispute over the award, not a change to the prize itself.",
+   "summary": "Trump posted a lengthy complaint about not receiving the Nobel Peace Prize, according to coverage of Kimmel’s Thursday monologue. Kimmel discussed the post in his show. The Nobel Peace Prize is awarded by a Norwegian committee. The post reflects Trump’s public frustration with not receiving the award. The report does not describe any change to the Nobel committee’s decision.",
+   "words": [
+    {
+     "en": "complaint",
+     "de": "Beschwerde"
+    },
+    {
+     "en": "award",
+     "de": "Auszeichnung"
+    },
+    {
+     "en": "frustration",
+     "de": "Frustration"
+    }
+   ],
+   "shows": [
+    "Kimmel"
+   ],
+   "category": "politics",
+   "wiki": "Nobel Peace Prize",
+   "source": {
+    "name": "The Daily Beast",
+    "url": "https://www.thedailybeast.com/obsessed/kimmel-uses-3-words-to-roast-trumps-nobel-prize-thirst"
+   },
+   "host_open": "The Nobel debate has made another turn in Washington. Did that surprise you?",
+   "img": "news_img/20261205-7.jpg",
+   "img_from": "article"
+  },
+  {
+   "title": "AI Attacks Raise Banks’ Cyber Risks",
+   "gist": "A new report warns that AI is making cyberattacks on financial institutions more sophisticated. European regulators say many supervised banks face medium or high IT risk.",
+   "summary": "Le Monde reported on December 5 that cyberattacks on financial institutions are becoming more numerous and sophisticated. The article links this trend in part to advances in AI. European Central Bank supervision data cited in the report rates 96% of supervised banks as having medium or high IT risk. AI can also help banks detect and defend against attacks. Regulators are urging financial institutions to strengthen their cyber defences.",
+   "words": [
+    {
+     "en": "cyberattack",
+     "de": "Cyberangriff"
+    },
+    {
+     "en": "financial institution",
+     "de": "Finanzinstitut"
+    },
+    {
+     "en": "defence",
+     "de": "Abwehr"
+    }
+   ],
+   "shows": [],
+   "category": "tech",
+   "wiki": "European Central Bank",
+   "source": {
+    "name": "Le Monde",
+    "url": "https://www.lemonde.fr/en/economy/article/2026/12/05/ai-fueled-cyberattacks-shake-global-finance-it-s-a-race-against-time-between-banks-and-their-attackers_6795637_19.html"
+   },
+   "host_open": "Banks now face a race between digital attacks and digital defences. How does that look from Austria?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "Dutch Zinc Smelter Halts Production",
+   "gist": "A major zinc plant in the Netherlands is moving into care and maintenance. High electricity costs and Western supply concerns are part of the story.",
+   "summary": "Nyrstar announced it will halt zinc production at its Budel smelter in the Netherlands. The plant is owned by commodities group Trafigura. The company had put the loss-making site under strategic review, citing high power prices. The smelter has a capacity of 315,000 tonnes a year, but has operated below that level. The halt may deepen Western supply concerns as the market already relies more on Chinese exports.",
+   "words": [
+    {
+     "en": "smelter",
+     "de": "Schmelzhütte"
+    },
+    {
+     "en": "supply chain",
+     "de": "Lieferkette"
+    },
+    {
+     "en": "capacity",
+     "de": "Kapazität"
     }
    ],
    "shows": [],
    "category": "economy",
-   "wiki": "Vienna",
+   "wiki": "Netherlands",
    "source": {
-    "name": "ORF",
-    "url": "https://orf.at/"
+    "name": "Gulf Times",
+    "url": "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/05/business-20261205-1-1796421137.pdf"
    },
-   "host_open": "The Christmas rush is stressful enough without a pay dispute. How does this news look from Austria?",
-   "img": "news_img/20261204-9.png",
-   "img_from": "article"
+   "host_open": "A plant can become strategically important when it stops producing. Did you expect energy costs to have such an effect?",
+   "img": "",
+   "img_from": ""
   }
  ]
 }
