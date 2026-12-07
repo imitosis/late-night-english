@@ -1,252 +1,192 @@
 {
- "date": "2026-12-05",
+ "date": "2026-12-07",
  "items": [
   {
-   "title": "Austria Wins Another Asylum Exemption",
-   "gist": "Austria will not have to contribute to the EU’s 2027 asylum-solidarity scheme. The agreement leaves questions about how other countries will share the burden.",
-   "summary": "EU interior ministers reached a political agreement in Brussels on Thursday, December 3. It sets out how member states will contribute to asylum solidarity in 2027. Austria secured an exemption from its obligations. Under the EU pact, countries can help by taking in asylum seekers, giving money or providing other support. The agreement concerns how the EU shares responsibility for migration pressure.",
+   "title": "600 Croissants Stolen in Tyrol",
+   "gist": "A bakery in Tyrol woke to an unusually large loss. The sweet haul has made a small local crime national news.",
+   "summary": "A thief stole about 600 croissants from a bakery in Tyrol, according to ORF. The report does not identify a suspect. The number of pastries makes the theft unusual. The bakery’s loss and any police investigation are not detailed in the available report. ORF reported the story on its Austria news page.",
    "words": [
     {
-     "en": "exemption",
-     "de": "Ausnahme"
+     "en": "bakery",
+     "de": "Bäckerei"
     },
     {
-     "en": "solidarity",
-     "de": "Solidarität"
+     "en": "stolen",
+     "de": "gestohlen"
     },
     {
-     "en": "asylum seeker",
-     "de": "Asylwerber/in"
-    }
-   ],
-   "shows": [],
-   "category": "politics",
-   "wiki": "European Union",
-   "source": {
-    "name": "The Local Austria",
-    "url": "https://www.thelocal.at/20261204/today-in-austria-a-roundup-of-the-latest-news-on-friday-269"
-   },
-   "host_open": "Austria has sidestepped this round of shared EU duties. How does that look from Austria?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "IT Workers Plan Demonstration",
-   "gist": "Austrian IT workers say failed pay talks have prompted plans for a demonstration. The dispute puts attention on wages and negotiations between workers and employers.",
-   "summary": "IT workers in Austria have announced a demonstration after pay talks failed. The announcement was reported on Friday, December 4. The available report does not give the planned demonstration’s location or date. It also does not provide details of the workers’ pay demands. The demonstration signals that negotiations have not resolved the dispute.",
-   "words": [
-    {
-     "en": "pay talks",
-     "de": "Lohnverhandlungen"
-    },
-    {
-     "en": "demonstration",
-     "de": "Demonstration"
-    },
-    {
-     "en": "employer",
-     "de": "Arbeitgeber/in"
-    }
-   ],
-   "shows": [],
-   "category": "politics",
-   "wiki": "",
-   "source": {
-    "name": "The Local Austria",
-    "url": "https://www.thelocal.at/20261204/today-in-austria-a-roundup-of-the-latest-news-on-friday-269"
-   },
-   "host_open": "Pay talks can get tense fast. How do you feel about workers taking their case to the street?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Krampus Parades Mark December 5",
-   "gist": "Traditional Krampus parades are planned in Salzburg and Tyrol for Krampus Day. The events bring a noisy Alpine custom into the Advent season.",
-   "summary": "December 5 is Krampus Day in Austria. Traditional parades are scheduled at Hellbrunn Palace in Salzburg and in Seefeld in Tyrol. Both are due to start at 6 p.m. Krampus figures traditionally accompany St Nicholas in Alpine customs. These public events are part of the seasonal celebrations in both places.",
-   "words": [
-    {
-     "en": "parade",
-     "de": "Umzug"
-    },
-    {
-     "en": "custom",
-     "de": "Brauch"
-    },
-    {
-     "en": "seasonal",
-     "de": "saisonal"
+     "en": "pastry",
+     "de": "Gebäck"
     }
    ],
    "shows": [],
    "category": "fun",
-   "wiki": "Krampus",
+   "wiki": "Tyrol",
    "source": {
-    "name": "The Local Austria",
-    "url": "https://www.thelocal.at/20261204/today-in-austria-a-roundup-of-the-latest-news-on-friday-269"
+    "name": "ORF",
+    "url": "https://orf.at/"
    },
-   "host_open": "A parade of horned figures is quite an Advent spectacle. Have you ever seen a Krampus run?",
-   "img": "news_img/20261205-2.jpg",
+   "host_open": "Six hundred croissants are a lot to carry before breakfast. What do you make of this unusual theft?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "Hamas Military Chief Killed in Gaza",
+   "gist": "An Israeli airstrike killed Hamas’s military chief in Gaza City. The strike also killed other people, and the two sides gave different accounts of the deaths.",
+   "summary": "Israel said its airstrike killed Hamas military chief Nafiz Sobaih early on Sunday, December 6. Hamas said three senior commanders also died in the strike. Officials at Shifa Hospital said six people were killed and eight were wounded. The strike hit an apartment building in Gaza City. Israeli leaders announced the attack, while Hamas identified the other commanders. The strike comes amid the continuing war and efforts to maintain a ceasefire.",
+   "words": [
+    {
+     "en": "airstrike",
+     "de": "Luftangriff"
+    },
+    {
+     "en": "commander",
+     "de": "Kommandant"
+    },
+    {
+     "en": "wounded",
+     "de": "verletzt"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "Gaza City",
+   "source": {
+    "name": "Associated Press",
+    "url": "https://apnews.com/article/israel-hamas-gaza-militants-ceasefire-sobaih-47441d4acef979e171e5b765d8ea0e25"
+   },
+   "host_open": "The news from Gaza is deeply troubling. How does this latest strike look from Austria?",
+   "img": "news_img/20261207-1.jpg",
    "img_from": "wikipedia"
   },
   {
-   "title": "Gaza Faces Rising Winter Health Risks",
-   "gist": "Cold and rain are adding to the difficulties faced by families living in tents in Gaza. Aid access and shelter remain key concerns as winter sets in.",
-   "summary": "Temperatures in Gaza have dropped in recent days, according to the report. Many families are living in tents as winter arrives. Cold and wet conditions can increase health risks for people without secure shelter. Israel has limited the entry of some materials, saying they could be diverted by militants or used for reconstruction. Israel says reconstruction is tied to Hamas disarming under the ceasefire plan.",
+   "title": "Ukraine Reports Fewer Battlefield Losses",
+   "gist": "Ukraine’s army chief says changes to troop deployment have reduced battlefield losses. The claim offers a rare measure of how the military is adapting to the war.",
+   "summary": "Ukraine’s army chief said battlefield losses fell by 25% after changes to reinforcement practices. The figures were presented by Ukrainian officials and have not been independently confirmed. The changes relate to how troops are sent to reinforce positions. Ukraine is fighting Russia’s full-scale invasion, now nearing its fifth year. The report does not provide a matching figure from Russia. The statement highlights the human cost of the war and the pressure on Ukraine’s forces.",
    "words": [
     {
-     "en": "shelter",
-     "de": "Unterkunft"
+     "en": "battlefield",
+     "de": "Schlachtfeld"
     },
     {
-     "en": "aid access",
-     "de": "Zugang für Hilfsgüter"
+     "en": "reinforcement",
+     "de": "Verstärkung"
     },
     {
-     "en": "ceasefire",
-     "de": "Waffenstillstand"
+     "en": "casualties",
+     "de": "Verluste"
     }
    ],
    "shows": [],
    "category": "world",
-   "wiki": "Gaza Strip",
+   "wiki": "Ukraine",
    "source": {
     "name": "Associated Press",
-    "url": "https://apnews.com/article/ae4c7e30eff2c5b5561dd0dfa1d9017e"
+    "url": "https://apnews.com/article/faa211d3b3af094ab96c7827372bf050"
    },
-   "host_open": "Winter makes life even harder for families without solid shelter. What concerns you most about the humanitarian situation?",
+   "host_open": "Every reported reduction in battlefield losses matters to families. How do you read Ukraine’s figures?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "International Force Could Enter Gaza",
-   "gist": "A proposed international force could begin arriving in Gaza within weeks, its leader told the Associated Press. Its timing and role remain important questions.",
-   "summary": "The head of the Board of Peace told the Associated Press that an international force could enter Gaza in about a month. The force is part of a plan linked to the ceasefire that began in October 2025. The report says Palestinians are concentrated in part of the territory, while Israel controls the rest. The plan connects further Israeli withdrawals with the force’s deployment and Hamas giving up its weapons. The proposed timeline is not a confirmed deployment date.",
+   "title": "US Bars South Africa From G20 Summit",
+   "gist": "The United States says South Africa will not take part in its G20 summit. The dispute reflects deeper disagreements between the two governments.",
+   "summary": "The Trump administration barred South Africa from the G20 summit planned in Florida. The US president criticized South Africa over its domestic policies and its case against Israel at the International Court of Justice. South Africa says US criticism is based on misinformation. The dispute follows earlier clashes between the governments at G20 meetings. South Africa’s government has also criticized the US decision to exclude it. The disagreement could strain relations between the two countries and complicate G20 cooperation.",
    "words": [
     {
-     "en": "deployment",
-     "de": "Einsatz"
+     "en": "summit",
+     "de": "Gipfeltreffen"
     },
     {
-     "en": "withdrawal",
-     "de": "Abzug"
+     "en": "barred",
+     "de": "ausgeschlossen"
     },
     {
-     "en": "proposed",
-     "de": "vorgeschlagen"
+     "en": "dispute",
+     "de": "Streit"
     }
    ],
    "shows": [],
-   "category": "world",
-   "wiki": "Gaza Strip",
+   "category": "politics",
+   "wiki": "G20",
    "source": {
     "name": "Associated Press",
-    "url": "https://apnews.com/article/a9a26a15dae6dd493e525a98005a4f46"
+    "url": "https://apnews.com/article/53506d08b9c0f1f7cb14b89489b1de43"
    },
-   "host_open": "A possible international deployment could change the situation on the ground. How do you feel about that plan?",
-   "img": "",
-   "img_from": ""
+   "host_open": "A summit without one of its members is a striking diplomatic choice. Did that surprise you?",
+   "img": "news_img/20261207-3.jpg",
+   "img_from": "wikipedia"
   },
   {
-   "title": "Allies Target Russia’s Shadow Fleet",
-   "gist": "Countries meeting in Paris discussed stronger action against ships helping Russia move oil. The proposed steps aim to increase pressure on Moscow’s maritime trade.",
-   "summary": "A conference hosted by France and Britain took place in Paris on December 4. About 40 countries agreed to coordinate action against Russia’s so-called shadow fleet, according to a daily briefing. The plans include sanctions on captains and coordinated ship boardings. The measures are expected to be included in a future EU sanctions package. The briefing says the steps are intended to constrain Russian maritime routes.",
+   "title": "Fake Macron-Burnham Transcript Spreads",
+   "gist": "A fabricated account of a conversation between two European leaders circulated online. Investigators say its spread showed signs of a coordinated influence operation.",
+   "summary": "A document claiming to record a conversation between French President Emmanuel Macron and British Prime Minister Andy Burnham appeared online on December 1. It spread through social media accounts and websites linked by investigators to pro-Kremlin messaging. France’s foreign minister called the document crude and false. The text included implausible remarks about Russia and Europe. French officials summoned Russia’s chargé d’affaires, while reporting linked the suspected operation to a known disinformation network. The episode shows how forged material can enter political debate during a sensitive period for Europe.",
    "words": [
     {
-     "en": "shadow fleet",
-     "de": "Schattenflotte"
+     "en": "fabricated",
+     "de": "gefälscht"
     },
     {
-     "en": "sanction",
-     "de": "Sanktion"
+     "en": "influence operation",
+     "de": "Einflussoperation"
     },
     {
-     "en": "boarding",
-     "de": "Betreten eines Schiffs"
+     "en": "summoned",
+     "de": "einbestellt"
     }
    ],
    "shows": [],
    "category": "europe",
-   "wiki": "Paris",
+   "wiki": "European Union",
    "source": {
     "name": "Le Monde",
-    "url": "https://www.lemonde.fr/en/international/article/2026/12/04/war-in-ukraine-allies-want-to-unite-with-kyiv-to-choke-off-russian-maritime-routes_6795043_4.html"
+    "url": "https://www.lemonde.fr/en/pixels/article/2026/12/04/disinformation-transcript-of-discussion-between-macron-and-burnham-shows-all-the-hallmarks-of-a-russian-operation_6795175_13.html"
    },
-   "host_open": "The pressure is moving from the battlefield to shipping routes. Did that surprise you?",
-   "img": "news_img/20261205-5.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "EU Adds Research Funding",
-   "gist": "The European Commission announced €700 million in additional science funding. It says the increase will help Europe attract researchers and support research projects.",
-   "summary": "The European Commission announced the extra funding on December 3 in Munich. It will go to the European Research Council under the Choose Europe for Science initiative. The new amount brings total EU funding for the initiative to €1.85 billion. Commission President Ursula von der Leyen made the announcement at a conference on research. The initiative aims to make Europe more attractive to researchers.",
-   "words": [
-    {
-     "en": "funding",
-     "de": "Fördermittel"
-    },
-    {
-     "en": "researcher",
-     "de": "Forscher/in"
-    },
-    {
-     "en": "initiative",
-     "de": "Initiative"
-    }
-   ],
-   "shows": [],
-   "category": "europe",
-   "wiki": "European Research Council",
-   "source": {
-    "name": "European Commission",
-    "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2675/IP_26_2675_EN.pdf"
-   },
-   "host_open": "Europe is putting more money behind research. Do you think that will help attract scientists?",
+   "host_open": "A fake transcript can travel faster than a correction. How does that look from Austria?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Trump Renews Nobel Prize Complaint",
-   "gist": "Jimmy Kimmel’s recent monologue covered Donald Trump’s renewed complaint about not winning the Nobel Peace Prize. The underlying story is a public dispute over the award, not a change to the prize itself.",
-   "summary": "Trump posted a lengthy complaint about not receiving the Nobel Peace Prize, according to coverage of Kimmel’s Thursday monologue. Kimmel discussed the post in his show. The Nobel Peace Prize is awarded by a Norwegian committee. The post reflects Trump’s public frustration with not receiving the award. The report does not describe any change to the Nobel committee’s decision.",
+   "title": "Drone Debris Hits Embassy District",
+   "gist": "Russian drone attacks in Kyiv damaged buildings near several diplomatic missions. European officials say the incidents raise concern about risks to diplomats and Ukraine’s supporters.",
+   "summary": "Russian attacks on Kyiv damaged the German embassy, according to Ukrainian officials and reporting by Le Monde. The damage appears to have been caused by drone debris, and it is not clear that the embassy itself was the target. The Austrian embassy was damaged on November 19, and the British ambassador’s residence was hit by debris on December 1. European officials have described the incidents as dangerous and escalatory. Moscow’s intentions in these cases are disputed. The events may increase pressure on European governments supporting Ukraine.",
    "words": [
     {
-     "en": "complaint",
-     "de": "Beschwerde"
+     "en": "debris",
+     "de": "Trümmer"
     },
     {
-     "en": "award",
-     "de": "Auszeichnung"
+     "en": "diplomatic mission",
+     "de": "diplomatische Vertretung"
     },
     {
-     "en": "frustration",
-     "de": "Frustration"
+     "en": "escalatory",
+     "de": "eskalierend"
     }
    ],
-   "shows": [
-    "Kimmel"
-   ],
-   "category": "politics",
-   "wiki": "Nobel Peace Prize",
+   "shows": [],
+   "category": "europe",
+   "wiki": "Kyiv",
    "source": {
-    "name": "The Daily Beast",
-    "url": "https://www.thedailybeast.com/obsessed/kimmel-uses-3-words-to-roast-trumps-nobel-prize-thirst"
+    "name": "Le Monde",
+    "url": "https://www.lemonde.fr/en/international/article/2026/12/03/war-in-ukraine-by-sowing-terror-in-kyiv-s-embassy-district-moscow-challenges-zelensky-s-allies_6793879_4.html"
    },
-   "host_open": "The Nobel debate has made another turn in Washington. Did that surprise you?",
-   "img": "news_img/20261205-7.jpg",
-   "img_from": "article"
+   "host_open": "Diplomatic buildings should not become part of a battlefield. How concerned are you by these incidents?",
+   "img": "news_img/20261207-5.jpg",
+   "img_from": "wikipedia"
   },
   {
-   "title": "AI Attacks Raise Banks’ Cyber Risks",
-   "gist": "A new report warns that AI is making cyberattacks on financial institutions more sophisticated. European regulators say many supervised banks face medium or high IT risk.",
-   "summary": "Le Monde reported on December 5 that cyberattacks on financial institutions are becoming more numerous and sophisticated. The article links this trend in part to advances in AI. European Central Bank supervision data cited in the report rates 96% of supervised banks as having medium or high IT risk. AI can also help banks detect and defend against attacks. Regulators are urging financial institutions to strengthen their cyber defences.",
+   "title": "AI Raises Cyber Risk for Banks",
+   "gist": "Banks are facing faster and more sophisticated cyberattacks, experts warn. Artificial intelligence is also giving financial firms new tools to find weaknesses before criminals do.",
+   "summary": "European banking regulators have warned that cyberattacks have grown in number and severity. Experts say AI can help attackers find and exploit weaknesses more quickly. Banks are spending heavily on cyber defence and testing their systems. AI can also help banks detect vulnerabilities before attackers use them. Recent incidents have affected banks and other financial companies. Regulators and banks say the sector must strengthen its defences, while experts note that no institution is completely safe.",
    "words": [
     {
      "en": "cyberattack",
      "de": "Cyberangriff"
     },
     {
-     "en": "financial institution",
-     "de": "Finanzinstitut"
+     "en": "vulnerability",
+     "de": "Sicherheitslücke"
     },
     {
      "en": "defence",
@@ -255,41 +195,128 @@
    ],
    "shows": [],
    "category": "tech",
-   "wiki": "European Central Bank",
+   "wiki": "Bank",
    "source": {
     "name": "Le Monde",
     "url": "https://www.lemonde.fr/en/economy/article/2026/12/05/ai-fueled-cyberattacks-shake-global-finance-it-s-a-race-against-time-between-banks-and-their-attackers_6795637_19.html"
    },
-   "host_open": "Banks now face a race between digital attacks and digital defences. How does that look from Austria?",
+   "host_open": "Banks now face a race measured in hours, not years. How does that change your trust in digital banking?",
+   "img": "news_img/20261207-6.jpg",
+   "img_from": "wikipedia"
+  },
+  {
+   "title": "Manchester City Case Takes New Turn",
+   "gist": "A Premier League commission has released its detailed judgment in a major financial case involving Manchester City. The club denies wrongdoing and says it plans to appeal.",
+   "summary": "The Premier League’s independent commission released a 958-page judgment in its case against Manchester City. The commission found that club executives knew about and approved a scheme involving sponsorship funding and expenses. Manchester City denies the allegations and plans to appeal. The judgment includes findings about the club’s financial reporting. The dispute could have major consequences for the club and the Premier League. Any penalties will depend on the legal process and further decisions.",
+   "words": [
+    {
+     "en": "judgment",
+     "de": "Urteil"
+    },
+    {
+     "en": "sponsorship",
+     "de": "Sponsoring"
+    },
+    {
+     "en": "appeal",
+     "de": "Berufung"
+    }
+   ],
+   "shows": [],
+   "category": "fun",
+   "wiki": "Manchester City F.C.",
+   "source": {
+    "name": "BBC",
+    "url": "https://www.bbc.co.uk/news"
+   },
+   "host_open": "A 958-page football ruling is quite a match-day read. Did you expect the case to reach this point?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Dutch Zinc Smelter Halts Production",
-   "gist": "A major zinc plant in the Netherlands is moving into care and maintenance. High electricity costs and Western supply concerns are part of the story.",
-   "summary": "Nyrstar announced it will halt zinc production at its Budel smelter in the Netherlands. The plant is owned by commodities group Trafigura. The company had put the loss-making site under strategic review, citing high power prices. The smelter has a capacity of 315,000 tonnes a year, but has operated below that level. The halt may deepen Western supply concerns as the market already relies more on Chinese exports.",
+   "title": "Gambia’s President Wins Third Term",
+   "gist": "The election commission says Adama Barrow has won another term as president. The result comes amid public concerns about living costs, power cuts and corruption.",
+   "summary": "Gambia’s election commission said President Adama Barrow won a third term. It reported that he received 39% of the vote, while opposition leader Ousainou Darboe received 34%. Barrow first took office after winning the 2016 election against long-time ruler Yahya Jammeh. The commission’s figures establish the announced result, though the opposition’s response is not detailed in the report. Cost of living, electricity cuts and corruption were key campaign issues. The election will shape the country’s leadership for the next term.",
    "words": [
     {
-     "en": "smelter",
-     "de": "Schmelzhütte"
+     "en": "election commission",
+     "de": "Wahlkommission"
     },
     {
-     "en": "supply chain",
-     "de": "Lieferkette"
+     "en": "opposition leader",
+     "de": "Oppositionsführer"
     },
     {
-     "en": "capacity",
-     "de": "Kapazität"
+     "en": "cost of living",
+     "de": "Lebenshaltungskosten"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "Gambia",
+   "source": {
+    "name": "ORF",
+    "url": "https://orf.at/"
+   },
+   "host_open": "A close election can leave many questions after the count. How do you think voters will judge this result?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "Ukraine’s Covert Reach Extends to Libya",
+   "gist": "A report describes Ukrainian operations targeting Russian interests in Libya. The activity points to a wider contest between the two countries beyond Europe’s front line.",
+   "summary": "Le Monde reported that Ukraine has carried out operations against Russian interests in Libya. Ukrainian officials have publicly acknowledged a military intelligence presence in parts of Africa. Libya is described as a logistical route for Russian influence in the region. The report says Ukraine wants to disrupt that role. Details of covert operations are difficult to confirm independently. The activity shows how Russia’s war and its rivalry with Ukraine can extend beyond Europe.",
+   "words": [
+    {
+     "en": "covert",
+     "de": "verdeckt"
+    },
+    {
+     "en": "logistical route",
+     "de": "Versorgungsroute"
+    },
+    {
+     "en": "intelligence",
+     "de": "Geheimdienst"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "Libya",
+   "source": {
+    "name": "Le Monde",
+    "url": "https://www.lemonde.fr/en/le-monde-africa/article/2026/12/07/ukraine-chases-russians-as-far-as-africa-five-years-after-being-invaded_6796990_124.html"
+   },
+   "host_open": "The conflict’s reach appears to stretch far beyond Europe. What do you make of that wider picture?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "Manchester City Faces Financial Questions",
+   "gist": "A newly released judgment details the Premier League’s case over Manchester City’s financial reporting. The club says it will appeal, leaving the consequences unresolved.",
+   "summary": "An independent Premier League commission published its detailed judgment in a financial case involving Manchester City. The commission said club executives approved disguised funding and the reporting of expenses. Manchester City rejects the allegations and intends to appeal. The judgment is unusually long and sets out the commission’s findings. The next steps depend on the appeal and any further league decisions. The case could affect the club’s standing and the league’s approach to financial rules.",
+   "words": [
+    {
+     "en": "commission",
+     "de": "Kommission"
+    },
+    {
+     "en": "financial reporting",
+     "de": "Finanzberichterstattung"
+    },
+    {
+     "en": "unresolved",
+     "de": "ungeklärt"
     }
    ],
    "shows": [],
    "category": "economy",
-   "wiki": "Netherlands",
+   "wiki": "Premier League",
    "source": {
-    "name": "Gulf Times",
-    "url": "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/05/business-20261205-1-1796421137.pdf"
+    "name": "BBC",
+    "url": "https://www.bbc.co.uk/news"
    },
-   "host_open": "A plant can become strategically important when it stops producing. Did you expect energy costs to have such an effect?",
+   "host_open": "Football’s biggest stories are not always decided on the pitch. Did this ruling surprise you?",
    "img": "",
    "img_from": ""
   }
