@@ -1,184 +1,242 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "items": [
   {
-   "title": "600 Croissants Stolen in Tyrol",
-   "gist": "A bakery in Tyrol woke to an unusually large loss. The sweet haul has made a small local crime national news.",
-   "summary": "A thief stole about 600 croissants from a bakery in Tyrol, according to ORF. The report does not identify a suspect. The number of pastries makes the theft unusual. The bakery’s loss and any police investigation are not detailed in the available report. ORF reported the story on its Austria news page.",
+   "title": "Austrian Stores Open For The Holiday",
+   "gist": "Many shops are open today, but some major chains are closed. The holiday brings both shopping opportunities and extra costs for retailers.",
+   "summary": "Austria’s December 8 holiday allows shops to open. Many stores and shopping centres are trading today. Rewe-owned chains and Lidl are closed, while Hofer, dm and Müller are open. Some Billa branches at stations and airports have special hours. A survey found that 26 percent of people planned to shop in person. Retail workers must volunteer and receive extra pay or time off.",
    "words": [
     {
-     "en": "bakery",
-     "de": "Bäckerei"
+     "en": "public holiday",
+     "de": "Feiertag"
     },
     {
-     "en": "stolen",
-     "de": "gestohlen"
+     "en": "to be open",
+     "de": "geöffnet sein"
     },
     {
-     "en": "pastry",
-     "de": "Gebäck"
+     "en": "extra pay",
+     "de": "Zuschlag"
+    }
+   ],
+   "shows": [],
+   "category": "economy",
+   "wiki": "Vienna",
+   "source": {
+    "name": "Der Standard",
+    "url": "https://www.derstandard.at/story/3000000353028/8-dezember-mehrheit-der-h228ndler-sperrt-am-feiertag-auf?rank=11"
+   },
+   "host_open": "The holiday shop opening hours are a puzzle with a few closed doors. Have you noticed the difference today?",
+   "img": "news_img/20261208-0.jpg",
+   "img_from": "article"
+  },
+  {
+   "title": "Austria Receives U21 Football Championship",
+   "gist": "Austria has been chosen to host a major youth football tournament. The decision gives local fans a future event to look forward to.",
+   "summary": "Austria has been awarded the 2029 UEFA European Under-21 Championship. The tournament is for national teams of players under 21. The award was reported by Austria’s public broadcaster Ö1 on December 7. It gives Austria a role as host of a major European football event. The report’s brief listing did not provide further details about venues or match dates. The tournament will take place in 2029.",
+   "words": [
+    {
+     "en": "host country",
+     "de": "Gastgeberland"
+    },
+    {
+     "en": "youth team",
+     "de": "Nachwuchsteam"
+    },
+    {
+     "en": "tournament",
+     "de": "Turnier"
     }
    ],
    "shows": [],
    "category": "fun",
-   "wiki": "Tyrol",
+   "wiki": "Austria",
    "source": {
-    "name": "ORF",
-    "url": "https://orf.at/"
+    "name": "ORF Ö1",
+    "url": "https://oe1.orf.at/journalbeitraege"
    },
-   "host_open": "Six hundred croissants are a lot to carry before breakfast. What do you make of this unusual theft?",
+   "host_open": "A big football date is now on Austria’s calendar. Does hosting a tournament make you more likely to follow it?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Hamas Military Chief Killed in Gaza",
-   "gist": "An Israeli airstrike killed Hamas’s military chief in Gaza City. The strike also killed other people, and the two sides gave different accounts of the deaths.",
-   "summary": "Israel said its airstrike killed Hamas military chief Nafiz Sobaih early on Sunday, December 6. Hamas said three senior commanders also died in the strike. Officials at Shifa Hospital said six people were killed and eight were wounded. The strike hit an apartment building in Gaza City. Israeli leaders announced the attack, while Hamas identified the other commanders. The strike comes amid the continuing war and efforts to maintain a ceasefire.",
+   "title": "Austria Considers Tougher Firework Rules",
+   "gist": "Austria’s interior minister says he could support stricter rules on fireworks. The discussion comes as authorities prepare for the year-end season.",
+   "summary": "Interior Minister Gerhard Karner said he could imagine tighter rules on fireworks. Ö1 reported the comment in its December 7 evening news. The report concerned a possible change to Austria’s rules, not a new ban already in force. Fireworks can cause injuries and disturb people and animals. The brief report did not set out a detailed proposal. Any change would require further political steps.",
    "words": [
     {
-     "en": "airstrike",
-     "de": "Luftangriff"
+     "en": "firework",
+     "de": "Feuerwerkskörper"
     },
     {
-     "en": "commander",
-     "de": "Kommandant"
+     "en": "stricter rules",
+     "de": "strengere Regeln"
     },
     {
-     "en": "wounded",
-     "de": "verletzt"
+     "en": "to consider",
+     "de": "in Betracht ziehen"
+    }
+   ],
+   "shows": [],
+   "category": "politics",
+   "wiki": "Austria",
+   "source": {
+    "name": "ORF Ö1",
+    "url": "https://oe1.orf.at/journalbeitraege"
+   },
+   "host_open": "Fireworks can light up the sky and start a debate about noise and safety. How do you feel about stricter rules?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "UN Condemns Attacks On Medical Care",
+   "gist": "The UN Security Council has demanded an end to attacks on hospitals and medical staff in conflicts. The United States and Russia did not support the resolution, but abstained.",
+   "summary": "The Security Council adopted a resolution condemning attacks on medical facilities and staff. Thirteen members voted in favour; the United States and Russia abstained. Denmark sponsored the resolution, citing thousands of attacks on healthcare since 2016. It also calls on combatants not to use medical facilities for military activity. The US said parts of the text misstate international law. Russia said some provisions fail to reflect international law and raised Denmark’s arms support for Ukraine.",
+   "words": [
+    {
+     "en": "abstain",
+     "de": "sich der Stimme enthalten"
+    },
+    {
+     "en": "medical facility",
+     "de": "medizinische Einrichtung"
+    },
+    {
+     "en": "to condemn",
+     "de": "verurteilen"
     }
    ],
    "shows": [],
    "category": "world",
-   "wiki": "Gaza City",
+   "wiki": "United Nations Security Council",
    "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/israel-hamas-gaza-militants-ceasefire-sobaih-47441d4acef979e171e5b765d8ea0e25"
+    "name": "AP News",
+    "url": "https://apnews.com/article/un-attacks-wounded-doctors-hospitals-us-russia-4fdc3eea5783c521bd41319cbd441aab"
    },
-   "host_open": "The news from Gaza is deeply troubling. How does this latest strike look from Austria?",
-   "img": "news_img/20261207-1.jpg",
-   "img_from": "wikipedia"
+   "host_open": "Hospitals should be places of care, not targets. What should the international response focus on?",
+   "img": "",
+   "img_from": ""
   },
   {
-   "title": "Ukraine Reports Fewer Battlefield Losses",
-   "gist": "Ukraine’s army chief says changes to troop deployment have reduced battlefield losses. The claim offers a rare measure of how the military is adapting to the war.",
-   "summary": "Ukraine’s army chief said battlefield losses fell by 25% after changes to reinforcement practices. The figures were presented by Ukrainian officials and have not been independently confirmed. The changes relate to how troops are sent to reinforce positions. Ukraine is fighting Russia’s full-scale invasion, now nearing its fifth year. The report does not provide a matching figure from Russia. The statement highlights the human cost of the war and the pressure on Ukraine’s forces.",
+   "title": "Ukraine Reports Deadly Russian Strikes",
+   "gist": "Russian attacks hit residential areas and energy sites in Ukraine, according to local authorities. The reports underline the danger to civilians as peace efforts remain stalled.",
+   "summary": "Ukrainian authorities reported deaths and injuries in several Russian attacks on December 7. In Izium, officials said a glide bomb killed two people and wounded 17, including children. Other strikes hit residential areas and energy facilities, according to Ukrainian officials and the state energy company Naftogaz. Russia’s Defence Ministry said its forces had downed 210 Ukrainian drones overnight. The report also said peace negotiations had not resumed. Claims from both sides in the war can be difficult to verify independently.",
    "words": [
     {
-     "en": "battlefield",
-     "de": "Schlachtfeld"
+     "en": "residential area",
+     "de": "Wohngebiet"
     },
     {
-     "en": "reinforcement",
-     "de": "Verstärkung"
+     "en": "to wound",
+     "de": "verletzen"
     },
     {
-     "en": "casualties",
-     "de": "Verluste"
+     "en": "peace negotiations",
+     "de": "Friedensverhandlungen"
     }
    ],
    "shows": [],
    "category": "world",
    "wiki": "Ukraine",
    "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/faa211d3b3af094ab96c7827372bf050"
+    "name": "AP News",
+    "url": "https://apnews.com/article/ukraine-russia-zelenskyy-uk-hybrid-war-2f0247d2509be9571da8c6d4e2fa473c"
    },
-   "host_open": "Every reported reduction in battlefield losses matters to families. How do you read Ukraine’s figures?",
+   "host_open": "More attacks have been reported in Ukrainian towns and cities. How does the continuing danger to civilians look from Austria?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "US Bars South Africa From G20 Summit",
-   "gist": "The United States says South Africa will not take part in its G20 summit. The dispute reflects deeper disagreements between the two governments.",
-   "summary": "The Trump administration barred South Africa from the G20 summit planned in Florida. The US president criticized South Africa over its domestic policies and its case against Israel at the International Court of Justice. South Africa says US criticism is based on misinformation. The dispute follows earlier clashes between the governments at G20 meetings. South Africa’s government has also criticized the US decision to exclude it. The disagreement could strain relations between the two countries and complicate G20 cooperation.",
+   "title": "Iran Reports Tanker Fires In Hormuz",
+   "gist": "Iran says three oil tankers caught fire after hitting mines in the Strait of Hormuz. The claims could not be independently confirmed by the Associated Press.",
+   "summary": "Iran’s Revolutionary Guard said three tankers struck naval mines on Monday. It said the incidents happened in the Strait of Hormuz, a key route for global oil and gas exports. Iran accused the ships of using an unauthorised route. The Associated Press said it could not independently verify the claims. The report did not confirm the ships’ condition or the cause of the fires. Any disruption in the strait could affect energy transport and shipping.",
    "words": [
     {
-     "en": "summit",
-     "de": "Gipfeltreffen"
+     "en": "strait",
+     "de": "Meerenge"
     },
     {
-     "en": "barred",
-     "de": "ausgeschlossen"
+     "en": "oil tanker",
+     "de": "Öltanker"
     },
     {
-     "en": "dispute",
-     "de": "Streit"
+     "en": "to verify",
+     "de": "überprüfen"
     }
    ],
    "shows": [],
-   "category": "politics",
-   "wiki": "G20",
+   "category": "world",
+   "wiki": "Strait of Hormuz",
    "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/53506d08b9c0f1f7cb14b89489b1de43"
+    "name": "AP News",
+    "url": "https://apnews.com/article/iran-israel-eisenkot-houthis-december-7-2026-beb844aaa3dc06103923d0bf7f5aec91"
    },
-   "host_open": "A summit without one of its members is a striking diplomatic choice. Did that surprise you?",
-   "img": "news_img/20261207-3.jpg",
+   "host_open": "The Strait of Hormuz is a narrow route with global importance. How do you feel about the uncertainty around these reports?",
+   "img": "news_img/20261208-5.jpg",
    "img_from": "wikipedia"
   },
   {
-   "title": "Fake Macron-Burnham Transcript Spreads",
-   "gist": "A fabricated account of a conversation between two European leaders circulated online. Investigators say its spread showed signs of a coordinated influence operation.",
-   "summary": "A document claiming to record a conversation between French President Emmanuel Macron and British Prime Minister Andy Burnham appeared online on December 1. It spread through social media accounts and websites linked by investigators to pro-Kremlin messaging. France’s foreign minister called the document crude and false. The text included implausible remarks about Russia and Europe. French officials summoned Russia’s chargé d’affaires, while reporting linked the suspected operation to a known disinformation network. The episode shows how forged material can enter political debate during a sensitive period for Europe.",
+   "title": "Britain Pledges More Missiles For Ukraine",
+   "gist": "Britain says it will provide Ukraine with more long-range missiles. Kyiv says it will continue targeting Russian ships, while some allies have expressed concern.",
+   "summary": "British Prime Minister Andy Burnham said the UK would provide Ukraine with more long-range missiles. Ukrainian President Volodymyr Zelenskyy visited London on Monday. Zelenskyy said Ukraine would continue targeting Russian ships, even though some allies have raised concerns. NATO chief Mark Rutte said peace negotiations were stalled. Russia’s Defence Ministry said it had downed Ukrainian drones overnight. Attacks and casualty reports from the conflict remain difficult to verify independently.",
    "words": [
     {
-     "en": "fabricated",
-     "de": "gefälscht"
+     "en": "long-range missile",
+     "de": "Langstreckenrakete"
     },
     {
-     "en": "influence operation",
-     "de": "Einflussoperation"
+     "en": "to pledge",
+     "de": "zusagen"
     },
     {
-     "en": "summoned",
-     "de": "einbestellt"
+     "en": "ally",
+     "de": "Verbündeter"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "London",
+   "source": {
+    "name": "AP News",
+    "url": "https://apnews.com/article/ukraine-russia-zelenskyy-uk-hybrid-war-2f0247d2509be9571da8c6d4e2fa473c"
+   },
+   "host_open": "New weapons support is announced as diplomacy remains stuck. What do you make of that balance?",
+   "img": "news_img/20261208-6.jpg",
+   "img_from": "wikipedia"
+  },
+  {
+   "title": "EU Revises Its Merger Guidelines",
+   "gist": "The European Commission is changing how it assesses company mergers. The new approach aims to help European firms grow, while keeping competition concerns in view.",
+   "summary": "The European Commission published new merger guidelines on December 7. They will take effect on January 1, 2027. The Commission says the rules should help European companies grow and compete internationally. Reviewers may consider supply-chain resilience, investment and innovation alongside competition. The guidelines update rules that date from 2004 and 2008. The change has raised questions about how Europe will balance larger companies with consumer choice.",
+   "words": [
+    {
+     "en": "merger",
+     "de": "Fusion"
+    },
+    {
+     "en": "guidelines",
+     "de": "Leitlinien"
+    },
+    {
+     "en": "supply chain",
+     "de": "Lieferkette"
     }
    ],
    "shows": [],
    "category": "europe",
-   "wiki": "European Union",
+   "wiki": "European Commission",
    "source": {
     "name": "Le Monde",
-    "url": "https://www.lemonde.fr/en/pixels/article/2026/12/04/disinformation-transcript-of-discussion-between-macron-and-burnham-shows-all-the-hallmarks-of-a-russian-operation_6795175_13.html"
+    "url": "https://www.lemonde.fr/en/economy/article/2026/12/08/european-commission-changes-merger-and-acquisition-rules-to-foster-global-champions_6798081_19.html"
    },
-   "host_open": "A fake transcript can travel faster than a correction. How does that look from Austria?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Drone Debris Hits Embassy District",
-   "gist": "Russian drone attacks in Kyiv damaged buildings near several diplomatic missions. European officials say the incidents raise concern about risks to diplomats and Ukraine’s supporters.",
-   "summary": "Russian attacks on Kyiv damaged the German embassy, according to Ukrainian officials and reporting by Le Monde. The damage appears to have been caused by drone debris, and it is not clear that the embassy itself was the target. The Austrian embassy was damaged on November 19, and the British ambassador’s residence was hit by debris on December 1. European officials have described the incidents as dangerous and escalatory. Moscow’s intentions in these cases are disputed. The events may increase pressure on European governments supporting Ukraine.",
-   "words": [
-    {
-     "en": "debris",
-     "de": "Trümmer"
-    },
-    {
-     "en": "diplomatic mission",
-     "de": "diplomatische Vertretung"
-    },
-    {
-     "en": "escalatory",
-     "de": "eskalierend"
-    }
-   ],
-   "shows": [],
-   "category": "europe",
-   "wiki": "Kyiv",
-   "source": {
-    "name": "Le Monde",
-    "url": "https://www.lemonde.fr/en/international/article/2026/12/03/war-in-ukraine-by-sowing-terror-in-kyiv-s-embassy-district-moscow-challenges-zelensky-s-allies_6793879_4.html"
-   },
-   "host_open": "Diplomatic buildings should not become part of a battlefield. How concerned are you by these incidents?",
-   "img": "news_img/20261207-5.jpg",
+   "host_open": "Europe wants companies large enough to compete worldwide. How does that approach look from Austria?",
+   "img": "news_img/20261208-7.jpg",
    "img_from": "wikipedia"
   },
   {
-   "title": "AI Raises Cyber Risk for Banks",
-   "gist": "Banks are facing faster and more sophisticated cyberattacks, experts warn. Artificial intelligence is also giving financial firms new tools to find weaknesses before criminals do.",
-   "summary": "European banking regulators have warned that cyberattacks have grown in number and severity. Experts say AI can help attackers find and exploit weaknesses more quickly. Banks are spending heavily on cyber defence and testing their systems. AI can also help banks detect vulnerabilities before attackers use them. Recent incidents have affected banks and other financial companies. Regulators and banks say the sector must strengthen its defences, while experts note that no institution is completely safe.",
+   "title": "AI Raises Cyber Risks For Banks",
+   "gist": "European regulators and banking experts warn that cyberattacks are becoming faster and more sophisticated. Artificial intelligence is also being used to find and fix weaknesses.",
+   "summary": "A report published this week describes growing cyber risks for banks. European Central Bank supervisory chair Claudia Buch warned that attacks had increased in number and severity. Experts say AI can help attackers move faster through weaknesses in complex computer systems. Banks are spending heavily on cyber defence. The same technology can also help banks find vulnerabilities before criminals exploit them. The ECB found that 96 percent of the banks it supervises had medium or high IT risk.",
    "words": [
     {
      "en": "cyberattack",
@@ -186,137 +244,50 @@
     },
     {
      "en": "vulnerability",
-     "de": "Sicherheitslücke"
+     "de": "Schwachstelle"
     },
     {
-     "en": "defence",
-     "de": "Abwehr"
+     "en": "to exploit",
+     "de": "ausnutzen"
     }
    ],
    "shows": [],
    "category": "tech",
-   "wiki": "Bank",
+   "wiki": "European Central Bank",
    "source": {
     "name": "Le Monde",
     "url": "https://www.lemonde.fr/en/economy/article/2026/12/05/ai-fueled-cyberattacks-shake-global-finance-it-s-a-race-against-time-between-banks-and-their-attackers_6795637_19.html"
    },
-   "host_open": "Banks now face a race measured in hours, not years. How does that change your trust in digital banking?",
-   "img": "news_img/20261207-6.jpg",
-   "img_from": "wikipedia"
+   "host_open": "Banks are racing to protect systems that never stop changing. Does the growing use of AI in security worry you?",
+   "img": "",
+   "img_from": ""
   },
   {
-   "title": "Manchester City Case Takes New Turn",
-   "gist": "A Premier League commission has released its detailed judgment in a major financial case involving Manchester City. The club denies wrongdoing and says it plans to appeal.",
-   "summary": "The Premier League’s independent commission released a 958-page judgment in its case against Manchester City. The commission found that club executives knew about and approved a scheme involving sponsorship funding and expenses. Manchester City denies the allegations and plans to appeal. The judgment includes findings about the club’s financial reporting. The dispute could have major consequences for the club and the Premier League. Any penalties will depend on the legal process and further decisions.",
+   "title": "Iran Allows Women To Get Motorbike Licences",
+   "gist": "Iranian state media says women will be allowed to obtain motorbike licences. The change would end a long-standing restriction, though rules on dress still apply.",
+   "summary": "Iranian state media reported that women over 18 will be able to get motorbike licences. The licences will cover motorcycles with engines up to 70 cubic centimetres. Training centres are expected to offer lessons, with the first licences due later in December. Women previously could drive cars but were allowed to ride motorbikes only as passengers. Iran’s police chief said female riders must wear hijabs. The announcement follows months of discussion and opposition from hard-line voices.",
    "words": [
     {
-     "en": "judgment",
-     "de": "Urteil"
+     "en": "licence",
+     "de": "Führerschein"
     },
     {
-     "en": "sponsorship",
-     "de": "Sponsoring"
+     "en": "to obtain",
+     "de": "erhalten"
     },
     {
-     "en": "appeal",
-     "de": "Berufung"
+     "en": "restriction",
+     "de": "Beschränkung"
     }
    ],
    "shows": [],
    "category": "fun",
-   "wiki": "Manchester City F.C.",
+   "wiki": "Iran",
    "source": {
-    "name": "BBC",
-    "url": "https://www.bbc.co.uk/news"
+    "name": "AP News",
+    "url": "https://apnews.com/article/iran-israel-eisenkot-houthis-december-7-2026-beb844aaa3dc06103923d0bf7f5aec91"
    },
-   "host_open": "A 958-page football ruling is quite a match-day read. Did you expect the case to reach this point?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Gambia’s President Wins Third Term",
-   "gist": "The election commission says Adama Barrow has won another term as president. The result comes amid public concerns about living costs, power cuts and corruption.",
-   "summary": "Gambia’s election commission said President Adama Barrow won a third term. It reported that he received 39% of the vote, while opposition leader Ousainou Darboe received 34%. Barrow first took office after winning the 2016 election against long-time ruler Yahya Jammeh. The commission’s figures establish the announced result, though the opposition’s response is not detailed in the report. Cost of living, electricity cuts and corruption were key campaign issues. The election will shape the country’s leadership for the next term.",
-   "words": [
-    {
-     "en": "election commission",
-     "de": "Wahlkommission"
-    },
-    {
-     "en": "opposition leader",
-     "de": "Oppositionsführer"
-    },
-    {
-     "en": "cost of living",
-     "de": "Lebenshaltungskosten"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Gambia",
-   "source": {
-    "name": "ORF",
-    "url": "https://orf.at/"
-   },
-   "host_open": "A close election can leave many questions after the count. How do you think voters will judge this result?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Ukraine’s Covert Reach Extends to Libya",
-   "gist": "A report describes Ukrainian operations targeting Russian interests in Libya. The activity points to a wider contest between the two countries beyond Europe’s front line.",
-   "summary": "Le Monde reported that Ukraine has carried out operations against Russian interests in Libya. Ukrainian officials have publicly acknowledged a military intelligence presence in parts of Africa. Libya is described as a logistical route for Russian influence in the region. The report says Ukraine wants to disrupt that role. Details of covert operations are difficult to confirm independently. The activity shows how Russia’s war and its rivalry with Ukraine can extend beyond Europe.",
-   "words": [
-    {
-     "en": "covert",
-     "de": "verdeckt"
-    },
-    {
-     "en": "logistical route",
-     "de": "Versorgungsroute"
-    },
-    {
-     "en": "intelligence",
-     "de": "Geheimdienst"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Libya",
-   "source": {
-    "name": "Le Monde",
-    "url": "https://www.lemonde.fr/en/le-monde-africa/article/2026/12/07/ukraine-chases-russians-as-far-as-africa-five-years-after-being-invaded_6796990_124.html"
-   },
-   "host_open": "The conflict’s reach appears to stretch far beyond Europe. What do you make of that wider picture?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Manchester City Faces Financial Questions",
-   "gist": "A newly released judgment details the Premier League’s case over Manchester City’s financial reporting. The club says it will appeal, leaving the consequences unresolved.",
-   "summary": "An independent Premier League commission published its detailed judgment in a financial case involving Manchester City. The commission said club executives approved disguised funding and the reporting of expenses. Manchester City rejects the allegations and intends to appeal. The judgment is unusually long and sets out the commission’s findings. The next steps depend on the appeal and any further league decisions. The case could affect the club’s standing and the league’s approach to financial rules.",
-   "words": [
-    {
-     "en": "commission",
-     "de": "Kommission"
-    },
-    {
-     "en": "financial reporting",
-     "de": "Finanzberichterstattung"
-    },
-    {
-     "en": "unresolved",
-     "de": "ungeklärt"
-    }
-   ],
-   "shows": [],
-   "category": "economy",
-   "wiki": "Premier League",
-   "source": {
-    "name": "BBC",
-    "url": "https://www.bbc.co.uk/news"
-   },
-   "host_open": "Football’s biggest stories are not always decided on the pitch. Did this ruling surprise you?",
+   "host_open": "A new licence rule could change who gets to ride on Iran’s roads. Did this announcement surprise you?",
    "img": "",
    "img_from": ""
   }
