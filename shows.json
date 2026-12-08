@@ -1,32 +1,54 @@
 {
- "updated": "2026-12-07T14:48Z",
+ "updated": "2026-12-08T06:35Z",
  "items": [
   {
    "show": "Jimmy Kimmel Live!",
    "host": "Jimmy Kimmel",
-   "title": "Trump's Too Busy with Doorknobs to Focus on Healthcare & Republicans Against Releasing Epstein Files",
-   "id": "-pASejKU7Ww",
-   "published": "2026-12-03T04:35:25+00:00",
-   "desc": "Spotify Wrapped came out today and Guillermo’s list is truly amazing, Jimmy’s \"listening age” bummed him out, four Republicans voted against releasing the Epstein files, NVIDIA CEO Jensen Huang testified before the House Foreign Affairs Committee for more than eleven hours yesterday, JD Vance is hard at work blaming others for all the promises they didn’t keep, Trump is too busy with doorknobs, helipads and grass to focus on Healthcare or Russia & Ukraine, Major League Baseball players are locked out after a deal couldn’t be reached on a salary cap, RFK Jr. is changing his tune on flu vaccines, and a new edition of This Week in Florida.",
+   "title": "Trump Defends Racist John Wayne, Dodges Epstein File Release & Larry David Meets the Chanucorn!",
+   "id": "kiK_3lWTHtM",
+   "published": "2026-12-08T04:35:09+00:00",
+   "desc": "The Kennedy Center Honors were handed out today in Washington DC, Knicks Owner James Dolan showed up to the White House alone after the team rejected Trump’s invitation, Trump was in California over the weekend where he made a passionate defense of deceased racist John Wayne, he apparently doesn’t remember the midterm election happened, Trump still has not signed the Epstein Files Transparency Act, and in honor of the fourth night of Hannukah we get a visit from the Chanucorn with surprise guest Larry David!",
    "recap": {
     "topics": [
-     "Trump’s White House renovations versus healthcare and Ukraine",
-     "The renewed push to release Epstein files",
-     "JD Vance blaming Congress for unmet promises",
-     "Jensen Huang’s lengthy congressional testimony",
-     "Spotify Wrapped and Jimmy’s listening age"
+     "Trump’s defense of John Wayne and the airport name",
+     "Trump’s remarks about the midterms",
+     "The Epstein Files Transparency Act",
+     "James Dolan’s solo White House visit after the Knicks declined Trump’s invitation",
+     "The Chanucorn’s Hanukkah visit with Larry David"
     ],
     "jokes": [
-     "Kimmel said Trump was too occupied with replacing old doorknobs to work on healthcare.",
-     "He mocked Trump’s focus on a new helipad while important issues went unanswered.",
-     "Kimmel compared the Justice Department’s handling of transparency laws to tossing a coworker’s Christmas card.",
-     "He teased Vance for blaming others for promises the administration failed to keep.",
-     "Kimmel joked that Trump talked about doorknobs and helipads as endlessly as Bubba talked about shrimp."
+     "Kimmel mocked Trump for passionately defending John Wayne despite Wayne’s racist remarks.",
+     "He joked that Trump seemed unaware the midterm election had already happened.",
+     "He poked fun at James Dolan showing up at the White House without the Knicks.",
+     "He highlighted Trump’s delay in signing the Epstein Files Transparency Act.",
+     "The Chanucorn brought Larry David into the Hanukkah celebration."
     ],
     "questions": [
-     "What White House fixtures did Kimmel say Trump was busy discussing instead of healthcare?",
-     "What everyday item did Kimmel compare the Justice Department’s treatment of transparency laws to?",
-     "Which Nvidia executive’s long congressional testimony was mentioned?"
+     "What actor did Trump defend?",
+     "What did Kimmel say Trump seemed not to remember had happened?",
+     "Who appeared as the surprise guest with the Chanucorn?"
+    ]
+   }
+  },
+  {
+   "show": "Late Night",
+   "host": "Seth Meyers",
+   "title": "Trump Allies Fear NVIDIA Scandal Could Lead to Impeachment After Jensen Huang Hearing: A Closer Look",
+   "id": "cOKPvTtW_cM",
+   "published": "2026-12-08T02:00:08+00:00",
+   "desc": "Seth takes a closer look at the Trump administration fearing that NVIDIA CEO Jensen Huang's disastrous testimony to Congress could lead to impeachment.\n\nLate Night with Seth Meyers. Stream now on Peacock:",
+   "recap": {
+    "topics": [
+     "Jensen Huang’s congressional testimony and the NVIDIA scandal",
+     "Trump’s support for Huang and the political fallout",
+     "Concerns about national security and chip sales",
+     "Allies’ reported fears that the scandal could lead to impeachment"
+    ],
+    "jokes": [],
+    "questions": [
+     "Who is NVIDIA’s CEO discussed in the segment?",
+     "What consequence are Trump’s allies reportedly worried the scandal could lead to?",
+     "What did Jensen Huang recently do before Congress?"
     ]
    }
   },
