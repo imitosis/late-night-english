@@ -1464,7 +1464,8 @@ async function flashMic(b,p,flip){const res=$('#fRes');
    res.innerHTML=heard?`<span class="fheard">You said: “${esc(heard)}”</span><b>${sc>=85?'Spot on! ✓':sc>=55?'Almost – listen and try once more.':'Not quite – listen, then try again.'}</b>`:'Couldn\'t catch that – try again.';
    if(sc>=85){chime();okBurst($('#fCard'));try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}}else speak(p.en)}catch(err){res.textContent=err&&err.name==='NotAllowedError'?'Microphone blocked – allow it in the phone settings.':'Hiccup – try again.';flip()}
   return reset()}
- try{Voice.stop();fRec=b;document.querySelectorAll('#flash .fmic').forEach(x=>{x.classList.add('rec');x.innerHTML='<span class="recdot"></span> Speak now – tap when done'});Rec.keepOn=true;Rec.peak=0;Rec.loud=0;await Rec.start(l=>{if(l>Rec.peak)Rec.peak=l});Rec.t0=Date.now()}
+ try{Voice.stop();fRec=b;document.querySelectorAll('#flash .fmic').forEach(x=>{x.classList.add('rec');x.innerHTML='<span class="recdot"></span> Listening …'});Rec.keepOn=true;Rec.peak=0;Rec.loud=0;let spoke=0,lastLoud=0;await Rec.start(l=>{if(l>Rec.peak)Rec.peak=l;if(l>.08){spoke=spoke||Date.now();lastLoud=Date.now()}});Rec.t0=Date.now();
+  const me=b,auto=setInterval(()=>{if(fRec!==me){clearInterval(auto);return}const n=Date.now();if((spoke&&n-lastLoud>1100&&n-spoke>500)||(!spoke&&n-Rec.t0>7000)||n-Rec.t0>15000){clearInterval(auto);flashMic(me,p,flip)}},120)}
  catch(err){fRec=null;reset();flip();res.textContent='Microphone blocked – allow it in the phone settings.'}
  function d0(){document.querySelectorAll('#flash .fmic').forEach(x=>x.classList.remove('rec'))}
  function reset(){document.querySelectorAll('#flash .fmic').forEach(x=>{x.disabled=false;x.classList.remove('rec');x.innerHTML=IC.mic+' Try again'})}}
@@ -1473,7 +1474,7 @@ function flashStart(more){const q=more?deck().filter(p=>!p.c.star).sort(()=>Math
  const close=()=>{if(fRec){fRec=null;Rec.stop().catch(()=>{})}setTimeout(()=>Rec.release(),300);d.classList.add('out');setTimeout(()=>{d.remove();document.body.classList.remove('flashing')},250);renderMine()};
  const show=()=>{const p=q[i];if(!p)return finish();const front=(p.tag?`<span class="ftag">Your focus · ${esc(p.tag)}</span>`:'')+(p.said?`<small class="lab">You said</small><p class="fsaid">${esc(p.said)}</p><small class="lab">How do you say it better?</small>`:`<small class="lab">How do you say it in English?</small><p class="fsaid de">${esc(p.de||'…')}</p>`);
   d.innerHTML=`<div class="fin"><div class="ftop"><button class="link" id="fX" aria-label="Close">✕</button><span class="fdots">${q.map((_,k)=>`<i class="${k<i?'on':k===i?'cur':''}"></i>`).join('')}</span><span></span></div>
-  <div class="fcard" id="fCard"><div class="fface ffront">${front}<span class="fhint">Think it – or say it – then tap to flip</span><button class="fmic" data-m="1">${IC.mic} Say it</button></div>
+  <div class="fcard" id="fCard"><div class="fface ffront">${front}<span class="fhint">Think it – or say it – then tap the card</span><button class="fmic" data-m="1">${IC.mic} Say it</button></div>
   <div class="fface fback"><small class="lab">Better</small><p class="fen">${esc(p.en)}</p>${p.de&&p.said?`<p class="fde">${esc(p.de)}</p>`:''}<p class="fres" id="fRes"></p><div class="frow"><button class="ib fsay" aria-label="Listen">${IC.spk}</button><button class="fmic onb" data-m="1">${IC.mic} Say it</button></div></div></div>
   <div class="fbtns" hidden><button class="sec2" id="fAgain">Again</button><button class="pri" id="fOk">Got it</button></div></div>`;
   $('#fX').onclick=close;const cd=$('#fCard');
@@ -1657,7 +1658,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='184';
+const BUILD='185';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
