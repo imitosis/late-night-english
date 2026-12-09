@@ -1,295 +1,297 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "items": [
   {
-   "title": "Austrian Stores Open For The Holiday",
-   "gist": "Many shops are open today, but some major chains are closed. The holiday brings both shopping opportunities and extra costs for retailers.",
-   "summary": "Austria’s December 8 holiday allows shops to open. Many stores and shopping centres are trading today. Rewe-owned chains and Lidl are closed, while Hofer, dm and Müller are open. Some Billa branches at stations and airports have special hours. A survey found that 26 percent of people planned to shop in person. Retail workers must volunteer and receive extra pay or time off.",
+   "title": "Parliament debates winter relief",
+   "gist": "Austria’s parliament is taking up a broad package of tax changes. The debate also touches on bills about gambling, military service and safety at universities.",
+   "summary": "Austria’s National Council is meeting on Wednesday, 9 December. Its agenda includes a package of 24 tax-law changes. Lawmakers are also due to discuss gambling rules and reforms to military and civilian service. Another proposal would set rules to address gender-based violence at universities. The far-right FPÖ has called for relief with heating, electricity and fuel costs. The session is scheduled to be broadcast online.",
    "words": [
     {
-     "en": "public holiday",
-     "de": "Feiertag"
+     "en": "tax package",
+     "de": "Steuerpaket"
     },
     {
-     "en": "to be open",
-     "de": "geöffnet sein"
+     "en": "military service",
+     "de": "Wehrdienst"
     },
     {
-     "en": "extra pay",
-     "de": "Zuschlag"
-    }
-   ],
-   "shows": [],
-   "category": "economy",
-   "wiki": "Vienna",
-   "source": {
-    "name": "Der Standard",
-    "url": "https://www.derstandard.at/story/3000000353028/8-dezember-mehrheit-der-h228ndler-sperrt-am-feiertag-auf?rank=11"
-   },
-   "host_open": "The holiday shop opening hours are a puzzle with a few closed doors. Have you noticed the difference today?",
-   "img": "news_img/20261208-0.jpg",
-   "img_from": "article"
-  },
-  {
-   "title": "Austria Receives U21 Football Championship",
-   "gist": "Austria has been chosen to host a major youth football tournament. The decision gives local fans a future event to look forward to.",
-   "summary": "Austria has been awarded the 2029 UEFA European Under-21 Championship. The tournament is for national teams of players under 21. The award was reported by Austria’s public broadcaster Ö1 on December 7. It gives Austria a role as host of a major European football event. The report’s brief listing did not provide further details about venues or match dates. The tournament will take place in 2029.",
-   "words": [
-    {
-     "en": "host country",
-     "de": "Gastgeberland"
-    },
-    {
-     "en": "youth team",
-     "de": "Nachwuchsteam"
-    },
-    {
-     "en": "tournament",
-     "de": "Turnier"
-    }
-   ],
-   "shows": [],
-   "category": "fun",
-   "wiki": "Austria",
-   "source": {
-    "name": "ORF Ö1",
-    "url": "https://oe1.orf.at/journalbeitraege"
-   },
-   "host_open": "A big football date is now on Austria’s calendar. Does hosting a tournament make you more likely to follow it?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Austria Considers Tougher Firework Rules",
-   "gist": "Austria’s interior minister says he could support stricter rules on fireworks. The discussion comes as authorities prepare for the year-end season.",
-   "summary": "Interior Minister Gerhard Karner said he could imagine tighter rules on fireworks. Ö1 reported the comment in its December 7 evening news. The report concerned a possible change to Austria’s rules, not a new ban already in force. Fireworks can cause injuries and disturb people and animals. The brief report did not set out a detailed proposal. Any change would require further political steps.",
-   "words": [
-    {
-     "en": "firework",
-     "de": "Feuerwerkskörper"
-    },
-    {
-     "en": "stricter rules",
-     "de": "strengere Regeln"
-    },
-    {
-     "en": "to consider",
-     "de": "in Betracht ziehen"
+     "en": "bill",
+     "de": "Gesetzentwurf"
     }
    ],
    "shows": [],
    "category": "politics",
+   "wiki": "Austrian Parliament Building",
+   "source": {
+    "name": "Austrian Parliament",
+    "url": "https://www.parlament.gv.at/aktuelles/pk/jahr_2026/pk1199"
+   },
+   "host_open": "A long list of bills makes for a busy day in Vienna. Which part of the agenda interests you most?",
+   "img": "news_img/20261209-0.jpg",
+   "img_from": "wikipedia"
+  },
+  {
+   "title": "Austria records fewer workers",
+   "gist": "New figures show a year-on-year fall in employment in the third quarter. The change was shaped by fewer full-time workers and more people working part-time.",
+   "summary": "Statistics Austria reported 4,502,200 people in work from July to September 2026. That was 37,000 fewer than in the same quarter a year earlier. The figures come from the country’s labour force survey. Full-time employment fell, while part-time employment rose. The numbers describe a change in the type of work as well as the overall total. They provide a snapshot of the Austrian labour market, not a forecast.",
+   "words": [
+    {
+     "en": "employment",
+     "de": "Beschäftigung"
+    },
+    {
+     "en": "part-time",
+     "de": "Teilzeit"
+    },
+    {
+     "en": "labour force survey",
+     "de": "Arbeitskräfteerhebung"
+    }
+   ],
+   "shows": [],
+   "category": "economy",
    "wiki": "Austria",
    "source": {
-    "name": "ORF Ö1",
-    "url": "https://oe1.orf.at/journalbeitraege"
+    "name": "Statistics Austria",
+    "url": "https://www.statistik.at/fileadmin/announcement/2026/12/20261203Arbeitsmarkt2026Q3.pdf"
    },
-   "host_open": "Fireworks can light up the sky and start a debate about noise and safety. How do you feel about stricter rules?",
+   "host_open": "More people are working part-time, while the total number in work has fallen. Did that surprise you?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "UN Condemns Attacks On Medical Care",
-   "gist": "The UN Security Council has demanded an end to attacks on hospitals and medical staff in conflicts. The United States and Russia did not support the resolution, but abstained.",
-   "summary": "The Security Council adopted a resolution condemning attacks on medical facilities and staff. Thirteen members voted in favour; the United States and Russia abstained. Denmark sponsored the resolution, citing thousands of attacks on healthcare since 2016. It also calls on combatants not to use medical facilities for military activity. The US said parts of the text misstate international law. Russia said some provisions fail to reflect international law and raised Denmark’s arms support for Ukraine.",
+   "title": "Austria plans new doctor contracts",
+   "gist": "A health-care reform plan would offer some private doctors contracts with public insurers. Supporters say this could bring more care into the insurance system; critics question the broader plans.",
+   "summary": "Austria’s federal, state and local leaders have agreed on a health-care reform plan. Private doctors whose work is considered important to patient care would be offered special contracts with public health insurers. The contracts are planned for 2027. The aim is to connect more existing medical services with the public insurance system. The plan also includes funding for new health clinics from 2028 to 2031. The announced agreement is a reform plan, not evidence that every detail is already in force.",
+   "words": [
+    {
+     "en": "health insurer",
+     "de": "Krankenversicherungsträger"
+    },
+    {
+     "en": "private doctor",
+     "de": "Wahlarzt/Wahlärztin"
+    },
+    {
+     "en": "health clinic",
+     "de": "Gesundheitszentrum"
+    }
+   ],
+   "shows": [],
+   "category": "politics",
+   "wiki": "Healthcare in Austria",
+   "source": {
+    "name": "Der Standard",
+    "url": "https://www.derstandard.at/story/3000000352829/wahlaerzten-wird-sonder-kassenvertrag-angeboten-kritik-an-gesundheitsplaenen"
+   },
+   "host_open": "Austria is trying to connect more private doctors with public insurance. How does that look from your point of view?",
+   "img": "news_img/20261209-2.jpg",
+   "img_from": "article"
+  },
+  {
+   "title": "Zelensky seeks support in Finland",
+   "gist": "Ukraine’s president visited Helsinki as his country faces continued Russian attacks. He urged the United States to put more pressure on Moscow.",
+   "summary": "Ukrainian President Volodymyr Zelensky visited Finland this week. He called on the United States to increase pressure on Russia. His appeal came as Russia’s full-scale invasion of Ukraine neared its fifth anniversary. Zelensky said some leaders’ focus on dialogue had helped Russia regain diplomatic standing. The visit also highlighted Finland’s role as a European partner for Ukraine. Russia has not publicly accepted Zelensky’s account of the diplomatic shift.",
+   "words": [
+    {
+     "en": "put pressure on",
+     "de": "Druck ausüben auf"
+    },
+    {
+     "en": "invasion",
+     "de": "Invasion"
+    },
+    {
+     "en": "diplomatic standing",
+     "de": "diplomatisches Ansehen"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "Helsinki",
+   "source": {
+    "name": "Associated Press",
+    "url": "https://apnews.com/article/62b1e79b0b03b0775d2ca2f34086e1d1"
+   },
+   "host_open": "The war remains central to Ukraine’s talks with its partners. How do you feel about the latest appeal for more pressure on Russia?",
+   "img": "news_img/20261209-3.jpg",
+   "img_from": "wikipedia"
+  },
+  {
+   "title": "UN calls for protection of hospitals",
+   "gist": "The United Nations adopted a resolution demanding an end to attacks on hospitals in conflict zones. The United States and Russia abstained rather than voting for or against it.",
+   "summary": "The UN Security Council adopted a resolution calling for attacks on hospitals during conflicts to stop. The measure was initiated by Denmark. It points to attacks on health care in places including Gaza and Ukraine. The World Health Organization has verified more than 3,000 attacks on health care in Ukraine since Russia’s full-scale invasion began. The United States and Russia abstained in the vote. The resolution reflects international concern, but the vote itself does not end attacks on the ground.",
    "words": [
     {
      "en": "abstain",
-     "de": "sich der Stimme enthalten"
+     "de": "sich enthalten"
     },
     {
-     "en": "medical facility",
-     "de": "medizinische Einrichtung"
+     "en": "resolution",
+     "de": "Resolution"
     },
     {
-     "en": "to condemn",
-     "de": "verurteilen"
+     "en": "health-care facility",
+     "de": "Gesundheitseinrichtung"
     }
    ],
    "shows": [],
    "category": "world",
    "wiki": "United Nations Security Council",
    "source": {
-    "name": "AP News",
-    "url": "https://apnews.com/article/un-attacks-wounded-doctors-hospitals-us-russia-4fdc3eea5783c521bd41319cbd441aab"
+    "name": "Associated Press",
+    "url": "https://apnews.com/article/4fdc3eea5783c521bd41319cbd441aab"
    },
-   "host_open": "Hospitals should be places of care, not targets. What should the international response focus on?",
+   "host_open": "Hospitals should be places of care, even in war. What did you make of the UN vote?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Ukraine Reports Deadly Russian Strikes",
-   "gist": "Russian attacks hit residential areas and energy sites in Ukraine, according to local authorities. The reports underline the danger to civilians as peace efforts remain stalled.",
-   "summary": "Ukrainian authorities reported deaths and injuries in several Russian attacks on December 7. In Izium, officials said a glide bomb killed two people and wounded 17, including children. Other strikes hit residential areas and energy facilities, according to Ukrainian officials and the state energy company Naftogaz. Russia’s Defence Ministry said its forces had downed 210 Ukrainian drones overnight. The report also said peace negotiations had not resumed. Claims from both sides in the war can be difficult to verify independently.",
+   "title": "Aid groups warn over Gaza water",
+   "gist": "Doctors Without Borders says Gaza’s water and sanitation systems are in severe distress. The group says restrictions and damage are making access to clean water harder.",
+   "summary": "Doctors Without Borders has warned that water and sanitation systems in Gaza are close to collapse. The organisation says damage from the war has affected both above-ground facilities and underground networks. It also says Israeli restrictions on construction materials limit repairs. Israel says some materials could be used by Hamas for military purposes. Aid groups warn that poor access to clean water raises serious health risks. The report comes amid continuing disputes over conditions and access in Gaza.",
    "words": [
     {
-     "en": "residential area",
-     "de": "Wohngebiet"
-    },
-    {
-     "en": "to wound",
-     "de": "verletzen"
-    },
-    {
-     "en": "peace negotiations",
-     "de": "Friedensverhandlungen"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Ukraine",
-   "source": {
-    "name": "AP News",
-    "url": "https://apnews.com/article/ukraine-russia-zelenskyy-uk-hybrid-war-2f0247d2509be9571da8c6d4e2fa473c"
-   },
-   "host_open": "More attacks have been reported in Ukrainian towns and cities. How does the continuing danger to civilians look from Austria?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Iran Reports Tanker Fires In Hormuz",
-   "gist": "Iran says three oil tankers caught fire after hitting mines in the Strait of Hormuz. The claims could not be independently confirmed by the Associated Press.",
-   "summary": "Iran’s Revolutionary Guard said three tankers struck naval mines on Monday. It said the incidents happened in the Strait of Hormuz, a key route for global oil and gas exports. Iran accused the ships of using an unauthorised route. The Associated Press said it could not independently verify the claims. The report did not confirm the ships’ condition or the cause of the fires. Any disruption in the strait could affect energy transport and shipping.",
-   "words": [
-    {
-     "en": "strait",
-     "de": "Meerenge"
-    },
-    {
-     "en": "oil tanker",
-     "de": "Öltanker"
-    },
-    {
-     "en": "to verify",
-     "de": "überprüfen"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Strait of Hormuz",
-   "source": {
-    "name": "AP News",
-    "url": "https://apnews.com/article/iran-israel-eisenkot-houthis-december-7-2026-beb844aaa3dc06103923d0bf7f5aec91"
-   },
-   "host_open": "The Strait of Hormuz is a narrow route with global importance. How do you feel about the uncertainty around these reports?",
-   "img": "news_img/20261208-5.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "Britain Pledges More Missiles For Ukraine",
-   "gist": "Britain says it will provide Ukraine with more long-range missiles. Kyiv says it will continue targeting Russian ships, while some allies have expressed concern.",
-   "summary": "British Prime Minister Andy Burnham said the UK would provide Ukraine with more long-range missiles. Ukrainian President Volodymyr Zelenskyy visited London on Monday. Zelenskyy said Ukraine would continue targeting Russian ships, even though some allies have raised concerns. NATO chief Mark Rutte said peace negotiations were stalled. Russia’s Defence Ministry said it had downed Ukrainian drones overnight. Attacks and casualty reports from the conflict remain difficult to verify independently.",
-   "words": [
-    {
-     "en": "long-range missile",
-     "de": "Langstreckenrakete"
-    },
-    {
-     "en": "to pledge",
-     "de": "zusagen"
-    },
-    {
-     "en": "ally",
-     "de": "Verbündeter"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "London",
-   "source": {
-    "name": "AP News",
-    "url": "https://apnews.com/article/ukraine-russia-zelenskyy-uk-hybrid-war-2f0247d2509be9571da8c6d4e2fa473c"
-   },
-   "host_open": "New weapons support is announced as diplomacy remains stuck. What do you make of that balance?",
-   "img": "news_img/20261208-6.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "EU Revises Its Merger Guidelines",
-   "gist": "The European Commission is changing how it assesses company mergers. The new approach aims to help European firms grow, while keeping competition concerns in view.",
-   "summary": "The European Commission published new merger guidelines on December 7. They will take effect on January 1, 2027. The Commission says the rules should help European companies grow and compete internationally. Reviewers may consider supply-chain resilience, investment and innovation alongside competition. The guidelines update rules that date from 2004 and 2008. The change has raised questions about how Europe will balance larger companies with consumer choice.",
-   "words": [
-    {
-     "en": "merger",
-     "de": "Fusion"
-    },
-    {
-     "en": "guidelines",
-     "de": "Leitlinien"
-    },
-    {
-     "en": "supply chain",
-     "de": "Lieferkette"
-    }
-   ],
-   "shows": [],
-   "category": "europe",
-   "wiki": "European Commission",
-   "source": {
-    "name": "Le Monde",
-    "url": "https://www.lemonde.fr/en/economy/article/2026/12/08/european-commission-changes-merger-and-acquisition-rules-to-foster-global-champions_6798081_19.html"
-   },
-   "host_open": "Europe wants companies large enough to compete worldwide. How does that approach look from Austria?",
-   "img": "news_img/20261208-7.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "AI Raises Cyber Risks For Banks",
-   "gist": "European regulators and banking experts warn that cyberattacks are becoming faster and more sophisticated. Artificial intelligence is also being used to find and fix weaknesses.",
-   "summary": "A report published this week describes growing cyber risks for banks. European Central Bank supervisory chair Claudia Buch warned that attacks had increased in number and severity. Experts say AI can help attackers move faster through weaknesses in complex computer systems. Banks are spending heavily on cyber defence. The same technology can also help banks find vulnerabilities before criminals exploit them. The ECB found that 96 percent of the banks it supervises had medium or high IT risk.",
-   "words": [
-    {
-     "en": "cyberattack",
-     "de": "Cyberangriff"
-    },
-    {
-     "en": "vulnerability",
-     "de": "Schwachstelle"
-    },
-    {
-     "en": "to exploit",
-     "de": "ausnutzen"
-    }
-   ],
-   "shows": [],
-   "category": "tech",
-   "wiki": "European Central Bank",
-   "source": {
-    "name": "Le Monde",
-    "url": "https://www.lemonde.fr/en/economy/article/2026/12/05/ai-fueled-cyberattacks-shake-global-finance-it-s-a-race-against-time-between-banks-and-their-attackers_6795637_19.html"
-   },
-   "host_open": "Banks are racing to protect systems that never stop changing. Does the growing use of AI in security worry you?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Iran Allows Women To Get Motorbike Licences",
-   "gist": "Iranian state media says women will be allowed to obtain motorbike licences. The change would end a long-standing restriction, though rules on dress still apply.",
-   "summary": "Iranian state media reported that women over 18 will be able to get motorbike licences. The licences will cover motorcycles with engines up to 70 cubic centimetres. Training centres are expected to offer lessons, with the first licences due later in December. Women previously could drive cars but were allowed to ride motorbikes only as passengers. Iran’s police chief said female riders must wear hijabs. The announcement follows months of discussion and opposition from hard-line voices.",
-   "words": [
-    {
-     "en": "licence",
-     "de": "Führerschein"
-    },
-    {
-     "en": "to obtain",
-     "de": "erhalten"
+     "en": "sanitation",
+     "de": "Sanitärversorgung"
     },
     {
      "en": "restriction",
      "de": "Beschränkung"
+    },
+    {
+     "en": "clean water",
+     "de": "sauberes Trinkwasser"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "Gaza Strip",
+   "source": {
+    "name": "Gulf Times",
+    "url": "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/09/main-20261209-1-1796767607.pdf"
+   },
+   "host_open": "Clean water is a basic need, but access in Gaza remains difficult. What concerns you most about this report?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "EU discusses Ireland’s priorities",
+   "gist": "European lawmakers are discussing the priorities of Ireland’s EU Council presidency. Enlargement and climate policy are among the issues on the agenda.",
+   "summary": "Members of Austria’s parliament are due to discuss Ireland’s priorities for its EU Council presidency. The agenda includes EU enlargement and relations with neighbouring countries. Climate policy is also listed as a major issue. A safer digital single market is another topic for discussion. The presidency gives Ireland a role in organising and chairing meetings of EU ministers. The debate is about the priorities presented to lawmakers, not a final agreement on each policy.",
+   "words": [
+    {
+     "en": "presidency",
+     "de": "Ratsvorsitz"
+    },
+    {
+     "en": "enlargement",
+     "de": "Erweiterung"
+    },
+    {
+     "en": "single market",
+     "de": "Binnenmarkt"
+    }
+   ],
+   "shows": [],
+   "category": "europe",
+   "wiki": "Council of the European Union",
+   "source": {
+    "name": "Austrian Parliament",
+    "url": "https://www.parlament.gv.at/aktuelles/pk/jahr_2026/pk1199"
+   },
+   "host_open": "The EU agenda spans climate, enlargement and digital rules. Which of those issues feels most urgent to you?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "AOC enters Senate race",
+   "gist": "Alexandria Ocasio-Cortez’s Senate campaign is reshaping early discussion of the next US presidential contest. The announcement also gives late-night hosts fresh political material.",
+   "summary": "Democratic Representative Alexandria Ocasio-Cortez has entered a race for the US Senate. Her decision changes the field of potential candidates being discussed for the 2028 presidential election. The announcement has drawn attention from both supporters and critics. The Associated Press reports that her Senate bid creates a gap in the early presidential field. A Senate campaign and a presidential campaign are separate contests. Seth Meyers’ recent segment included the announcement among its political topics.",
+   "words": [
+    {
+     "en": "Senate race",
+     "de": "Senatswahlkampf"
+    },
+    {
+     "en": "bid",
+     "de": "Kandidatur"
+    },
+    {
+     "en": "presidential contest",
+     "de": "Präsidentschaftswahlkampf"
+    }
+   ],
+   "shows": [
+    "Seth Meyers"
+   ],
+   "category": "politics",
+   "wiki": "United States Capitol",
+   "source": {
+    "name": "Associated Press",
+    "url": "https://apnews.com/article/c8614fe35c78ba7f54b6bd28c1cd306c"
+   },
+   "host_open": "A Senate race is already stirring talk about the next presidential contest. Did that surprise you?",
+   "img": "news_img/20261209-7.jpg",
+   "img_from": "wikipedia"
+  },
+  {
+   "title": "US indicts executive in chip case",
+   "gist": "US prosecutors say a Chinese electronics executive helped divert servers with advanced Nvidia chips to China. The indictment raises fresh questions about export controls and enforcement.",
+   "summary": "The US Justice Department has charged a Chinese electronics executive in a case involving Nvidia chips. Prosecutors allege that the executive and others arranged to send servers containing advanced chips to China. The servers were linked to Singapore-based company Megaspeed. The allegations are set out in an indictment and have not been proven in court. The case matters because the United States restricts exports of some advanced chips to China. It adds to scrutiny of how those rules are enforced.",
+   "words": [
+    {
+     "en": "indictment",
+     "de": "Anklageschrift"
+    },
+    {
+     "en": "divert",
+     "de": "umleiten"
+    },
+    {
+     "en": "export control",
+     "de": "Ausfuhrkontrolle"
+    }
+   ],
+   "shows": [],
+   "category": "tech",
+   "wiki": "Nvidia",
+   "source": {
+    "name": "Associated Press",
+    "url": "https://apnews.com/article/67fe564c3127ff479cc61f6b170ee8e5"
+   },
+   "host_open": "A chip-smuggling allegation now reaches a courtroom. How important do you think export controls are?",
+   "img": "news_img/20261209-8.jpg",
+   "img_from": "wikipedia"
+  },
+  {
+   "title": "Leipzig earns draw at Old Trafford",
+   "gist": "RB Leipzig came from behind to draw with Manchester United in the Champions League. A late goal kept the German side level on the night.",
+   "summary": "Manchester United and RB Leipzig drew 1–1 in their Champions League match on 8 December. Mason Mount scored for Manchester United. Ridle Baku scored Leipzig’s equaliser. The match took place at Old Trafford in Manchester. Both sides had chances late in the game, but neither found a winner. The draw gives each team a point in the league phase.",
+   "words": [
+    {
+     "en": "equaliser",
+     "de": "Ausgleichstreffer"
+    },
+    {
+     "en": "stoppage time",
+     "de": "Nachspielzeit"
+    },
+    {
+     "en": "league phase",
+     "de": "Ligaphase"
     }
    ],
    "shows": [],
    "category": "fun",
-   "wiki": "Iran",
+   "wiki": "Old Trafford",
    "source": {
-    "name": "AP News",
-    "url": "https://apnews.com/article/iran-israel-eisenkot-houthis-december-7-2026-beb844aaa3dc06103923d0bf7f5aec91"
+    "name": "Bundesliga",
+    "url": "https://www.bundesliga.com/en/bundesliga/news/manchester-united-fc-rb-leipzig-match-report-highlights-matchday-6-40340"
    },
-   "host_open": "A new licence rule could change who gets to ride on Iran’s roads. Did this announcement surprise you?",
-   "img": "",
-   "img_from": ""
+   "host_open": "Leipzig found a way back at Old Trafford. Were you pleased with that result?",
+   "img": "news_img/20261209-9.jpg",
+   "img_from": "article"
   }
  ]
 }
