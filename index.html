@@ -498,6 +498,13 @@ body.rt #dock{display:none}body.rt #talk{padding-bottom:24px!important}
 .foc>div{flex:1;display:flex;flex-direction:column}.foc .hint{margin:0;font-size:13px}
 .fi{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none}.fi.ok{background:#4fa1c9;color:#fff}.fi.no{background:#f1e6d4;color:#8a6d4b}.fi.new{background:#fff;border:1.5px dashed #4fa1c9;color:#4fa1c9}
 .fdots2{display:flex;gap:4px}.fdots2 i{width:8px;height:8px;border-radius:50%;background:#eadcc4}.fdots2 i.on{background:#4fa1c9}
+
+.okburst{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5}
+.okburst svg{width:110px;height:110px;animation:okp .8s cubic-bezier(.3,1.5,.5,1) both}
+.okburst circle{fill:#fff;opacity:.95}.okburst path{fill:none;stroke:#4fa1c9;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:okd .35s .15s ease-out forwards}
+@keyframes okp{0%{transform:scale(.3);opacity:0}40%{transform:scale(1.1);opacity:1}75%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+@keyframes okd{to{stroke-dashoffset:0}}
+.fcard{position:relative}.ftag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.04em;color:#2f7ea6;background:#e3f2fa;border-radius:999px;padding:3px 10px;margin-bottom:6px}
 </style>
 </head>
 <body data-tab="home">
@@ -1314,7 +1321,7 @@ const RT={pc:null,dc:null,stream:null,audio:null,on:false,speaking:false,listeni
    case 'response.created':this.toolUsed=false;break;
    case 'response.output_audio_transcript.done':{const t=(e.transcript||this.txt||'').trim();if(t&&!this.toolUsed&&$('#lower').hidden){const b=spokenFix(t);if(b){VC.tip({better:b,sub:''},'BETTER');sessFix.push({said:'',better:b})}}if(this.bubble)this.bubble.querySelector('.tx').textContent=t;if(t)hist.push({r:'host',t});this.bubble=null;this.txt='';break}
    case 'conversation.item.input_audio_transcription.completed':{const t=(e.transcript||'').trim();if(!t)break;
-    hist.push({r:'me',t});addMe(t);mark();this.coach(t);{const hit=phraseHit(t);if(hit&&!sessUsed.includes(hit)){usedPhrase(hit);VC.tip({better:hit,sub:'one of your phrases ⭐'},'YOU USED IT');renderMine()}}wkData(weekKey()).words+=(t.match(/[A-Za-z']+/g)||[]).length;save();break}
+    hist.push({r:'me',t});addMe(t);mark();this.coach(t);{const hit=phraseHit(t);if(hit&&!sessUsed.includes(hit)){usedPhrase(hit);VC.tip({better:hit,sub:'one of your phrases ⭐'},'YOU USED IT');chime();renderMine()}}wkData(weekKey()).words+=(t.match(/[A-Za-z']+/g)||[]).length;save();break}
    case 'response.function_call_arguments.done':this.toolUsed=true;this.lastTool=Date.now();this.lastCap=Date.now();
     if(e.name==='show_phrase'){let a={};try{a=JSON.parse(e.arguments||'{}')}catch(x){}if(a.phrase&&!alreadySaid(a.phrase)){keep(a.phrase,a.de||'');VC.tip({better:a.phrase,sub:'saved to your phrases'},'SAY IT');}
      this.send({type:'conversation.item.create',item:{type:'function_call_output',call_id:e.call_id,output:'{"shown":true}'}});this.pendingCall=true}
@@ -1437,9 +1444,12 @@ function targets(){const used=st.used||{},pool=[...st.saved.map(p=>[p.en,p.de]),
 const COOKIE='<svg class="cookie" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#d9a066"/><circle cx="12" cy="12" r="10" fill="none" stroke="#b9824d" stroke-width="1.2"/><circle cx="8" cy="9" r="1.6" fill="#5a3a24"/><circle cx="14.5" cy="7.5" r="1.3" fill="#5a3a24"/><circle cx="15" cy="14" r="1.7" fill="#5a3a24"/><circle cx="9" cy="15.5" r="1.3" fill="#5a3a24"/></svg>';
 const dayN=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
 const IVL=[1,3,7,14];
-function deck(){const C=st.cards=st.cards||{},src=st.saved.length?st.saved.map(p=>({en:p.en,de:p.de,said:p.said})):PHRASES.slice(0,8).map(p=>({en:p[1],de:p[2]}));
+let chAC=null;function chime(big){try{const AC=window.AudioContext||window.webkitAudioContext;chAC=chAC||new AC();const ac=chAC;ac.resume&&ac.resume();const t=ac.currentTime;
+ (big?[659,880,1319]:[880,1319]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;const s=t+i*.09;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.16,s+.015);g.gain.exponentialRampToValueAtTime(.001,s+.45);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.5)})}catch(e){}}
+function okBurst(el){if(!el)return;const b=document.createElement('div');b.className='okburst';b.innerHTML='<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26"/><path d="M18 31l8 8 16-18"/></svg>';el.append(b);setTimeout(()=>b.remove(),900)}
+function deck(){const C=st.cards=st.cards||{},own=st.saved.map(p=>({en:p.en,de:p.de,said:p.said})),foc=prof().focus.filter(f=>!f.done&&f.said&&f.better&&!own.some(o=>o.en===f.better)).map(f=>({en:f.better,de:'',said:f.said,tag:f.k}));let src=[...foc,...own];if(!src.length)src=PHRASES.slice(0,8).map(p=>({en:p[1],de:p[2]}));
  return src.map(p=>Object.assign(p,{c:C[p.en]||{lv:0,due:0}}))}
-function dueCards(){const d=dayN();return deck().filter(p=>!p.c.star&&(p.c.due||0)<=d).sort((a,b)=>(a.c.due||0)-(b.c.due||0)).slice(0,5)}
+function dueCards(){const d=dayN();return deck().filter(p=>!p.c.star&&(p.c.due||0)<=d).sort((a,b)=>(b.tag?1:0)-(a.tag?1:0)||(a.c.due||0)-(b.c.due||0)).slice(0,5)}
 function pracDone(){return ((st.wk||{})[weekKey()]||{}).prac||[]}
 function tabBadge(){const b=document.querySelector('.tabs [data-v="gym"]');if(!b)return;const n=pracDone().includes(dayN())?0:dueCards().length;let s=b.querySelector('.tbadge');if(!s){s=document.createElement('span');s.className='tbadge';b.querySelector('.ti').append(s)}s.textContent=n||'';s.hidden=!n}
 function renderWarm(){const W=$('#warm');if(!W)return;const n=dueCards().length,done=pracDone().includes(dayN());
@@ -1452,7 +1462,7 @@ async function flashMic(b,p,flip){const res=$('#fRes');
    let heard='';try{heard=await transcribe(blob)}catch(e){}
    const sc=heard?compare(p.en.replace(/\.\.\.|…/g,''),heard).p:0;flip();
    res.innerHTML=heard?`<span class="fheard">You said: “${esc(heard)}”</span><b>${sc>=85?'Spot on! ✓':sc>=55?'Almost – listen and try once more.':'Not quite – listen, then try again.'}</b>`:'Couldn\'t catch that – try again.';
-   if(sc>=85){try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}}else speak(p.en)}catch(err){res.textContent=err&&err.name==='NotAllowedError'?'Microphone blocked – allow it in the phone settings.':'Hiccup – try again.';flip()}
+   if(sc>=85){chime();okBurst($('#fCard'));try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}}else speak(p.en)}catch(err){res.textContent=err&&err.name==='NotAllowedError'?'Microphone blocked – allow it in the phone settings.':'Hiccup – try again.';flip()}
   return reset()}
  try{Voice.stop();fRec=b;document.querySelectorAll('#flash .fmic').forEach(x=>{x.classList.add('rec');x.innerHTML='<span class="recdot"></span> Speak now – tap when done'});Rec.keepOn=true;Rec.peak=0;Rec.loud=0;await Rec.start(l=>{if(l>Rec.peak)Rec.peak=l});Rec.t0=Date.now()}
  catch(err){fRec=null;reset();flip();res.textContent='Microphone blocked – allow it in the phone settings.'}
@@ -1461,7 +1471,7 @@ async function flashMic(b,p,flip){const res=$('#fRes');
 function flashStart(more){const q=more?deck().filter(p=>!p.c.star).sort(()=>Math.random()-.5).slice(0,5):dueCards();if(!q.length)return;let i=0,again=new Set();const total=q.length;
  const d=document.createElement('div');d.id='flash';d.setAttribute('role','dialog');document.body.append(d);document.body.classList.add('flashing');
  const close=()=>{if(fRec){fRec=null;Rec.stop().catch(()=>{})}setTimeout(()=>Rec.release(),300);d.classList.add('out');setTimeout(()=>{d.remove();document.body.classList.remove('flashing')},250);renderMine()};
- const show=()=>{const p=q[i];if(!p)return finish();const front=p.said?`<small class="lab">You said</small><p class="fsaid">${esc(p.said)}</p><small class="lab">How do you say it better?</small>`:`<small class="lab">How do you say it in English?</small><p class="fsaid de">${esc(p.de||'…')}</p>`;
+ const show=()=>{const p=q[i];if(!p)return finish();const front=(p.tag?`<span class="ftag">Your focus · ${esc(p.tag)}</span>`:'')+(p.said?`<small class="lab">You said</small><p class="fsaid">${esc(p.said)}</p><small class="lab">How do you say it better?</small>`:`<small class="lab">How do you say it in English?</small><p class="fsaid de">${esc(p.de||'…')}</p>`);
   d.innerHTML=`<div class="fin"><div class="ftop"><button class="link" id="fX" aria-label="Close">✕</button><span class="fdots">${q.map((_,k)=>`<i class="${k<i?'on':k===i?'cur':''}"></i>`).join('')}</span><span></span></div>
   <div class="fcard" id="fCard"><div class="fface ffront">${front}<span class="fhint">Think it – or say it – then tap to flip</span><button class="fmic" data-m="1">${IC.mic} Say it</button></div>
   <div class="fface fback"><small class="lab">Better</small><p class="fen">${esc(p.en)}</p>${p.de&&p.said?`<p class="fde">${esc(p.de)}</p>`:''}<p class="fres" id="fRes"></p><div class="frow"><button class="ib fsay" aria-label="Listen">${IC.spk}</button><button class="fmic onb" data-m="1">${IC.mic} Say it</button></div></div></div>
@@ -1472,13 +1482,15 @@ function flashStart(more){const q=more?deck().filter(p=>!p.c.star).sort(()=>Math
   $('#fOk').onclick=()=>grade(p,true);$('#fAgain').onclick=()=>grade(p,false)};
  const grade=(p,ok)=>{if(fRec){fRec=null;Rec.stop().catch(()=>{})}const C=st.cards=st.cards||{},c=C[p.en]=Object.assign({lv:0,due:0},C[p.en]);c.last=Date.now();
   if(ok){if(!again.has(p.en))c.lv=Math.min(3,(c.lv||0)+1);c.due=dayN()+IVL[Math.max(0,c.lv-1)]}else{c.lv=Math.max(0,(c.lv||0)-1);c.due=dayN()+1;if(!again.has(p.en)){again.add(p.en);q.push(p)}}
-  save();i++;show()};
+  save();if(ok){chime();okBurst($('#fCard'));try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}setTimeout(()=>{i++;show()},650)}else{i++;show()}};
  const finish=()=>{const w=wkData(weekKey());w.prac=w.prac||[];const first=!w.prac.includes(dayN());if(first)w.prac.push(dayN());save();
   d.innerHTML=`<div class="fin fend"><div class="fcookie">${COOKIE}</div><h2 class="ob-h">Warm-up done!</h2><p class="ob-p">${first?'You earned a cookie for your coffee.':'Extra practice – nice.'} Try one of these phrases in your next talk – Jimmy will notice.</p><button class="pri big" id="fDone">Back to my phrases</button></div>`;
-  $('#fDone').onclick=close;try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}renderStats()};
+  $('#fDone').onclick=close;chime(true);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}renderStats()};
  show()}
 function renderTonight(){const t=targets();$('#tonight').innerHTML=t.length?`<div class="card tcard"><span class="badge">Jimmy listens for</span><p class="hint" style="margin:4px 0 6px">Slip one into your next talk – it becomes a star ⭐</p>${t.map((p,i)=>phRow(p[0],p[1],'t'+i)).join('')}</div>`:''}
 function renderMine(){renderWarm();renderTonight();const C=st.cards||{};
+ {const F=prof().focus.filter(f=>!f.done),D=prof().focus.filter(f=>f.done);let fe=$('#focusBox');if(!fe){fe=document.createElement('div');fe.id='focusBox';$('#warm').after(fe)}
+  fe.innerHTML=F.length||D.length?`<div class="card focwrap"><h3>Jimmy is working with you on</h3>${F.map(f=>`<div class="foc"><span class="fi no">•</span><div><b>${esc(f.k)}</b>${f.better?`<span class="hint">“${esc(f.better)}”</span>`:''}</div><span class="fdots2">${[0,1,2].map(k=>`<i class="${k<(f.hit||0)?'on':''}"></i>`).join('')}</span></div>`).join('')}${D.length?`<p class="hint" style="margin:8px 0 0">Mastered: ${D.map(f=>esc(f.k)+' ⭐').join(' · ')}</p>`:''}<p class="hint" style="margin:8px 0 0">Get it right 3 times in a talk – and it's mastered.</p></div>`:''}
  $('#mine').innerHTML=st.saved.length?`<div class="card"><h3>Your collection</h3>${st.saved.slice(0,40).map((p,i)=>{const c=C[p.en]||{};return phRow(p.en,p.de,'m'+i).replace('<div class="en">',`<div class="lvl" aria-label="Level">${c.star?'<b class="star">⭐</b>':[0,1,2].map(k=>`<i class="${k<(c.lv||0)?'on':''}"></i>`).join('')}</div><div class="en">`)}).join('')}</div>`:'';
  $('#phr').hidden=st.saved.length>=3;tabBadge()}
 const ACCENT=[
@@ -1645,7 +1657,7 @@ function renderStats(){
  $('#meTxt').textContent=(w>=WEEK_GOAL?`Weekly goal reached – ${w} coffees this week.`:w?`${w} of ${WEEK_GOAL} coffees this week.`:`A new week – ${WEEK_GOAL} coffees are the goal.`)+(ws.n?` ${ws.n} ${ws.n===1?'week':'weeks'} in a row.`:'')+(ws.pause?' You have a free pause week saved.':'');
  recapCard();wkCardRender(w);
 }
-const BUILD='183';
+const BUILD='184';
 /* home-screen apps are only resumed, never reloaded: look for a newer version and offer it */
 let updShown=false;
 async function checkUpdate(){if(updShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
