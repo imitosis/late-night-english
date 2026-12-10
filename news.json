@@ -1,137 +1,166 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "items": [
   {
-   "title": "Parliament debates winter relief",
-   "gist": "Austria’s parliament is taking up a broad package of tax changes. The debate also touches on bills about gambling, military service and safety at universities.",
-   "summary": "Austria’s National Council is meeting on Wednesday, 9 December. Its agenda includes a package of 24 tax-law changes. Lawmakers are also due to discuss gambling rules and reforms to military and civilian service. Another proposal would set rules to address gender-based violence at universities. The far-right FPÖ has called for relief with heating, electricity and fuel costs. The session is scheduled to be broadcast online.",
+   "title": "Austria Extends Military Service",
+   "gist": "Austria is changing the length and structure of military service. The plan also links future civilian-service extensions to recruitment numbers.",
+   "summary": "Austria’s National Council has approved a reform of military and civilian service. Military service will include three additional months of training or reserve duties after the current six-month basic service. Monthly pay for conscripts is set to rise to at least €1,000. Civilian service will stay at nine months for now, but could rise to eleven months from 2029 if too few people begin military service. The FPÖ criticised the civilian-service plan, while government representatives said the changes are a compromise and could help meet future staffing needs.",
    "words": [
     {
-     "en": "tax package",
-     "de": "Steuerpaket"
+     "en": "conscription",
+     "de": "Wehrpflicht"
     },
     {
-     "en": "military service",
-     "de": "Wehrdienst"
+     "en": "reserve duties",
+     "de": "Milizübungen"
     },
     {
-     "en": "bill",
-     "de": "Gesetzentwurf"
+     "en": "compromise",
+     "de": "Kompromiss"
     }
    ],
    "shows": [],
    "category": "politics",
-   "wiki": "Austrian Parliament Building",
+   "wiki": "National Council of Austria",
    "source": {
-    "name": "Austrian Parliament",
-    "url": "https://www.parlament.gv.at/aktuelles/pk/jahr_2026/pk1199"
+    "name": "ORF",
+    "url": "https://orf.at/stories/3450513/"
    },
-   "host_open": "A long list of bills makes for a busy day in Vienna. Which part of the agenda interests you most?",
-   "img": "news_img/20261209-0.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "Austria records fewer workers",
-   "gist": "New figures show a year-on-year fall in employment in the third quarter. The change was shaped by fewer full-time workers and more people working part-time.",
-   "summary": "Statistics Austria reported 4,502,200 people in work from July to September 2026. That was 37,000 fewer than in the same quarter a year earlier. The figures come from the country’s labour force survey. Full-time employment fell, while part-time employment rose. The numbers describe a change in the type of work as well as the overall total. They provide a snapshot of the Austrian labour market, not a forecast.",
-   "words": [
-    {
-     "en": "employment",
-     "de": "Beschäftigung"
-    },
-    {
-     "en": "part-time",
-     "de": "Teilzeit"
-    },
-    {
-     "en": "labour force survey",
-     "de": "Arbeitskräfteerhebung"
-    }
-   ],
-   "shows": [],
-   "category": "economy",
-   "wiki": "Austria",
-   "source": {
-    "name": "Statistics Austria",
-    "url": "https://www.statistik.at/fileadmin/announcement/2026/12/20261203Arbeitsmarkt2026Q3.pdf"
-   },
-   "host_open": "More people are working part-time, while the total number in work has fallen. Did that surprise you?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Austria plans new doctor contracts",
-   "gist": "A health-care reform plan would offer some private doctors contracts with public insurers. Supporters say this could bring more care into the insurance system; critics question the broader plans.",
-   "summary": "Austria’s federal, state and local leaders have agreed on a health-care reform plan. Private doctors whose work is considered important to patient care would be offered special contracts with public health insurers. The contracts are planned for 2027. The aim is to connect more existing medical services with the public insurance system. The plan also includes funding for new health clinics from 2028 to 2031. The announced agreement is a reform plan, not evidence that every detail is already in force.",
-   "words": [
-    {
-     "en": "health insurer",
-     "de": "Krankenversicherungsträger"
-    },
-    {
-     "en": "private doctor",
-     "de": "Wahlarzt/Wahlärztin"
-    },
-    {
-     "en": "health clinic",
-     "de": "Gesundheitszentrum"
-    }
-   ],
-   "shows": [],
-   "category": "politics",
-   "wiki": "Healthcare in Austria",
-   "source": {
-    "name": "Der Standard",
-    "url": "https://www.derstandard.at/story/3000000352829/wahlaerzten-wird-sonder-kassenvertrag-angeboten-kritik-an-gesundheitsplaenen"
-   },
-   "host_open": "Austria is trying to connect more private doctors with public insurance. How does that look from your point of view?",
-   "img": "news_img/20261209-2.jpg",
+   "host_open": "Austria is giving national service a longer timetable. How does that look from your perspective?",
+   "img": "news_img/20261210-0.jpg",
    "img_from": "article"
   },
   {
-   "title": "Zelensky seeks support in Finland",
-   "gist": "Ukraine’s president visited Helsinki as his country faces continued Russian attacks. He urged the United States to put more pressure on Moscow.",
-   "summary": "Ukrainian President Volodymyr Zelensky visited Finland this week. He called on the United States to increase pressure on Russia. His appeal came as Russia’s full-scale invasion of Ukraine neared its fifth anniversary. Zelensky said some leaders’ focus on dialogue had helped Russia regain diplomatic standing. The visit also highlighted Finland’s role as a European partner for Ukraine. Russia has not publicly accepted Zelensky’s account of the diplomatic shift.",
+   "title": "Austria Protects Care Bonus",
+   "gist": "A care-worker bonus is set to receive a firmer legal basis. The change aims to make payments more reliable across Austria’s regions.",
+   "summary": "Austria’s Council of Ministers has approved a plan to secure the care bonus in law. The bonus is set at €2,460 a year. About 180,000 workers in care and support services could benefit. The government says the change should stop regional authorities from using the money for other purposes. The bonus began during the Covid pandemic, and previous uncertainty over payments prompted criticism from care workers.",
    "words": [
     {
-     "en": "put pressure on",
-     "de": "Druck ausüben auf"
+     "en": "care worker",
+     "de": "Pflegekraft"
     },
     {
-     "en": "invasion",
-     "de": "Invasion"
+     "en": "legal basis",
+     "de": "gesetzliche Grundlage"
     },
     {
-     "en": "diplomatic standing",
-     "de": "diplomatisches Ansehen"
+     "en": "reliable",
+     "de": "verlässlich"
+    }
+   ],
+   "shows": [],
+   "category": "politics",
+   "wiki": "",
+   "source": {
+    "name": "ORF",
+    "url": "https://orf.at/stories/3450522/"
+   },
+   "host_open": "A pandemic-era bonus may become a more permanent part of care work. How important is that security?",
+   "img": "news_img/20261210-1.jpg",
+   "img_from": "article"
+  },
+  {
+   "title": "Vienna Church Emerges From Scaffolding",
+   "gist": "After more than two decades of restoration, Vienna’s Karlskirche can again be seen without scaffolding. The final work focused on one of its famous columns.",
+   "summary": "Restoration work on Vienna’s Karlskirche has reached its final stage. Workers have completed repairs to the church’s second triumphal column, and the scaffolding has been removed. The columns are about 47 metres tall and carry carved scenes linked to Saint Charles Borromeo. Each column’s restoration cost about two million euros, with visitor income covering much of the work. The church association says the eastern column was in worse condition than expected; new night lighting is still awaited.",
+   "words": [
+    {
+     "en": "restoration",
+     "de": "Restaurierung"
+    },
+    {
+     "en": "scaffolding",
+     "de": "Gerüst"
+    },
+    {
+     "en": "column",
+     "de": "Säule"
+    }
+   ],
+   "shows": [],
+   "category": "fun",
+   "wiki": "Karlskirche",
+   "source": {
+    "name": "ORF Wien",
+    "url": "https://wien.orf.at/stories/3382903/"
+   },
+   "host_open": "The last scaffolding has come down after twenty years of work. Did you ever see the church during the repairs?",
+   "img": "news_img/20261210-2.jpg",
+   "img_from": "article"
+  },
+  {
+   "title": "Russian Strike Kills Three in Vinnytsia",
+   "gist": "A Russian attack hit a central Ukrainian city far from the front line. Local authorities reported deaths and injuries as attacks continued in several regions.",
+   "summary": "A Russian strike on Vinnytsia killed three people and wounded 13, according to Ukrainian authorities. Kyiv said drones also struck targets in 11 regions overnight and into the morning. The attacks came as Russia intensified strikes during the winter. Russian officials have described their military operations as part of the war against Ukraine. The reported casualties underline the continuing danger to civilians away from the front line.",
+   "words": [
+    {
+     "en": "strike",
+     "de": "Angriff"
+    },
+    {
+     "en": "wounded",
+     "de": "verletzt"
+    },
+    {
+     "en": "front line",
+     "de": "Frontlinie"
     }
    ],
    "shows": [],
    "category": "world",
-   "wiki": "Helsinki",
+   "wiki": "Vinnytsia",
    "source": {
     "name": "Associated Press",
-    "url": "https://apnews.com/article/62b1e79b0b03b0775d2ca2f34086e1d1"
+    "url": "https://apnews.com/article/693b65b84ecc5608107fc0de20ac6197"
    },
-   "host_open": "The war remains central to Ukraine’s talks with its partners. How do you feel about the latest appeal for more pressure on Russia?",
-   "img": "news_img/20261209-3.jpg",
+   "host_open": "Reports from Vinnytsia describe another deadly strike. How are you feeling about the news from Ukraine?",
+   "img": "news_img/20261210-3.jpg",
    "img_from": "wikipedia"
   },
   {
-   "title": "UN calls for protection of hospitals",
-   "gist": "The United Nations adopted a resolution demanding an end to attacks on hospitals in conflict zones. The United States and Russia abstained rather than voting for or against it.",
-   "summary": "The UN Security Council adopted a resolution calling for attacks on hospitals during conflicts to stop. The measure was initiated by Denmark. It points to attacks on health care in places including Gaza and Ukraine. The World Health Organization has verified more than 3,000 attacks on health care in Ukraine since Russia’s full-scale invasion began. The United States and Russia abstained in the vote. The resolution reflects international concern, but the vote itself does not end attacks on the ground.",
+   "title": "Israeli Lawmakers Face Government Vote",
+   "gist": "Israel’s parliament is due to vote on a proposed minority government. The campaign has exposed sharp disagreement over its possible Arab-party support.",
+   "summary": "Israeli lawmakers are due to vote on a minority government proposed by Gadi Eisenkot. Benjamin Netanyahu urged supporters to oppose the plan and called it a government of surrender. Eisenkot accused Netanyahu of deepening divisions and spreading false claims. The proposed government is expected to rely on support from one party representing Israel’s Arab minority and the abstention of another. The vote could change Israel’s leadership, but the outcome was not yet confirmed in the report.",
    "words": [
     {
-     "en": "abstain",
-     "de": "sich enthalten"
+     "en": "minority government",
+     "de": "Minderheitsregierung"
     },
+    {
+     "en": "abstention",
+     "de": "Enthaltung"
+    },
+    {
+     "en": "to deepen divisions",
+     "de": "Spaltungen vertiefen"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "Knesset",
+   "source": {
+    "name": "ORF",
+    "url": "https://orf.at/"
+   },
+   "host_open": "Israel faces a consequential parliamentary vote amid strong political divisions. How does this look from Austria?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "UN Warns About Attacks on Hospitals",
+   "gist": "The United Nations has called for a halt to attacks on health facilities in conflict zones. The United States and Russia abstained from the vote.",
+   "summary": "The UN Security Council adopted a resolution condemning attacks on hospitals during conflicts. The United States and Russia abstained rather than voting in favour or against. The resolution followed concerns raised by countries about attacks on health care in places including Gaza and Ukraine. The World Health Organization has verified thousands of attacks on health care in Ukraine since Russia’s full-scale invasion. The resolution calls for stronger protection of medical facilities, but it does not itself end the fighting.",
+   "words": [
     {
      "en": "resolution",
      "de": "Resolution"
     },
     {
-     "en": "health-care facility",
+     "en": "to abstain",
+     "de": "sich enthalten"
+    },
+    {
+     "en": "health facility",
      "de": "Gesundheitseinrichtung"
     }
    ],
@@ -142,156 +171,125 @@
     "name": "Associated Press",
     "url": "https://apnews.com/article/4fdc3eea5783c521bd41319cbd441aab"
    },
-   "host_open": "Hospitals should be places of care, even in war. What did you make of the UN vote?",
+   "host_open": "The UN has renewed its call to protect hospitals in war zones. What do you think is most important in this appeal?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Aid groups warn over Gaza water",
-   "gist": "Doctors Without Borders says Gaza’s water and sanitation systems are in severe distress. The group says restrictions and damage are making access to clean water harder.",
-   "summary": "Doctors Without Borders has warned that water and sanitation systems in Gaza are close to collapse. The organisation says damage from the war has affected both above-ground facilities and underground networks. It also says Israeli restrictions on construction materials limit repairs. Israel says some materials could be used by Hamas for military purposes. Aid groups warn that poor access to clean water raises serious health risks. The report comes amid continuing disputes over conditions and access in Gaza.",
+   "title": "EU Digital Euro Framework Agreed",
+   "gist": "EU negotiators have reached a preliminary agreement on rules for a digital euro. The European Central Bank is aiming for a launch later this decade.",
+   "summary": "EU member states and the European Parliament have agreed on a preliminary legal framework for a digital euro. The agreement is a step towards allowing the new form of payment to be introduced. The European Central Bank is aiming for a launch in 2029, with a pilot expected in 2027. The digital euro would be an electronic option alongside cash, held in a digital wallet. EU officials say it could support a more independent European payments system.",
    "words": [
     {
-     "en": "sanitation",
-     "de": "Sanitärversorgung"
+     "en": "legal framework",
+     "de": "Rechtsrahmen"
     },
     {
-     "en": "restriction",
-     "de": "Beschränkung"
+     "en": "digital wallet",
+     "de": "digitale Geldbörse"
     },
     {
-     "en": "clean water",
-     "de": "sauberes Trinkwasser"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Gaza Strip",
-   "source": {
-    "name": "Gulf Times",
-    "url": "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/09/main-20261209-1-1796767607.pdf"
-   },
-   "host_open": "Clean water is a basic need, but access in Gaza remains difficult. What concerns you most about this report?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "EU discusses Ireland’s priorities",
-   "gist": "European lawmakers are discussing the priorities of Ireland’s EU Council presidency. Enlargement and climate policy are among the issues on the agenda.",
-   "summary": "Members of Austria’s parliament are due to discuss Ireland’s priorities for its EU Council presidency. The agenda includes EU enlargement and relations with neighbouring countries. Climate policy is also listed as a major issue. A safer digital single market is another topic for discussion. The presidency gives Ireland a role in organising and chairing meetings of EU ministers. The debate is about the priorities presented to lawmakers, not a final agreement on each policy.",
-   "words": [
-    {
-     "en": "presidency",
-     "de": "Ratsvorsitz"
-    },
-    {
-     "en": "enlargement",
-     "de": "Erweiterung"
-    },
-    {
-     "en": "single market",
-     "de": "Binnenmarkt"
+     "en": "alongside",
+     "de": "neben"
     }
    ],
    "shows": [],
    "category": "europe",
-   "wiki": "Council of the European Union",
+   "wiki": "European Central Bank",
    "source": {
-    "name": "Austrian Parliament",
-    "url": "https://www.parlament.gv.at/aktuelles/pk/jahr_2026/pk1199"
+    "name": "ORF",
+    "url": "https://orf.at/stories/3450591/"
    },
-   "host_open": "The EU agenda spans climate, enlargement and digital rules. Which of those issues feels most urgent to you?",
+   "host_open": "Europe is planning another way to pay, this time on a phone. Would you feel comfortable using a digital euro?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "AOC enters Senate race",
-   "gist": "Alexandria Ocasio-Cortez’s Senate campaign is reshaping early discussion of the next US presidential contest. The announcement also gives late-night hosts fresh political material.",
-   "summary": "Democratic Representative Alexandria Ocasio-Cortez has entered a race for the US Senate. Her decision changes the field of potential candidates being discussed for the 2028 presidential election. The announcement has drawn attention from both supporters and critics. The Associated Press reports that her Senate bid creates a gap in the early presidential field. A Senate campaign and a presidential campaign are separate contests. Seth Meyers’ recent segment included the announcement among its political topics.",
+   "title": "EU Delays Decision on Petrol Cars",
+   "gist": "EU countries have postponed talks on whether new combustion-engine cars can be sold after 2035. Disagreement remains over exemptions and European-made parts.",
+   "summary": "EU countries have delayed a decision on changing the rules for new cars after 2035. Current rules aim to reduce average emissions from new cars to zero by that year. The European Commission has proposed easing the rules, and many member states support some changes. Governments disagree about details, including cars using sustainable fuels and requirements for European-made parts in subsidised electric cars. The talks are expected to continue next week, with countries hoping to agree before Christmas.",
    "words": [
     {
-     "en": "Senate race",
-     "de": "Senatswahlkampf"
+     "en": "combustion engine",
+     "de": "Verbrennungsmotor"
     },
     {
-     "en": "bid",
-     "de": "Kandidatur"
+     "en": "emissions",
+     "de": "Emissionen"
     },
     {
-     "en": "presidential contest",
-     "de": "Präsidentschaftswahlkampf"
+     "en": "subsidy",
+     "de": "Förderung"
     }
    ],
-   "shows": [
-    "Seth Meyers"
-   ],
-   "category": "politics",
-   "wiki": "United States Capitol",
+   "shows": [],
+   "category": "europe",
+   "wiki": "European Union",
    "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/c8614fe35c78ba7f54b6bd28c1cd306c"
+    "name": "ORF",
+    "url": "https://orf.at/"
    },
-   "host_open": "A Senate race is already stirring talk about the next presidential contest. Did that surprise you?",
-   "img": "news_img/20261209-7.jpg",
-   "img_from": "wikipedia"
+   "host_open": "The 2035 car rules are still being negotiated. How does the debate look from Austria?",
+   "img": "",
+   "img_from": ""
   },
   {
-   "title": "US indicts executive in chip case",
-   "gist": "US prosecutors say a Chinese electronics executive helped divert servers with advanced Nvidia chips to China. The indictment raises fresh questions about export controls and enforcement.",
-   "summary": "The US Justice Department has charged a Chinese electronics executive in a case involving Nvidia chips. Prosecutors allege that the executive and others arranged to send servers containing advanced chips to China. The servers were linked to Singapore-based company Megaspeed. The allegations are set out in an indictment and have not been proven in court. The case matters because the United States restricts exports of some advanced chips to China. It adds to scrutiny of how those rules are enforced.",
+   "title": "Belgium Blocks Google Data Centre Plan",
+   "gist": "Authorities in Wallonia have rejected an expanded permit for a planned Google data centre. Energy use and construction approvals are central to the dispute.",
+   "summary": "Authorities in Belgium’s Wallonia region have rejected an expanded building permit for a Google data centre in Ecaussinnes. The company had first received approval for a smaller project, then sought permission for a much larger facility. The expanded plan would use more than twice the originally proposed energy. Google said it would follow Belgian rules and continue discussions with local and regional authorities. The decision adds to scrutiny of the energy and environmental impact of large data centres.",
    "words": [
     {
-     "en": "indictment",
-     "de": "Anklageschrift"
+     "en": "building permit",
+     "de": "Baugenehmigung"
     },
     {
-     "en": "divert",
-     "de": "umleiten"
+     "en": "energy use",
+     "de": "Energieverbrauch"
     },
     {
-     "en": "export control",
-     "de": "Ausfuhrkontrolle"
+     "en": "scrutiny",
+     "de": "Prüfung"
     }
    ],
    "shows": [],
    "category": "tech",
-   "wiki": "Nvidia",
+   "wiki": "Google",
    "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/67fe564c3127ff479cc61f6b170ee8e5"
+    "name": "ORF",
+    "url": "https://orf.at/stories/3450566/"
    },
-   "host_open": "A chip-smuggling allegation now reaches a courtroom. How important do you think export controls are?",
-   "img": "news_img/20261209-8.jpg",
+   "host_open": "A data centre plan has run into a local energy and permit dispute. Did that surprise you?",
+   "img": "news_img/20261210-8.jpg",
    "img_from": "wikipedia"
   },
   {
-   "title": "Leipzig earns draw at Old Trafford",
-   "gist": "RB Leipzig came from behind to draw with Manchester United in the Champions League. A late goal kept the German side level on the night.",
-   "summary": "Manchester United and RB Leipzig drew 1–1 in their Champions League match on 8 December. Mason Mount scored for Manchester United. Ridle Baku scored Leipzig’s equaliser. The match took place at Old Trafford in Manchester. Both sides had chances late in the game, but neither found a winner. The draw gives each team a point in the league phase.",
+   "title": "Diana’s Dress Sets Auction Record",
+   "gist": "Princess Diana’s famous black dress sold for $5.8 million at auction in New York. It was the second time the garment had gone under the hammer.",
+   "summary": "A black dress worn by Princess Diana sold for $5.8 million at an auction in New York. Diana wore it in 1994 after Prince Charles publicly acknowledged an affair. The buyer was not named by Sotheby’s. A Scottish couple bought the dress at an earlier auction in 1997 for about £40,000. The record sale highlights the continued public interest in Diana’s clothes and legacy.",
    "words": [
     {
-     "en": "equaliser",
-     "de": "Ausgleichstreffer"
+     "en": "auction",
+     "de": "Auktion"
     },
     {
-     "en": "stoppage time",
-     "de": "Nachspielzeit"
+     "en": "garment",
+     "de": "Kleidungsstück"
     },
     {
-     "en": "league phase",
-     "de": "Ligaphase"
+     "en": "legacy",
+     "de": "Vermächtnis"
     }
    ],
    "shows": [],
    "category": "fun",
-   "wiki": "Old Trafford",
+   "wiki": "Sotheby's",
    "source": {
-    "name": "Bundesliga",
-    "url": "https://www.bundesliga.com/en/bundesliga/news/manchester-united-fc-rb-leipzig-match-report-highlights-matchday-6-40340"
+    "name": "ORF",
+    "url": "https://orf.at/stories/3450570/"
    },
-   "host_open": "Leipzig found a way back at Old Trafford. Were you pleased with that result?",
-   "img": "news_img/20261209-9.jpg",
-   "img_from": "article"
+   "host_open": "A famous black dress has just fetched millions at auction. Did that price surprise you?",
+   "img": "news_img/20261210-9.jpg",
+   "img_from": "wikipedia"
   }
  ]
 }
