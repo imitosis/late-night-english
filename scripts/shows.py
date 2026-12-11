@@ -11,6 +11,7 @@ SHOWS = [
     ("The Tonight Show", "Jimmy Fallon", "FallonTonight", "UC8-Th83bH_thdKZDJCrn88g", ["monologue"]),
     ("Late Night", "Seth Meyers", "LateNightSeth", "UCVTyTA7-g9nopHeHbeuvpRA", ["a closer look", "monologue"]),
 ]
+NEWS_WORDS = r"\b(trump|musk|putin|xi|biden|vance|congress|president|white house|maga|election|senate|government|shutdown|epstein|the fed|tariffs?|gop|democrats?|republicans?|supreme court|pentagon|hegseth|rfk|ice|aoc|newsom|mamdani|elon|zelensky|ukraine|israel|gaza|china)\b"
 UA = {"User-Agent": "Mozilla/5.0 (late-night-english bot)", "Accept-Language": "en-US,en;q=0.8"}
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
 
@@ -57,14 +58,27 @@ for name, host, handle, cid, marks in SHOWS:
     def score(t):
         t = re.sub(r"\s*\|\s*(The Tonight Show|Late Night|Jimmy Kimmel Live)[^|]*$", "", t)  # the channel's own suffix
         lo = t.lower()
-        sc = 3 * len(re.findall(r"\b(trump|musk|putin|xi|biden|vance|congress|president|white house|maga|election|senate|government|shutdown)\b", lo))
+        sc = 3 * len(re.findall(NEWS_WORDS, lo))
         sc += min(3, t.count(","))
         if re.match(r"^[A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+)* (?:on|talks|reveals|thought|dives|helps|explains|shares|recalls|and)\b", t): sc -= 6  # guest interview
-        if "|" in t or " – " in t or "catchphrase" in lo: sc -= 6  # music, games
+        if "|" in t or " – " in t or "catchphrase" in lo or "/" in t or "performs" in lo: sc -= 6  # music, games
         return sc
-    if not marked:
-        ranked = sorted(entries[:10], key=lambda e: -score(e.findtext("a:title", "", NS) or ""))
-        marked = [e for e in ranked if score(e.findtext("a:title", "", NS) or "") > 2][:1]
+    # Not every monologue says "monologue" in its title. Take news-style titles too,
+    # then always prefer the NEWEST one (last night), not the one with the most keywords.
+    def newsy(t):
+        lo = t.lower()
+        return bool(re.search(NEWS_WORDS, lo)) and score(t) > 2
+    cand = [e for e in entries if e in marked or newsy(e.findtext("a:title", "", NS) or "")]
+    cand.sort(key=lambda e: e.findtext("a:published", "", NS), reverse=True)
+    now = datetime.datetime.now(datetime.timezone.utc)
+    def age_h(e):
+        try:
+            return (now - datetime.datetime.fromisoformat(e.findtext("a:published", "", NS))).total_seconds() / 3600
+        except Exception:
+            return 999
+    fresh_marked = [e for e in cand if e in marked and age_h(e) < 36]  # a real monologue from last night wins
+    fresh = [e for e in cand if age_h(e) < 96]
+    marked = (fresh_marked or fresh or cand)[:2]
     for en in marked:
         title = (en.findtext("a:title", "", NS) or "").strip()
         vid = en.findtext("yt:videoId", "", NS)
