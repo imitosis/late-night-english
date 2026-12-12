@@ -1,225 +1,225 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "items": [
   {
-   "title": "Austria Extends Military Service",
-   "gist": "Austria is changing the length of compulsory military service. The government says the reform should make the armed forces stronger and service more attractive.",
-   "summary": "Austria’s parliament has approved a major reform of compulsory military service. Basic service will increase from six to nine months. The reform was passed amid concern about security in Europe. The government says the changes will improve military readiness. Supporters also want service to be more attractive to young people. The reform is the biggest change to conscription in about two decades.",
+   "title": "Austria Debates Welfare Reform",
+   "gist": "A new national welfare law has sparked a dispute with Tyrol. The argument centres on benefits and who should pay for them.",
+   "summary": "Austria’s parliament approved a welfare reform with votes from the governing parties. Tyrol’s governor, Anton Mattle, criticised the changes. He says they could weaken protections already in place in Tyrol. Mattle also says the national government should pay any extra costs. The federal government says the reform does not raise benefits for people with subsidiary protection. It says the changes will also save Tyrol several million euros.",
    "words": [
     {
-     "en": "compulsory service",
-     "de": "Wehrpflicht"
+     "en": "welfare reform",
+     "de": "Sozialhilfereform"
     },
     {
-     "en": "military readiness",
-     "de": "militärische Einsatzbereitschaft"
+     "en": "extra costs",
+     "de": "Mehrkosten"
     },
     {
-     "en": "reform",
-     "de": "Reform"
+     "en": "subsidiary protection",
+     "de": "subsidiärer Schutz"
+    }
+   ],
+   "shows": [],
+   "category": "politics",
+   "wiki": "Tyrol",
+   "source": {
+    "name": "ORF Tirol",
+    "url": "https://tirol.orf.at/stories/3383355/"
+   },
+   "host_open": "Welfare rules have turned into a tug-of-war between Vienna and Tyrol. How does that look from Austria?",
+   "img": "news_img/20261212-0.jpg",
+   "img_from": "article"
+  },
+  {
+   "title": "Parliament Elects Army Commission Chairs",
+   "gist": "Austria’s parliament has chosen a new co-chair for its army complaints commission. The vote also included new rules against doping.",
+   "summary": "Austria’s National Council elected FPÖ lawmaker Hubert Fuchs as a co-chair of the Army Commission. He replaces Reinhard Bösch, who held the role before. The other two chairs, Friedrich Ofenauer and Robert Laimer, were re-elected. The commission examines complaints from soldiers and people doing military service. Its members serve for six years. The election was unanimous, and parliament also unanimously approved new anti-doping rules based on international standards.",
+   "words": [
+    {
+     "en": "co-chair",
+     "de": "Kovorsitzender"
+    },
+    {
+     "en": "complaint",
+     "de": "Beschwerde"
+    },
+    {
+     "en": "military service",
+     "de": "Präsenzdienst"
     }
    ],
    "shows": [],
    "category": "politics",
    "wiki": "Austrian Armed Forces",
    "source": {
-    "name": "Euronews",
-    "url": "https://www.euronews.com/programs/europe-news"
-   },
-   "host_open": "Austria is asking conscripts to give more time to national service. How does that look from Austria?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Austria Revises Social Assistance",
-   "gist": "Austria’s parliament has approved changes to social assistance. The debate centres on support, work duties and integration requirements.",
-   "summary": "Austria’s National Council approved a reform of social assistance on 10 December. The changes include new integration duties for recipients. Supporters say the rules should link assistance more closely to participation and work. Critics have questioned whether some reductions could leave families without enough money. The reform also changes how support is handled for larger families. The full effects will depend on how the rules are put into practice.",
-   "words": [
-    {
-     "en": "social assistance",
-     "de": "Sozialhilfe"
-    },
-    {
-     "en": "recipient",
-     "de": "Bezieher / Bezieherin"
-    },
-    {
-     "en": "integration duty",
-     "de": "Integrationspflicht"
-    }
-   ],
-   "shows": [],
-   "category": "politics",
-   "wiki": "National Council (Austria)",
-   "source": {
     "name": "ORF",
-    "url": "https://orf.at/"
+    "url": "https://orf.at/stories/3450802/"
    },
-   "host_open": "A new welfare rulebook is never just paperwork. What concerns you most about this reform?",
+   "host_open": "A unanimous vote is a rare moment of parliamentary harmony. Did that surprise you?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Linz–Frankfurt Flights Get Subsidy",
-   "gist": "A subsidised airline will keep the Linz–Frankfurt route operating after Austrian Airlines stopped flying it. The deal raises questions about regional connections and public spending.",
-   "summary": "Austrian Airlines stopped flying between Linz and Frankfurt for business reasons. Upper Austria is now supporting the route with public money. A Danish airline is to receive millions of euros for operating the service. The route connects the region with a major international airport. Supporters say it matters for business and travel. Critics may ask whether public funds should support a route that a private airline left.",
+   "title": "New FACC Plant Promises 300 Jobs",
+   "gist": "An aviation supplier is planning a new factory in Upper Austria. The project is expected to create hundreds of jobs.",
+   "summary": "A new factory for aviation supplier FACC is planned in Upper Austria. ORF reports that the project is expected to create 300 jobs. FACC makes components for aircraft. The investment could bring more industrial work to the region. The company’s plans matter to local workers and suppliers. Further details about the site and timing are available in the regional report.",
    "words": [
     {
-     "en": "subsidy",
-     "de": "Subvention"
+     "en": "aviation supplier",
+     "de": "Luftfahrtzulieferer"
     },
     {
-     "en": "route",
-     "de": "Flugverbindung"
+     "en": "factory",
+     "de": "Werk"
     },
     {
-     "en": "operate a service",
-     "de": "eine Verbindung betreiben"
+     "en": "job creation",
+     "de": "Schaffung von Arbeitsplätzen"
     }
    ],
    "shows": [],
    "category": "economy",
-   "wiki": "Linz Airport",
+   "wiki": "FACC",
    "source": {
-    "name": "ORF",
-    "url": "https://orf.at/"
+    "name": "ORF Upper Austria",
+    "url": "https://ooe.orf.at/stories/3383345/"
    },
-   "host_open": "A flight route can stay open when taxpayers help pay the bill. Does that surprise you?",
-   "img": "news_img/20261211-2.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "Russia Signals More Troops Near Europe",
-   "gist": "Russia says it plans to strengthen its military presence in Kaliningrad. The announcement adds to worries about security around the Baltic region.",
-   "summary": "Russian President Vladimir Putin said Russia would strengthen its military presence in Kaliningrad. The region lies between Poland and Lithuania, both members of NATO. Ukraine’s President Volodymyr Zelenskyy said Russia was preparing further disruption in Europe. Moscow presents its military moves as a response to security pressures. European governments are watching the region closely. The announcement comes as Russia’s war against Ukraine continues.",
-   "words": [
-    {
-     "en": "military presence",
-     "de": "Militärpräsenz"
-    },
-    {
-     "en": "Baltic region",
-     "de": "Ostseeraum"
-    },
-    {
-     "en": "security pressure",
-     "de": "Sicherheitsdruck"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Kaliningrad",
-   "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/7521281d02c9b62857019f89f89c70ca"
-   },
-   "host_open": "Kaliningrad is again at the centre of European security concerns. How do you feel about that?",
-   "img": "news_img/20261211-3.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "War Keeps Pressure on Ukraine",
-   "gist": "The war continues to strain Ukraine’s institutions and economy. The head of the country’s central bank has now said he will resign.",
-   "summary": "Ukraine’s central bank governor, Andriy Pyshnyy, has submitted his resignation. He plans to leave office on 22 December, and parliament must formally approve the decision. Pyshnyy said trust and respect for the bank’s powers were lacking, but did not say who he meant. Reports in Ukraine suggest the leadership disliked the bank’s strict monetary policy. Pyshnyy said the bank had helped keep the financial system stable during the war. His term was due to continue until 2029.",
-   "words": [
-    {
-     "en": "central bank",
-     "de": "Zentralbank"
-    },
-    {
-     "en": "resignation",
-     "de": "Rücktritt"
-    },
-    {
-     "en": "monetary policy",
-     "de": "Geldpolitik"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "National Bank of Ukraine",
-   "source": {
-    "name": "ORF",
-    "url": "https://orf.at/stories/3450696/"
-   },
-   "host_open": "Even a central bank faces unusual pressure during wartime. What do you make of the governor’s decision?",
-   "img": "news_img/20261211-4.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "Winter Weather Deepens Gaza Crisis",
-   "gist": "Heavy rain, cold and wind have worsened conditions for displaced families in Gaza. Aid groups say damaged shelters leave people exposed to the weather.",
-   "summary": "Heavy rain and strong winds have flooded or damaged many shelters in Gaza. Gaza health authorities said an infant died from hypothermia. They also reported that people died when parts of buildings collapsed. More than 220,000 displaced people are affected, according to the report. Aid groups have warned that families need safer shelter and winter supplies. Israel says restrictions on some materials are intended to prevent them being used by Hamas.",
-   "words": [
-    {
-     "en": "displaced people",
-     "de": "Vertriebene"
-    },
-    {
-     "en": "hypothermia",
-     "de": "Unterkühlung"
-    },
-    {
-     "en": "shelter",
-     "de": "Notunterkunft"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Gaza Strip",
-   "source": {
-    "name": "EL PAÍS",
-    "url": "https://elpais.com/internacional/2026-12-10/muere-un-recien-nacido-de-hipotermia-por-las-lluvias-torrenciales-en-gaza.html"
-   },
-   "host_open": "Families are facing rain and cold in already difficult conditions. How does that make you feel?",
-   "img": "news_img/20261211-5.jpg",
+   "host_open": "Three hundred new jobs would make quite a landing for the local economy. How do you feel about that?",
+   "img": "news_img/20261212-2.jpg",
    "img_from": "article"
   },
   {
-   "title": "Israel Swears In New Government",
-   "gist": "Israel’s parliament has approved a government led by former military chief Gadi Eisenkot. The change ends Benjamin Netanyahu’s long period in office.",
-   "summary": "Israel’s parliament approved a new government led by Gadi Eisenkot on 10 December. Eisenkot is a former military chief and the leader of the Yashar party. His coalition replaces the government led by Benjamin Netanyahu. In his first remarks, Eisenkot called for national healing and improved relations with other countries. He also said Hamas still governs and rearms in Gaza, and described Iran as a serious threat. The new government’s policies will be watched closely at home and abroad.",
+   "title": "Ukraine Ceasefire Proposal Sets Holiday Dates",
+   "gist": "A proposed pause in fighting would cover parts of the holiday season. A prisoner exchange is also part of the announcement.",
+   "summary": "US President Donald Trump said Russia agreed to two short ceasefires around the holidays. The proposed pauses would run from December 31 to January 2 and from January 6 to January 8. Trump also said Russia and Ukraine had finalised a prisoner exchange. He said 3,404 people would be released, with equal numbers from each country. Ukrainian President Volodymyr Zelenskyy said he supported the ceasefire proposal. The announcement does not by itself confirm that the pauses have begun or that the exchange has taken place.",
    "words": [
     {
-     "en": "coalition",
-     "de": "Koalition"
+     "en": "ceasefire",
+     "de": "Waffenruhe"
     },
     {
-     "en": "swear in",
-     "de": "vereidigen"
+     "en": "prisoner exchange",
+     "de": "Gefangenenaustausch"
     },
     {
-     "en": "national healing",
-     "de": "nationale Versöhnung"
+     "en": "proposal",
+     "de": "Vorschlag"
     }
    ],
    "shows": [],
    "category": "world",
-   "wiki": "Knesset",
+   "wiki": "Ukraine",
    "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/3660bfb5a382129737304048e7d66a1b"
+    "name": "Axios",
+    "url": "https://www.axios.com/2026/12/11/trump-putin-ukraine-ceasefire-holidays"
    },
-   "host_open": "Israel has a new government after a major political change. Did that surprise you?",
+   "host_open": "A holiday pause would offer a brief break in a long war. How does this proposal make you feel?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "EU Budget Talks Move To January",
-   "gist": "EU leaders have postponed a decision on the bloc’s next long-term budget. Countries remain divided over how large and how modern the budget should be.",
-   "summary": "EU leaders have delayed agreement on the bloc’s next long-term budget. Talks are now expected to continue in the new year. Countries that pay more into the budget, including Austria, want a smaller overall plan. Other governments argue that the EU needs enough money for shared priorities. The delay means key spending decisions remain unsettled. Leaders say they will seek a more affordable and updated agreement.",
+   "title": "Deadly Strike Reported At Yemen Detention Centre",
+   "gist": "The Houthis say an airstrike killed prisoners in northern Yemen. The claim comes amid continuing violence across the region.",
+   "summary": "Yemen’s Houthi authorities said an airstrike hit a detention centre in territory they control. They said at least 32 prisoners were killed on Friday. The Houthis blamed forces backed by Saudi Arabia. The reported death toll and responsibility were not independently confirmed in the report. The incident adds to the risks faced by detainees and civilians in Yemen’s conflict. The report also noted continuing Israeli strikes in Gaza and deaths reported there by hospital officials.",
    "words": [
     {
-     "en": "long-term budget",
-     "de": "langfristiger Haushalt"
+     "en": "detention centre",
+     "de": "Haftanstalt"
     },
     {
-     "en": "net contributor",
-     "de": "Nettozahler"
+     "en": "airstrike",
+     "de": "Luftangriff"
     },
     {
-     "en": "postpone",
-     "de": "verschieben"
+     "en": "detainee",
+     "de": "Häftling"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "Yemen",
+   "source": {
+    "name": "Associated Press",
+    "url": "https://apnews.com/article/mideast-december-11-2026-f03f37209ff8d72b30ebb10b2fc0210a"
+   },
+   "host_open": "Reports of deaths in a detention centre are deeply troubling. How does this news affect you?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "US Congress Moves To Avert Shutdown",
+   "gist": "The Senate passed a short-term funding bill just before a deadline. The measure now awaits the president’s signature.",
+   "summary": "The US Senate passed a temporary government funding bill on Friday night. The House of Representatives had approved the measure earlier. The bill is intended to prevent a government shutdown before the funding deadline. It would fund most federal operations until March 19. The measure still needs President Donald Trump’s signature. A shutdown could disrupt services and affect federal workers.",
+   "words": [
+    {
+     "en": "shutdown",
+     "de": "Regierungsstillstand"
+    },
+    {
+     "en": "funding bill",
+     "de": "Haushaltsgesetz"
+    },
+    {
+     "en": "deadline",
+     "de": "Frist"
+    }
+   ],
+   "shows": [],
+   "category": "politics",
+   "wiki": "United States Congress",
+   "source": {
+    "name": "Associated Press",
+    "url": "https://apnews.com/article/345a82bc368112e4615bca100d831313"
+   },
+   "host_open": "A last-minute funding deal means another deadline was dodged. Did that surprise you?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "Japan Plans A Major Defence Increase",
+   "gist": "Japan says it wants to spend more on defence over the coming years. The plan comes amid pressure on allies to raise military budgets.",
+   "summary": "Japan’s government presented a plan to increase defence spending over the next several years. Prime Minister Sanae Takaichi said the country aims to reach about three percent of GDP by the 2031–32 budget year. The current share is about 1.9 percent, according to ORF. The plan sets out total defence spending of 66.3 trillion yen over five years. US President Donald Trump has urged allies to spend more on defence. The proposal is a national plan, and the report does not say that the target has already been reached.",
+   "words": [
+    {
+     "en": "defence spending",
+     "de": "Verteidigungsausgaben"
+    },
+    {
+     "en": "GDP",
+     "de": "Bruttoinlandsprodukt"
+    },
+    {
+     "en": "budget year",
+     "de": "Haushaltsjahr"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "Japan",
+   "source": {
+    "name": "ORF",
+    "url": "https://orf.at/"
+   },
+   "host_open": "Japan’s defence budget is set for a big climb. How does that look from Austria?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "EU Plans Limits On Russian Sports Teams",
+   "gist": "EU countries agreed on new measures affecting Russian teams and sports officials. Individual athletes could still compete under neutral status.",
+   "summary": "EU member-state representatives agreed on a new package of sanctions against Russia. The measures include restrictions on Russian teams taking part in sports and cultural events in the EU. Individual athletes may still compete, but only as neutral participants. They would not be allowed to use Russian flags or official symbols. The plan would also restrict Russian sponsors’ financial links with some European organisations. EU officials say sports should not be used for propaganda; the package includes proposed restrictions on Russian nationals holding some sports roles in Europe.",
+   "words": [
+    {
+     "en": "sanctions package",
+     "de": "Sanktionspaket"
+    },
+    {
+     "en": "neutral athlete",
+     "de": "neutrale Athletin / neutraler Athlet"
+    },
+    {
+     "en": "sponsor",
+     "de": "Sponsor"
     }
    ],
    "shows": [],
@@ -227,128 +227,126 @@
    "wiki": "European Union",
    "source": {
     "name": "ORF",
-    "url": "https://orf.at/"
+    "url": "https://orf.at/stories/3450778/"
    },
-   "host_open": "Brussels has pushed its budget decision into the new year. How does that look from Austria?",
+   "host_open": "The new measures draw a line between teams and individual athletes. Did that surprise you?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Germany Orders More Patriot Missiles",
-   "gist": "Germany has approved a major new order for Patriot air-defence missiles. Ukraine and other NATO partners may also benefit from the purchase.",
-   "summary": "Germany’s budget committee has approved the purchase of about 400 additional Patriot missiles. The order is worth around €2.4 billion. The missiles are used to defend against aircraft and incoming missiles. Ukraine and other NATO partners are also expected to benefit from the contract. The decision follows debate over how to strengthen European defence. The weapons will be supplied over time, rather than all at once.",
+   "title": "France’s Government Survives Two No-Confidence Votes",
+   "gist": "France’s minority government has survived two attempts to remove it. The votes followed a disputed move on the social budget.",
+   "summary": "France’s minority government survived two no-confidence votes on Saturday. The motions followed the government’s decision to pass the social budget without a final vote in parliament. The votes against the government fell short of the 288 needed to bring it down. The government remains in office for now. The Socialist and left-wing groups had said they would vote against it. The right-wing National Rally said it would not support the motions.",
    "words": [
     {
-     "en": "air defence",
-     "de": "Luftverteidigung"
+     "en": "minority government",
+     "de": "Minderheitsregierung"
     },
     {
-     "en": "guided missile",
-     "de": "Lenkflugkörper"
+     "en": "no-confidence vote",
+     "de": "Misstrauensabstimmung"
     },
     {
-     "en": "budget committee",
-     "de": "Haushaltsausschuss"
+     "en": "social budget",
+     "de": "Sozialbudget"
     }
    ],
    "shows": [],
    "category": "europe",
-   "wiki": "MIM-104 Patriot",
+   "wiki": "National Assembly (France)",
    "source": {
-    "name": "Euronews",
-    "url": "https://www.euronews.com/2026/12/10"
+    "name": "ORF",
+    "url": "https://orf.at/"
    },
-   "host_open": "Germany is placing a large order for air-defence missiles. How important does that seem to you?",
-   "img": "news_img/20261211-8.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "Nobel Laureate Defends International Courts",
-   "gist": "Navi Pillay used her Nobel Peace Prize speech to warn about attacks on international justice. She called on people to defend human rights and accountability.",
-   "summary": "South African jurist Navi Pillay received the 2026 Nobel Peace Prize in Oslo on 10 December. In her speech, she warned that powerful countries were challenging international justice. She criticised actions by both the United States and Russia against the International Criminal Court. Russia has convicted several court officials in absentia after the court issued arrest warrants related to Ukraine. Pillay urged people to support human rights and accountability. Her award recognised her work for peace and international law.",
-   "words": [
-    {
-     "en": "accountability",
-     "de": "Rechenschaftspflicht"
-    },
-    {
-     "en": "in absentia",
-     "de": "in Abwesenheit"
-    },
-    {
-     "en": "international law",
-     "de": "Völkerrecht"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "International Criminal Court",
-   "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/59f410161da668de7e5a9c2bc3ce6204"
-   },
-   "host_open": "Pillay’s speech put international justice in the spotlight. What did you take from that message?",
+   "host_open": "France’s government survived two political tests in one day. How does that look from Austria?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Digital Euro Plan Clears EU Deal",
-   "gist": "The EU has reached a political agreement on a legal framework for a digital euro. The project is intended to give people another way to pay in Europe.",
-   "summary": "The European Parliament and EU member states reached a political agreement on a framework for a digital euro on 10 December. The proposal would create a digital form of the common currency. EU institutions say it could strengthen Europe’s payment system and reduce reliance on foreign providers. The agreement also covers the legal status of cash. The digital euro is not ready for everyday use yet. More technical and legal work must follow before it can be introduced.",
+   "title": "AI Leader Named Person Of The Year",
+   "gist": "Time has named Anthropic chief Dario Amodei its 2026 Person of the Year. The choice puts the rapid advance of artificial intelligence in the spotlight.",
+   "summary": "Time magazine named Anthropic chief executive Dario Amodei its 2026 Person of the Year. Anthropic develops the Claude artificial intelligence system. The magazine’s report describes fast progress in AI and concerns about powerful new capabilities. It says testing found that a model identified weaknesses in commonly used browsers and operating systems. The story also describes a dispute between Anthropic and the US military over AI risks and use. The award recognises Amodei’s influence, but it does not mean that all experts agree on how AI should be managed.",
    "words": [
     {
-     "en": "legal framework",
-     "de": "Rechtsrahmen"
+     "en": "capability",
+     "de": "Fähigkeit"
     },
     {
-     "en": "payment system",
-     "de": "Zahlungssystem"
+     "en": "vulnerability",
+     "de": "Sicherheitslücke"
     },
     {
-     "en": "cash",
-     "de": "Bargeld"
+     "en": "artificial intelligence",
+     "de": "künstliche Intelligenz"
     }
    ],
    "shows": [],
    "category": "tech",
-   "wiki": "Euro",
+   "wiki": "Anthropic",
    "source": {
-    "name": "European Commission",
-    "url": "https://ec.europa.eu/newsroom/representations/newsletter-archives/view/service/232/latest"
+    "name": "TIME",
+    "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/"
    },
-   "host_open": "Europe is working on a digital version of its currency. Would you feel comfortable paying that way?",
-   "img": "",
-   "img_from": ""
+   "host_open": "AI’s growing power has earned the year’s biggest magazine spotlight. What do you make of that?",
+   "img": "news_img/20261212-9.jpg",
+   "img_from": "article"
   },
   {
-   "title": "Kimmel Targets Trump Aide In Monologue",
-   "gist": "Jimmy Kimmel’s latest monologue focused on a Trump administration aide. The news item behind the jokes was her unusual role and public profile.",
-   "summary": "Jimmy Kimmel discussed Natalie Harp, a special assistant to President Donald Trump, in his Wednesday monologue. Media reports said he gave her a mocking nickname. Harp is known for her close work with Trump and for appearing with him at public events. The monologue was commentary, not a new government announcement. Kimmel was the only one of the three named late-night hosts verified here as covering this topic recently. The underlying political issue is the public role of presidential aides.",
+   "title": "Rome Questions Colosseum Creator Event",
+   "gist": "The Colosseum has been rented for a show by YouTuber MrBeast. Rome’s culture official says the city should have been consulted.",
+   "summary": "The Colosseum in Rome was rented for a show connected to US YouTuber MrBeast. ORF reports that the prize money for the show was about 4.6 million euros. Rome’s culture official, Massimiliano Smeriglio, criticised the decision. He said the landmark represents the city and that officials should have been consulted. The arrangement has caused anger in Rome. The report says the event is linked to the finale of the online series Beast Games.",
    "words": [
     {
-     "en": "special assistant",
-     "de": "Sonderberaterin"
+     "en": "landmark",
+     "de": "Wahrzeichen"
     },
     {
-     "en": "monologue",
-     "de": "Monolog"
+     "en": "rental",
+     "de": "Vermietung"
     },
     {
-     "en": "public profile",
-     "de": "öffentliche Präsenz"
+     "en": "consult",
+     "de": "zu Rate ziehen"
     }
    ],
-   "shows": [
-    "Kimmel"
-   ],
-   "category": "politics",
-   "wiki": "White House",
+   "shows": [],
+   "category": "fun",
+   "wiki": "Colosseum",
    "source": {
-    "name": "The Daily Beast",
-    "url": "https://www.thedailybeast.com/obsessed/jimmy-kimmel-slaps-natalie-harp-with-brutal-new-nickname"
+    "name": "ORF",
+    "url": "https://orf.at/stories/3450793/"
    },
-   "host_open": "Washington’s supporting cast can become headline news too. Did that surprise you?",
-   "img": "news_img/20261211-11.jpg",
+   "host_open": "A world-famous monument is getting a very modern booking. Did that surprise you?",
+   "img": "news_img/20261212-10.jpg",
+   "img_from": "wikipedia"
+  },
+  {
+   "title": "Austria Wins Ski Jumping Team Event",
+   "gist": "Austria took victory in a team competition on the ski-jumping circuit. The result gives local fans a bright sporting moment.",
+   "summary": "Austria won a team ski-jumping event, according to ORF Sport. The competition brought together national teams on the winter sports circuit. Austria finished ahead of its rivals to take the victory. The result adds to the team’s season record. Ski jumping remains a popular winter sport in Austria. The ORF report provides the full event details and results.",
+   "words": [
+    {
+     "en": "team event",
+     "de": "Teambewerb"
+    },
+    {
+     "en": "ski jumping",
+     "de": "Skispringen"
+    },
+    {
+     "en": "victory",
+     "de": "Sieg"
+    }
+   ],
+   "shows": [],
+   "category": "fun",
+   "wiki": "Ski jumping",
+   "source": {
+    "name": "ORF Sport",
+    "url": "https://sport.orf.at/stories/3166156/"
+   },
+   "host_open": "Austria has another win to celebrate on the ski hill. How do you feel about that?",
+   "img": "news_img/20261212-11.jpg",
    "img_from": "article"
   }
  ]
