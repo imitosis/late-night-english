@@ -1,6 +1,34 @@
 {
- "updated": "2026-12-11T15:13Z",
+ "updated": "2026-12-12T09:03Z",
  "items": [
+  {
+   "show": "Late Night",
+   "host": "Seth Meyers",
+   "title": "Trump's Ballroom Comments, NVIDIA CEO Grilled by Congress: Late Night's News of the Week",
+   "id": "A8qaNcZnEBQ",
+   "published": "2026-12-11T16:48:00+00:00",
+   "desc": "All the news and jokes you missed from the week of December 7.\n\nLate Night with Seth Meyers. Stream now on Peacock:",
+   "recap": {
+    "topics": [
+     "Trump’s White House ballroom comments",
+     "NVIDIA CEO Jensen Huang’s congressional testimony",
+     "Trump’s appointments and public statements",
+     "Lighthearted stories about food, travel and pop culture"
+    ],
+    "jokes": [
+     "Trump mentioning his planned ballroom at an Arizona chip plant prompted Seth to joke that Trump says “ballroom” more than Hodor says “Hodor.”",
+     "Seth joked that Huang’s repeated “I do not recall” answers were unfortunate because a device that stores memory already exists.",
+     "He imagined New Jersey getting a presidential ballroom, quipping it might become a Macaroni Grill.",
+     "A cat shipped nearly 600 miles in an Amazon return inspired the joke that even a dog wondered how it happened.",
+     "He compared Taco Bell’s Butter Chicken Chalupa to a Voltron-like combination destined to wreak havoc on toilets."
+    ],
+    "questions": [
+     "What word did Seth compare Trump’s frequent use of to Hodor’s catchphrase?",
+     "What did Seth say would be a fitting addition to a New Jersey president’s White House?",
+     "What Taco Bell item did Seth describe as a combination that could defeat the world’s toilets?"
+    ]
+   }
+  },
   {
    "show": "Jimmy Kimmel Live!",
    "host": "Jimmy Kimmel",
