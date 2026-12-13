@@ -1,353 +1,295 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "items": [
   {
-   "title": "Austria Debates Welfare Reform",
-   "gist": "A new national welfare law has sparked a dispute with Tyrol. The argument centres on benefits and who should pay for them.",
-   "summary": "Austria’s parliament approved a welfare reform with votes from the governing parties. Tyrol’s governor, Anton Mattle, criticised the changes. He says they could weaken protections already in place in Tyrol. Mattle also says the national government should pay any extra costs. The federal government says the reform does not raise benefits for people with subsidiary protection. It says the changes will also save Tyrol several million euros.",
+   "title": "Austria Faces Avalanche Danger",
+   "gist": "Fresh snow and unstable slopes have raised the risk in several mountain areas. Rescue teams are urging people to stay on marked routes and follow local warnings.",
+   "summary": "Austrian authorities have warned of avalanche danger in mountain regions. Recent snow has made some slopes unstable. Rescuers have been called to incidents involving people buried in snow, according to ORF. Officials are asking skiers and hikers to check local forecasts before going out. The warning matters because avalanches can happen quickly, even beyond ski areas.",
    "words": [
     {
-     "en": "welfare reform",
-     "de": "Sozialhilfereform"
+     "en": "avalanche danger",
+     "de": "Lawinengefahr"
     },
     {
-     "en": "extra costs",
-     "de": "Mehrkosten"
+     "en": "unstable slope",
+     "de": "instabiler Hang"
     },
     {
-     "en": "subsidiary protection",
-     "de": "subsidiärer Schutz"
+     "en": "rescue team",
+     "de": "Rettungsteam"
     }
    ],
    "shows": [],
    "category": "politics",
-   "wiki": "Tyrol",
-   "source": {
-    "name": "ORF Tirol",
-    "url": "https://tirol.orf.at/stories/3383355/"
-   },
-   "host_open": "Welfare rules have turned into a tug-of-war between Vienna and Tyrol. How does that look from Austria?",
-   "img": "news_img/20261212-0.jpg",
-   "img_from": "article"
-  },
-  {
-   "title": "Parliament Elects Army Commission Chairs",
-   "gist": "Austria’s parliament has chosen a new co-chair for its army complaints commission. The vote also included new rules against doping.",
-   "summary": "Austria’s National Council elected FPÖ lawmaker Hubert Fuchs as a co-chair of the Army Commission. He replaces Reinhard Bösch, who held the role before. The other two chairs, Friedrich Ofenauer and Robert Laimer, were re-elected. The commission examines complaints from soldiers and people doing military service. Its members serve for six years. The election was unanimous, and parliament also unanimously approved new anti-doping rules based on international standards.",
-   "words": [
-    {
-     "en": "co-chair",
-     "de": "Kovorsitzender"
-    },
-    {
-     "en": "complaint",
-     "de": "Beschwerde"
-    },
-    {
-     "en": "military service",
-     "de": "Präsenzdienst"
-    }
-   ],
-   "shows": [],
-   "category": "politics",
-   "wiki": "Austrian Armed Forces",
+   "wiki": "Austria",
    "source": {
     "name": "ORF",
-    "url": "https://orf.at/stories/3450802/"
+    "url": "https://orf.at/"
    },
-   "host_open": "A unanimous vote is a rare moment of parliamentary harmony. Did that surprise you?",
+   "host_open": "The mountains can change mood faster than the weather forecast. Have you ever had to change a plan because of a warning?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "New FACC Plant Promises 300 Jobs",
-   "gist": "An aviation supplier is planning a new factory in Upper Austria. The project is expected to create hundreds of jobs.",
-   "summary": "A new factory for aviation supplier FACC is planned in Upper Austria. ORF reports that the project is expected to create 300 jobs. FACC makes components for aircraft. The investment could bring more industrial work to the region. The company’s plans matter to local workers and suppliers. Further details about the site and timing are available in the regional report.",
+   "title": "Police Shooting in Vienna",
+   "gist": "A police operation in Vienna ended with a man being shot dead. Investigators are now examining what happened before officers opened fire.",
+   "summary": "Vienna police shot a man after an attack on passers-by, ORF reported. The man died. Police have not yet established all the details of the incident. Investigators will examine the sequence of events and the use of force. The case matters because it raises questions about public safety and police procedures. No further conclusions should be drawn before the investigation is complete.",
    "words": [
     {
-     "en": "aviation supplier",
-     "de": "Luftfahrtzulieferer"
+     "en": "passer-by",
+     "de": "Passant/in"
     },
     {
-     "en": "factory",
-     "de": "Werk"
+     "en": "to open fire",
+     "de": "das Feuer eröffnen"
     },
     {
-     "en": "job creation",
-     "de": "Schaffung von Arbeitsplätzen"
+     "en": "investigation",
+     "de": "Ermittlung"
     }
    ],
    "shows": [],
-   "category": "economy",
-   "wiki": "FACC",
+   "category": "politics",
+   "wiki": "Vienna",
    "source": {
-    "name": "ORF Upper Austria",
-    "url": "https://ooe.orf.at/stories/3383345/"
+    "name": "ORF",
+    "url": "https://orf.at/"
    },
-   "host_open": "Three hundred new jobs would make quite a landing for the local economy. How do you feel about that?",
-   "img": "news_img/20261212-2.jpg",
-   "img_from": "article"
+   "host_open": "That is a serious incident in the middle of a city. How does hearing about it make you feel?",
+   "img": "news_img/20261213-1.jpg",
+   "img_from": "wikipedia"
   },
   {
-   "title": "Ukraine Ceasefire Proposal Sets Holiday Dates",
-   "gist": "A proposed pause in fighting would cover parts of the holiday season. A prisoner exchange is also part of the announcement.",
-   "summary": "US President Donald Trump said Russia agreed to two short ceasefires around the holidays. The proposed pauses would run from December 31 to January 2 and from January 6 to January 8. Trump also said Russia and Ukraine had finalised a prisoner exchange. He said 3,404 people would be released, with equal numbers from each country. Ukrainian President Volodymyr Zelenskyy said he supported the ceasefire proposal. The announcement does not by itself confirm that the pauses have begun or that the exchange has taken place.",
+   "title": "Salzburg Opens Festival Centre",
+   "gist": "A new festival centre has opened in Salzburg. The project adds a cultural landmark to a city known for its music and performing arts.",
+   "summary": "A new festival centre has opened in Salzburg, according to Austria’s ORF radio news. The opening was reported on Saturday, December 12. Salzburg hosts major music and arts events, so cultural venues are an important part of the city’s public life. The centre is intended to support festival activity. The report did not give further details about its programme or costs. Its longer-term effect will depend on how it is used.",
    "words": [
     {
-     "en": "ceasefire",
-     "de": "Waffenruhe"
+     "en": "festival venue",
+     "de": "Festspielstätte"
     },
+    {
+     "en": "performing arts",
+     "de": "darstellende Kunst"
+    },
+    {
+     "en": "to open",
+     "de": "eröffnen"
+    }
+   ],
+   "shows": [],
+   "category": "fun",
+   "wiki": "Salzburg",
+   "source": {
+    "name": "ORF Ö1",
+    "url": "https://oe1.orf.at/selection/583295?page=2"
+   },
+   "host_open": "Salzburg has added another place for culture to gather. What kind of event would you like to see there?",
+   "img": "news_img/20261213-2.jpg",
+   "img_from": "wikipedia"
+  },
+  {
+   "title": "Ukraine Ceasefire Proposal Announced",
+   "gist": "Donald Trump says Russia agreed to temporary holiday ceasefires and a large prisoner exchange. Moscow gave a different account of who proposed the deal, while the war continues.",
+   "summary": "Trump said Russia agreed to exchange 1,702 prisoners with Ukraine and pause fighting on two holiday periods. Russian officials said Vladimir Putin proposed the measures and Trump supported them. The expected exchange was due around December 15 and 16, according to a Putin aide. The announcement does not amount to a lasting peace agreement. Fighting and attacks on civilians continued, including deadly strikes in Zaporizhzhia. The two sides have not yet confirmed a full ceasefire arrangement together.",
+   "words": [
     {
      "en": "prisoner exchange",
      "de": "Gefangenenaustausch"
     },
     {
-     "en": "proposal",
-     "de": "Vorschlag"
+     "en": "ceasefire",
+     "de": "Waffenruhe"
+    },
+    {
+     "en": "to confirm",
+     "de": "bestätigen"
     }
    ],
    "shows": [],
    "category": "world",
-   "wiki": "Ukraine",
+   "wiki": "Zaporizhzhia",
    "source": {
-    "name": "Axios",
-    "url": "https://www.axios.com/2026/12/11/trump-putin-ukraine-ceasefire-holidays"
+    "name": "AP News",
+    "url": "https://apnews.com/article/russia-ukraine-war-trump-putin-zelenskyy-d7ecc72e5c3a384ca8af2275cf22151d"
    },
-   "host_open": "A holiday pause would offer a brief break in a long war. How does this proposal make you feel?",
-   "img": "",
-   "img_from": ""
+   "host_open": "A short pause in fighting would matter greatly to families on both sides. How do you feel about this announcement?",
+   "img": "news_img/20261213-3.jpg",
+   "img_from": "wikipedia"
   },
   {
-   "title": "Deadly Strike Reported At Yemen Detention Centre",
-   "gist": "The Houthis say an airstrike killed prisoners in northern Yemen. The claim comes amid continuing violence across the region.",
-   "summary": "Yemen’s Houthi authorities said an airstrike hit a detention centre in territory they control. They said at least 32 prisoners were killed on Friday. The Houthis blamed forces backed by Saudi Arabia. The reported death toll and responsibility were not independently confirmed in the report. The incident adds to the risks faced by detainees and civilians in Yemen’s conflict. The report also noted continuing Israeli strikes in Gaza and deaths reported there by hospital officials.",
+   "title": "Deadly Strike in Gaza",
+   "gist": "A baby was delivered alive after an Israeli strike killed the child’s parents, Palestinian health officials said. The infant was reported in critical condition as violence continued across the region.",
+   "summary": "Palestinian health officials said a baby boy was delivered by emergency operation after his parents were killed in an Israeli strike in Gaza. Staff at Nasser Hospital said the baby was in critical condition. The account comes from local health officials and hospital staff. Israel’s military has not provided its account in the report. The incident highlights the danger facing civilians during the continuing conflict. The baby’s condition was not reported as stable.",
    "words": [
     {
-     "en": "detention centre",
-     "de": "Haftanstalt"
+     "en": "emergency operation",
+     "de": "Notoperation"
     },
     {
-     "en": "airstrike",
-     "de": "Luftangriff"
+     "en": "critical condition",
+     "de": "kritischer Zustand"
     },
     {
-     "en": "detainee",
-     "de": "Häftling"
+     "en": "civilian",
+     "de": "Zivilist/in"
     }
    ],
    "shows": [],
    "category": "world",
-   "wiki": "Yemen",
+   "wiki": "Gaza Strip",
    "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/mideast-december-11-2026-f03f37209ff8d72b30ebb10b2fc0210a"
+    "name": "AP News",
+    "url": "https://apnews.com/article/mideast-december-12-2026-605b5a05d0d54e8ab7e312193ff87972"
    },
-   "host_open": "Reports of deaths in a detention centre are deeply troubling. How does this news affect you?",
+   "host_open": "This is a heartbreaking report about a family caught in the conflict. How do you feel hearing this news?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "US Congress Moves To Avert Shutdown",
-   "gist": "The Senate passed a short-term funding bill just before a deadline. The measure now awaits the president’s signature.",
-   "summary": "The US Senate passed a temporary government funding bill on Friday night. The House of Representatives had approved the measure earlier. The bill is intended to prevent a government shutdown before the funding deadline. It would fund most federal operations until March 19. The measure still needs President Donald Trump’s signature. A shutdown could disrupt services and affect federal workers.",
+   "title": "G20 Leaders Gather in Miami",
+   "gist": "Leaders from the world’s biggest economies are gathering as conflicts and political divisions test international cooperation. The summit also raises a broader question: what can global forums still achieve?",
+   "summary": "The Group of 20 leaders are gathering in Miami, according to AP. The group brings together major economies from different regions. Its agenda includes global economic matters and disputes linked to wars and security. Deep divisions among members make agreement harder. Supporters say large forums can help leaders coordinate. Critics question whether they can deliver meaningful results when countries disagree.",
    "words": [
     {
-     "en": "shutdown",
-     "de": "Regierungsstillstand"
+     "en": "global forum",
+     "de": "globales Forum"
     },
     {
-     "en": "funding bill",
-     "de": "Haushaltsgesetz"
+     "en": "to coordinate",
+     "de": "abstimmen"
     },
     {
-     "en": "deadline",
-     "de": "Frist"
-    }
-   ],
-   "shows": [],
-   "category": "politics",
-   "wiki": "United States Congress",
-   "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/345a82bc368112e4615bca100d831313"
-   },
-   "host_open": "A last-minute funding deal means another deadline was dodged. Did that surprise you?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "Japan Plans A Major Defence Increase",
-   "gist": "Japan says it wants to spend more on defence over the coming years. The plan comes amid pressure on allies to raise military budgets.",
-   "summary": "Japan’s government presented a plan to increase defence spending over the next several years. Prime Minister Sanae Takaichi said the country aims to reach about three percent of GDP by the 2031–32 budget year. The current share is about 1.9 percent, according to ORF. The plan sets out total defence spending of 66.3 trillion yen over five years. US President Donald Trump has urged allies to spend more on defence. The proposal is a national plan, and the report does not say that the target has already been reached.",
-   "words": [
-    {
-     "en": "defence spending",
-     "de": "Verteidigungsausgaben"
-    },
-    {
-     "en": "GDP",
-     "de": "Bruttoinlandsprodukt"
-    },
-    {
-     "en": "budget year",
-     "de": "Haushaltsjahr"
+     "en": "division",
+     "de": "Spaltung"
     }
    ],
    "shows": [],
    "category": "world",
-   "wiki": "Japan",
+   "wiki": "Miami",
    "source": {
-    "name": "ORF",
-    "url": "https://orf.at/"
+    "name": "AP News",
+    "url": "https://apnews.com/article/g20-trump-miami-doral-china-iran-russia-2fae2c5c166e7c91132910f8aaa9356c"
    },
-   "host_open": "Japan’s defence budget is set for a big climb. How does that look from Austria?",
+   "host_open": "Getting many leaders into one room is easier than getting them to agree. What do you think these summits can achieve?",
+   "img": "news_img/20261213-5.jpg",
+   "img_from": "wikipedia"
+  },
+  {
+   "title": "Serbia Factory Blast Kills Eleven",
+   "gist": "An explosion at an explosives plant in Serbia killed at least eleven people and injured many more. Officials say the cause is still under investigation, and sabotage has not been ruled out.",
+   "summary": "A blast at an explosives factory near Belgrade killed at least eleven people, according to reports carried by BBC and Austrian broadcaster Ö1. More than 1,600 people were reported injured in the latest account. The cause of the explosion has not been established. Serbia’s acting defence minister said sabotage had not been ruled out. Investigators are examining what happened at the site. The scale of the casualties has made this one of the country’s major recent disasters.",
+   "words": [
+    {
+     "en": "explosives plant",
+     "de": "Sprengstofffabrik"
+    },
+    {
+     "en": "cause",
+     "de": "Ursache"
+    },
+    {
+     "en": "to rule out",
+     "de": "ausschließen"
+    }
+   ],
+   "shows": [],
+   "category": "europe",
+   "wiki": "Serbia",
+   "source": {
+    "name": "ORF Ö1",
+    "url": "https://oe1.orf.at/selection/583295?page=2"
+   },
+   "host_open": "That is a devastating loss of life, and the cause is still unknown. How are people in Austria reacting to the news?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "EU Plans Limits On Russian Sports Teams",
-   "gist": "EU countries agreed on new measures affecting Russian teams and sports officials. Individual athletes could still compete under neutral status.",
-   "summary": "EU member-state representatives agreed on a new package of sanctions against Russia. The measures include restrictions on Russian teams taking part in sports and cultural events in the EU. Individual athletes may still compete, but only as neutral participants. They would not be allowed to use Russian flags or official symbols. The plan would also restrict Russian sponsors’ financial links with some European organisations. EU officials say sports should not be used for propaganda; the package includes proposed restrictions on Russian nationals holding some sports roles in Europe.",
+   "title": "EU Budget Talks Move To January",
+   "gist": "The EU has postponed talks on its long-term budget after Spain’s caretaker government said it could not commit to a deal. The delay may also affect discussions about support for Ukraine.",
+   "summary": "European Council President António Costa postponed key EU budget talks until late January. Spain’s caretaker prime minister said national rules prevented his government from committing to a long-term agreement. The budget is meant to cover the period from 2028 to 2034. All 27 EU countries need to agree on the spending plan. Germany’s chancellor called the delay regrettable but responsible. The postponement leaves major funding questions unresolved, including a loan for Ukraine.",
    "words": [
     {
-     "en": "sanctions package",
-     "de": "Sanktionspaket"
+     "en": "long-term budget",
+     "de": "mehrjähriger Finanzrahmen"
     },
     {
-     "en": "neutral athlete",
-     "de": "neutrale Athletin / neutraler Athlet"
+     "en": "caretaker government",
+     "de": "geschäftsführende Regierung"
     },
     {
-     "en": "sponsor",
-     "de": "Sponsor"
+     "en": "to postpone",
+     "de": "verschieben"
     }
    ],
    "shows": [],
    "category": "europe",
    "wiki": "European Union",
    "source": {
-    "name": "ORF",
-    "url": "https://orf.at/stories/3450778/"
+    "name": "AP News",
+    "url": "https://apnews.com/article/european-union-budget-talks-spain-10cc183073b4dff182dce3fb116ba872"
    },
-   "host_open": "The new measures draw a line between teams and individual athletes. Did that surprise you?",
+   "host_open": "The EU budget is a long plan with very immediate consequences. Does this delay surprise you?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "France’s Government Survives Two No-Confidence Votes",
-   "gist": "France’s minority government has survived two attempts to remove it. The votes followed a disputed move on the social budget.",
-   "summary": "France’s minority government survived two no-confidence votes on Saturday. The motions followed the government’s decision to pass the social budget without a final vote in parliament. The votes against the government fell short of the 288 needed to bring it down. The government remains in office for now. The Socialist and left-wing groups had said they would vote against it. The right-wing National Rally said it would not support the motions.",
+   "title": "Ryanair Reports Customer Data Breach",
+   "gist": "Ryanair says a data breach affected about 500,000 passengers. Another airline reported a separate incident, putting customer information security in the spotlight.",
+   "summary": "Ryanair said a data breach affected about 500,000 passengers, according to BBC reporting. Jet2 said around 75,000 customers had limited personal data affected. The companies have described separate incidents. The details reported so far do not establish that payment information was taken. Passengers may want to watch for unusual messages that pretend to come from an airline. The incidents underline the risks companies face when they store customer data.",
    "words": [
     {
-     "en": "minority government",
-     "de": "Minderheitsregierung"
+     "en": "data breach",
+     "de": "Datenschutzverletzung"
     },
     {
-     "en": "no-confidence vote",
-     "de": "Misstrauensabstimmung"
+     "en": "personal data",
+     "de": "personenbezogene Daten"
     },
     {
-     "en": "social budget",
-     "de": "Sozialbudget"
-    }
-   ],
-   "shows": [],
-   "category": "europe",
-   "wiki": "National Assembly (France)",
-   "source": {
-    "name": "ORF",
-    "url": "https://orf.at/"
-   },
-   "host_open": "France’s government survived two political tests in one day. How does that look from Austria?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "AI Leader Named Person Of The Year",
-   "gist": "Time has named Anthropic chief Dario Amodei its 2026 Person of the Year. The choice puts the rapid advance of artificial intelligence in the spotlight.",
-   "summary": "Time magazine named Anthropic chief executive Dario Amodei its 2026 Person of the Year. Anthropic develops the Claude artificial intelligence system. The magazine’s report describes fast progress in AI and concerns about powerful new capabilities. It says testing found that a model identified weaknesses in commonly used browsers and operating systems. The story also describes a dispute between Anthropic and the US military over AI risks and use. The award recognises Amodei’s influence, but it does not mean that all experts agree on how AI should be managed.",
-   "words": [
-    {
-     "en": "capability",
-     "de": "Fähigkeit"
-    },
-    {
-     "en": "vulnerability",
-     "de": "Sicherheitslücke"
-    },
-    {
-     "en": "artificial intelligence",
-     "de": "künstliche Intelligenz"
+     "en": "to affect",
+     "de": "betreffen"
     }
    ],
    "shows": [],
    "category": "tech",
-   "wiki": "Anthropic",
+   "wiki": "Ryanair",
    "source": {
-    "name": "TIME",
-    "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/"
+    "name": "BBC News",
+    "url": "https://www.bbc.com/news/business"
    },
-   "host_open": "AI’s growing power has earned the year’s biggest magazine spotlight. What do you make of that?",
-   "img": "news_img/20261212-9.jpg",
+   "host_open": "Half a million affected customers is a lot of inboxes to worry about. Have you ever received a suspicious message after a data breach?",
+   "img": "news_img/20261213-8.jpg",
    "img_from": "article"
   },
   {
-   "title": "Rome Questions Colosseum Creator Event",
-   "gist": "The Colosseum has been rented for a show by YouTuber MrBeast. Rome’s culture official says the city should have been consulted.",
-   "summary": "The Colosseum in Rome was rented for a show connected to US YouTuber MrBeast. ORF reports that the prize money for the show was about 4.6 million euros. Rome’s culture official, Massimiliano Smeriglio, criticised the decision. He said the landmark represents the city and that officials should have been consulted. The arrangement has caused anger in Rome. The report says the event is linked to the finale of the online series Beast Games.",
+   "title": "Wiesen Starts Ski Season Early",
+   "gist": "The Burgenland town of Wiesen has recorded a historically early start to its ski season, ORF reports. It is a seasonal curiosity in a country where snow conditions shape winter plans.",
+   "summary": "ORF reported a historically early start to the ski season in Wiesen. The town is in Burgenland, in eastern Austria. The early opening is a local seasonal event rather than a major Alpine resort launch. Ski conditions depend on suitable snow and weather. The report did not provide details on how long the season is expected to last. The story offers a lighter note amid a busy winter news cycle.",
    "words": [
     {
-     "en": "landmark",
-     "de": "Wahrzeichen"
+     "en": "ski season",
+     "de": "Skisaison"
     },
     {
-     "en": "rental",
-     "de": "Vermietung"
+     "en": "early start",
+     "de": "früher Beginn"
     },
     {
-     "en": "consult",
-     "de": "zu Rate ziehen"
+     "en": "snow conditions",
+     "de": "Schneelage"
     }
    ],
    "shows": [],
    "category": "fun",
-   "wiki": "Colosseum",
+   "wiki": "Burgenland",
    "source": {
     "name": "ORF",
-    "url": "https://orf.at/stories/3450793/"
+    "url": "https://orf.at/"
    },
-   "host_open": "A world-famous monument is getting a very modern booking. Did that surprise you?",
-   "img": "news_img/20261212-10.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "Austria Wins Ski Jumping Team Event",
-   "gist": "Austria took victory in a team competition on the ski-jumping circuit. The result gives local fans a bright sporting moment.",
-   "summary": "Austria won a team ski-jumping event, according to ORF Sport. The competition brought together national teams on the winter sports circuit. Austria finished ahead of its rivals to take the victory. The result adds to the team’s season record. Ski jumping remains a popular winter sport in Austria. The ORF report provides the full event details and results.",
-   "words": [
-    {
-     "en": "team event",
-     "de": "Teambewerb"
-    },
-    {
-     "en": "ski jumping",
-     "de": "Skispringen"
-    },
-    {
-     "en": "victory",
-     "de": "Sieg"
-    }
-   ],
-   "shows": [],
-   "category": "fun",
-   "wiki": "Ski jumping",
-   "source": {
-    "name": "ORF Sport",
-    "url": "https://sport.orf.at/stories/3166156/"
-   },
-   "host_open": "Austria has another win to celebrate on the ski hill. How do you feel about that?",
-   "img": "news_img/20261212-11.jpg",
-   "img_from": "article"
+   "host_open": "An early ski season sounds like a surprise even for winter. Would that tempt you onto the slopes?",
+   "img": "",
+   "img_from": ""
   }
  ]
 }
