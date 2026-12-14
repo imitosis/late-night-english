@@ -1,22 +1,22 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-14",
  "items": [
   {
-   "title": "Austria Faces Avalanche Danger",
-   "gist": "Fresh snow and unstable slopes have raised the risk in several mountain areas. Rescue teams are urging people to stay on marked routes and follow local warnings.",
-   "summary": "Austrian authorities have warned of avalanche danger in mountain regions. Recent snow has made some slopes unstable. Rescuers have been called to incidents involving people buried in snow, according to ORF. Officials are asking skiers and hikers to check local forecasts before going out. The warning matters because avalanches can happen quickly, even beyond ski areas.",
+   "title": "Austria’s Social Aid Rules Tighten",
+   "gist": "A new welfare reform links some support to integration and work steps. Charities warn that vulnerable people could lose help.",
+   "summary": "Austria’s parliament has approved a reform of social assistance. Some benefits for refugees and other groups will depend on meeting integration and work requirements. The government says the rules will make support more consistent across the country. Charities say the changes could deepen poverty. The opposition parties have also criticised parts of the plan.",
    "words": [
     {
-     "en": "avalanche danger",
-     "de": "Lawinengefahr"
+     "en": "social assistance",
+     "de": "Sozialhilfe"
     },
     {
-     "en": "unstable slope",
-     "de": "instabiler Hang"
+     "en": "eligibility",
+     "de": "Anspruchsberechtigung"
     },
     {
-     "en": "rescue team",
-     "de": "Rettungsteam"
+     "en": "poverty",
+     "de": "Armut"
     }
    ],
    "shows": [],
@@ -24,24 +24,169 @@
    "wiki": "Austria",
    "source": {
     "name": "ORF",
-    "url": "https://orf.at/"
+    "url": "https://orf.at/stories/3450942/"
    },
-   "host_open": "The mountains can change mood faster than the weather forecast. Have you ever had to change a plan because of a warning?",
+   "host_open": "A major safety net is getting new rules. How does that look from Austria?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Police Shooting in Vienna",
-   "gist": "A police operation in Vienna ended with a man being shot dead. Investigators are now examining what happened before officers opened fire.",
-   "summary": "Vienna police shot a man after an attack on passers-by, ORF reported. The man died. Police have not yet established all the details of the incident. Investigators will examine the sequence of events and the use of force. The case matters because it raises questions about public safety and police procedures. No further conclusions should be drawn before the investigation is complete.",
+   "title": "Austria’s Prosecutor Plan Stalls",
+   "gist": "Talks on an independent federal prosecutor’s office have broken down. The dispute centres on how the office would be appointed and overseen.",
+   "summary": "Austria’s governing parties had proposed a new federal prosecutor’s office. The ÖVP says the plan will not continue because the Greens rejected the draft. A two-thirds majority in parliament would be needed to pass it. The Greens had called for the proposal to be rewritten. The ÖVP says parliamentary oversight is important, while critics have raised concerns about the draft.",
    "words": [
     {
-     "en": "passer-by",
-     "de": "Passant/in"
+     "en": "prosecutor",
+     "de": "Staatsanwalt/Staatsanwältin"
     },
     {
-     "en": "to open fire",
-     "de": "das Feuer eröffnen"
+     "en": "draft bill",
+     "de": "Gesetzesentwurf"
+    },
+    {
+     "en": "two-thirds majority",
+     "de": "Zweidrittelmehrheit"
+    }
+   ],
+   "shows": [],
+   "category": "politics",
+   "wiki": "Austrian Parliament Building",
+   "source": {
+    "name": "ORF",
+    "url": "https://orf.at/stories/3450948/"
+   },
+   "host_open": "The reform talks have hit a wall. Did that surprise you?",
+   "img": "news_img/20261214-1.jpg",
+   "img_from": "article"
+  },
+  {
+   "title": "Fewer Heat Pumps Are Being Sold",
+   "gist": "A drop in public grants has made heat pumps less attractive to some households. Installers say demand has fallen as cheaper heating systems regain ground.",
+   "summary": "Austria has about 1.3 million oil and gas heating systems in use. Heat pumps had become more attractive when public grants helped lower their cost. The grants have now been reduced, and demand for heat pumps has fallen. Installers and manufacturers say the change is affecting sales. Oil and gas systems usually cost less to install, though they are not the cleaner option.",
+   "words": [
+    {
+     "en": "heat pump",
+     "de": "Wärmepumpe"
+    },
+    {
+     "en": "grant",
+     "de": "Förderung"
+    },
+    {
+     "en": "installation cost",
+     "de": "Anschaffungskosten"
+    }
+   ],
+   "shows": [],
+   "category": "economy",
+   "wiki": "Heat pump",
+   "source": {
+    "name": "ORF",
+    "url": "https://on.orf.at/video/14351711/16205018/waermepumpenabsatz-geht-zurueck"
+   },
+   "host_open": "A cheaper system can still carry a long-term cost. How do you see that trade-off?",
+   "img": "news_img/20261214-2.jpg",
+   "img_from": "article"
+  },
+  {
+   "title": "Ukraine Warns Against Welcoming Russia Back",
+   "gist": "Ukraine says Russia is still attacking its power system as winter deepens. The warning comes as G20 leaders meet, with Russia invited and Ukraine absent.",
+   "summary": "Ukrainian President Volodymyr Zelenskyy urged partners not to welcome Russia back onto the world stage. He said Russian attacks on Ukraine’s power system are continuing during winter. Russia’s president is set to join the G20 summit by video link. Zelenskyy was not invited to the meeting in Miami. The United States says the summit agenda includes major international conflicts, while Kyiv says Russia has delayed peace efforts.",
+   "words": [
+    {
+     "en": "power grid",
+     "de": "Stromnetz"
+    },
+    {
+     "en": "by video link",
+     "de": "per Videoschaltung"
+    },
+    {
+     "en": "peace effort",
+     "de": "Friedensbemühung"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "Ukraine",
+   "source": {
+    "name": "The Guardian",
+    "url": "https://www.theguardian.com/world/2026/dec/14/ukraine-war-briefing-zelenskyy-warns-g20-leaders-against-welcoming-putin-back-into-the-fold"
+   },
+   "host_open": "Winter brings extra pressure to Ukraine’s power system. How do you feel about Russia joining the summit?",
+   "img": "news_img/20261214-3.jpg",
+   "img_from": "article"
+  },
+  {
+   "title": "UN Calls for More Gaza Winter Aid",
+   "gist": "The United Nations says its winter support plan is ready, but it needs approvals. Aid officials want more crossings open and more supplies allowed in.",
+   "summary": "The UN’s emergency relief chief has called for more winter aid for Gaza. He says the UN is ready to start a plan prepared over several months. The plan needs the required approvals to go ahead. The UN wants more crossings opened and supplies such as tents and repair equipment brought in. Israel controls access to Gaza and says some materials could be used by Hamas for military purposes.",
+   "words": [
+    {
+     "en": "relief supplies",
+     "de": "Hilfsgüter"
+    },
+    {
+     "en": "crossing",
+     "de": "Grenzübergang"
+    },
+    {
+     "en": "approval",
+     "de": "Genehmigung"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "Gaza Strip",
+   "source": {
+    "name": "ORF",
+    "url": "https://orf.at/stories/3450955/"
+   },
+   "host_open": "Winter makes an already difficult situation harder. What concerns you most about the aid effort?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "Ecuador Declares El Niño Emergency",
+   "gist": "Weeks of heavy rain and landslides have led Ecuador to declare a national emergency. The measure will last three months as the country responds to the damage.",
+   "summary": "Ecuador has declared a national emergency because of the effects of El Niño. The measure will last for three months. The country has faced weeks of heavy rain. Flooding and landslides have caused deaths. The government says the emergency is needed to respond to the crisis.",
+   "words": [
+    {
+     "en": "national emergency",
+     "de": "nationaler Notstand"
+    },
+    {
+     "en": "landslide",
+     "de": "Erdrutsch"
+    },
+    {
+     "en": "heavy rain",
+     "de": "Starkregen"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "Ecuador",
+   "source": {
+    "name": "ORF",
+    "url": "https://orf.at/stories/3450957/"
+   },
+   "host_open": "Weeks of rain have brought a serious test for Ecuador. How does the emergency declaration strike you?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "Serbia Mourns Factory Blast Victims",
+   "gist": "A deadly explosion at an explosives plant near Belgrade has devastated homes and injured many people. Authorities are investigating the cause and have not ruled out sabotage.",
+   "summary": "An explosion at the Prva Iskra explosives factory near Belgrade killed 13 people, according to the latest report. Almost 1,800 people were injured. The blast damaged the factory and homes in the nearby town of Barič. Serbia declared three days of national mourning. Officials are investigating possible causes, including sabotage, but no cause has been confirmed.",
+   "words": [
+    {
+     "en": "explosives plant",
+     "de": "Sprengstofffabrik"
+    },
+    {
+     "en": "national mourning",
+     "de": "Staatstrauer"
     },
     {
      "en": "investigation",
@@ -49,176 +194,31 @@
     }
    ],
    "shows": [],
-   "category": "politics",
-   "wiki": "Vienna",
-   "source": {
-    "name": "ORF",
-    "url": "https://orf.at/"
-   },
-   "host_open": "That is a serious incident in the middle of a city. How does hearing about it make you feel?",
-   "img": "news_img/20261213-1.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "Salzburg Opens Festival Centre",
-   "gist": "A new festival centre has opened in Salzburg. The project adds a cultural landmark to a city known for its music and performing arts.",
-   "summary": "A new festival centre has opened in Salzburg, according to Austria’s ORF radio news. The opening was reported on Saturday, December 12. Salzburg hosts major music and arts events, so cultural venues are an important part of the city’s public life. The centre is intended to support festival activity. The report did not give further details about its programme or costs. Its longer-term effect will depend on how it is used.",
-   "words": [
-    {
-     "en": "festival venue",
-     "de": "Festspielstätte"
-    },
-    {
-     "en": "performing arts",
-     "de": "darstellende Kunst"
-    },
-    {
-     "en": "to open",
-     "de": "eröffnen"
-    }
-   ],
-   "shows": [],
-   "category": "fun",
-   "wiki": "Salzburg",
-   "source": {
-    "name": "ORF Ö1",
-    "url": "https://oe1.orf.at/selection/583295?page=2"
-   },
-   "host_open": "Salzburg has added another place for culture to gather. What kind of event would you like to see there?",
-   "img": "news_img/20261213-2.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "Ukraine Ceasefire Proposal Announced",
-   "gist": "Donald Trump says Russia agreed to temporary holiday ceasefires and a large prisoner exchange. Moscow gave a different account of who proposed the deal, while the war continues.",
-   "summary": "Trump said Russia agreed to exchange 1,702 prisoners with Ukraine and pause fighting on two holiday periods. Russian officials said Vladimir Putin proposed the measures and Trump supported them. The expected exchange was due around December 15 and 16, according to a Putin aide. The announcement does not amount to a lasting peace agreement. Fighting and attacks on civilians continued, including deadly strikes in Zaporizhzhia. The two sides have not yet confirmed a full ceasefire arrangement together.",
-   "words": [
-    {
-     "en": "prisoner exchange",
-     "de": "Gefangenenaustausch"
-    },
-    {
-     "en": "ceasefire",
-     "de": "Waffenruhe"
-    },
-    {
-     "en": "to confirm",
-     "de": "bestätigen"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Zaporizhzhia",
-   "source": {
-    "name": "AP News",
-    "url": "https://apnews.com/article/russia-ukraine-war-trump-putin-zelenskyy-d7ecc72e5c3a384ca8af2275cf22151d"
-   },
-   "host_open": "A short pause in fighting would matter greatly to families on both sides. How do you feel about this announcement?",
-   "img": "news_img/20261213-3.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "Deadly Strike in Gaza",
-   "gist": "A baby was delivered alive after an Israeli strike killed the child’s parents, Palestinian health officials said. The infant was reported in critical condition as violence continued across the region.",
-   "summary": "Palestinian health officials said a baby boy was delivered by emergency operation after his parents were killed in an Israeli strike in Gaza. Staff at Nasser Hospital said the baby was in critical condition. The account comes from local health officials and hospital staff. Israel’s military has not provided its account in the report. The incident highlights the danger facing civilians during the continuing conflict. The baby’s condition was not reported as stable.",
-   "words": [
-    {
-     "en": "emergency operation",
-     "de": "Notoperation"
-    },
-    {
-     "en": "critical condition",
-     "de": "kritischer Zustand"
-    },
-    {
-     "en": "civilian",
-     "de": "Zivilist/in"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Gaza Strip",
-   "source": {
-    "name": "AP News",
-    "url": "https://apnews.com/article/mideast-december-12-2026-605b5a05d0d54e8ab7e312193ff87972"
-   },
-   "host_open": "This is a heartbreaking report about a family caught in the conflict. How do you feel hearing this news?",
-   "img": "",
-   "img_from": ""
-  },
-  {
-   "title": "G20 Leaders Gather in Miami",
-   "gist": "Leaders from the world’s biggest economies are gathering as conflicts and political divisions test international cooperation. The summit also raises a broader question: what can global forums still achieve?",
-   "summary": "The Group of 20 leaders are gathering in Miami, according to AP. The group brings together major economies from different regions. Its agenda includes global economic matters and disputes linked to wars and security. Deep divisions among members make agreement harder. Supporters say large forums can help leaders coordinate. Critics question whether they can deliver meaningful results when countries disagree.",
-   "words": [
-    {
-     "en": "global forum",
-     "de": "globales Forum"
-    },
-    {
-     "en": "to coordinate",
-     "de": "abstimmen"
-    },
-    {
-     "en": "division",
-     "de": "Spaltung"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Miami",
-   "source": {
-    "name": "AP News",
-    "url": "https://apnews.com/article/g20-trump-miami-doral-china-iran-russia-2fae2c5c166e7c91132910f8aaa9356c"
-   },
-   "host_open": "Getting many leaders into one room is easier than getting them to agree. What do you think these summits can achieve?",
-   "img": "news_img/20261213-5.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "Serbia Factory Blast Kills Eleven",
-   "gist": "An explosion at an explosives plant in Serbia killed at least eleven people and injured many more. Officials say the cause is still under investigation, and sabotage has not been ruled out.",
-   "summary": "A blast at an explosives factory near Belgrade killed at least eleven people, according to reports carried by BBC and Austrian broadcaster Ö1. More than 1,600 people were reported injured in the latest account. The cause of the explosion has not been established. Serbia’s acting defence minister said sabotage had not been ruled out. Investigators are examining what happened at the site. The scale of the casualties has made this one of the country’s major recent disasters.",
-   "words": [
-    {
-     "en": "explosives plant",
-     "de": "Sprengstofffabrik"
-    },
-    {
-     "en": "cause",
-     "de": "Ursache"
-    },
-    {
-     "en": "to rule out",
-     "de": "ausschließen"
-    }
-   ],
-   "shows": [],
    "category": "europe",
-   "wiki": "Serbia",
+   "wiki": "Barič",
    "source": {
-    "name": "ORF Ö1",
-    "url": "https://oe1.orf.at/selection/583295?page=2"
+    "name": "The Guardian",
+    "url": "https://www.theguardian.com/world/2026/dec/13/serbia-three-days-of-mourning-deadly-blast-explosives-factory"
    },
-   "host_open": "That is a devastating loss of life, and the cause is still unknown. How are people in Austria reacting to the news?",
-   "img": "",
-   "img_from": ""
+   "host_open": "The blast has left a community grieving and searching for answers. How are people in Serbia coping?",
+   "img": "news_img/20261214-6.jpg",
+   "img_from": "article"
   },
   {
-   "title": "EU Budget Talks Move To January",
-   "gist": "The EU has postponed talks on its long-term budget after Spain’s caretaker government said it could not commit to a deal. The delay may also affect discussions about support for Ukraine.",
-   "summary": "European Council President António Costa postponed key EU budget talks until late January. Spain’s caretaker prime minister said national rules prevented his government from committing to a long-term agreement. The budget is meant to cover the period from 2028 to 2034. All 27 EU countries need to agree on the spending plan. Germany’s chancellor called the delay regrettable but responsible. The postponement leaves major funding questions unresolved, including a loan for Ukraine.",
+   "title": "EU Budget Talks Move to January",
+   "gist": "The EU has postponed talks on its next long-term budget. Spain said it could not commit to a deal at the planned summit.",
+   "summary": "The European Union has delayed talks on its next long-term budget until January. The budget would cover the years 2028 to 2034. Spain’s acting prime minister said he could not commit to a deal at the planned summit. The delay means EU leaders will need more time to agree on spending priorities. The talks matter because the budget sets funding limits for EU programmes and policies.",
    "words": [
     {
      "en": "long-term budget",
      "de": "mehrjähriger Finanzrahmen"
     },
     {
-     "en": "caretaker government",
-     "de": "geschäftsführende Regierung"
+     "en": "spending priorities",
+     "de": "Ausgabenprioritäten"
     },
     {
-     "en": "to postpone",
+     "en": "postpone",
      "de": "verschieben"
     }
    ],
@@ -226,70 +226,99 @@
    "category": "europe",
    "wiki": "European Union",
    "source": {
-    "name": "AP News",
-    "url": "https://apnews.com/article/european-union-budget-talks-spain-10cc183073b4dff182dce3fb116ba872"
+    "name": "Associated Press",
+    "url": "https://apnews.com/article/10cc183073b4dff182dce3fb116ba872"
    },
-   "host_open": "The EU budget is a long plan with very immediate consequences. Does this delay surprise you?",
+   "host_open": "A seven-year budget deal needs more time. Did you expect the talks to slip?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Ryanair Reports Customer Data Breach",
-   "gist": "Ryanair says a data breach affected about 500,000 passengers. Another airline reported a separate incident, putting customer information security in the spotlight.",
-   "summary": "Ryanair said a data breach affected about 500,000 passengers, according to BBC reporting. Jet2 said around 75,000 customers had limited personal data affected. The companies have described separate incidents. The details reported so far do not establish that payment information was taken. Passengers may want to watch for unusual messages that pretend to come from an airline. The incidents underline the risks companies face when they store customer data.",
+   "title": "NASA Telescope Shares New Images",
+   "gist": "New images from NASA’s Roman Space Telescope offer a fresh view of our galaxy and beyond. The mission is designed to survey large areas of the sky.",
+   "summary": "NASA has released new images from its Nancy Grace Roman Space Telescope. The pictures show parts of our galaxy and objects beyond it. The telescope is designed to observe wide areas of the sky. Scientists expect its surveys to help them study stars, galaxies and the structure of the universe. The new images are an early look at the mission’s capabilities.",
    "words": [
     {
-     "en": "data breach",
-     "de": "Datenschutzverletzung"
+     "en": "telescope",
+     "de": "Teleskop"
     },
     {
-     "en": "personal data",
-     "de": "personenbezogene Daten"
+     "en": "survey",
+     "de": "Durchmusterung"
     },
     {
-     "en": "to affect",
-     "de": "betreffen"
+     "en": "galaxy",
+     "de": "Galaxie"
     }
    ],
    "shows": [],
    "category": "tech",
-   "wiki": "Ryanair",
+   "wiki": "Nancy Grace Roman Space Telescope",
    "source": {
-    "name": "BBC News",
-    "url": "https://www.bbc.com/news/business"
+    "name": "TIME",
+    "url": "https://time.com/article/2026/12/08/nasa-nancy-grace-roman-space-telescope-images/"
    },
-   "host_open": "Half a million affected customers is a lot of inboxes to worry about. Have you ever received a suspicious message after a data breach?",
-   "img": "news_img/20261213-8.jpg",
+   "host_open": "The telescope is giving us a new view of the sky. Which part of space would you most like to see?",
+   "img": "news_img/20261214-8.webp",
    "img_from": "article"
   },
   {
-   "title": "Wiesen Starts Ski Season Early",
-   "gist": "The Burgenland town of Wiesen has recorded a historically early start to its ski season, ORF reports. It is a seasonal curiosity in a country where snow conditions shape winter plans.",
-   "summary": "ORF reported a historically early start to the ski season in Wiesen. The town is in Burgenland, in eastern Austria. The early opening is a local seasonal event rather than a major Alpine resort launch. Ski conditions depend on suitable snow and weather. The report did not provide details on how long the season is expected to last. The story offers a lighter note amid a busy winter news cycle.",
+   "title": "Vienna Toy Shops See a Small Revival",
+   "gist": "The number of toy shops in Vienna has risen after years of decline. Christmas remains the busiest season for many independent stores.",
+   "summary": "Vienna had 224 toy shops this year, up from 210 last year, according to the city’s chamber of commerce. The number had fallen by about a third since 2010. Shop owners say Christmas is a crucial period for sales. Some stores are also offering more games for adults. The rise is a modest change after years of pressure on physical shops.",
    "words": [
     {
-     "en": "ski season",
-     "de": "Skisaison"
+     "en": "toy shop",
+     "de": "Spielwarengeschäft"
     },
     {
-     "en": "early start",
-     "de": "früher Beginn"
+     "en": "independent store",
+     "de": "unabhängiges Geschäft"
     },
     {
-     "en": "snow conditions",
-     "de": "Schneelage"
+     "en": "sales",
+     "de": "Umsatz"
     }
    ],
    "shows": [],
    "category": "fun",
-   "wiki": "Burgenland",
+   "wiki": "Vienna",
    "source": {
-    "name": "ORF",
-    "url": "https://orf.at/"
+    "name": "ORF Wien",
+    "url": "https://wien.orf.at/stories/3382975/"
    },
-   "host_open": "An early ski season sounds like a surprise even for winter. Would that tempt you onto the slopes?",
-   "img": "",
-   "img_from": ""
+   "host_open": "Vienna has a few more places to browse for presents. Do you still enjoy shopping in small stores?",
+   "img": "news_img/20261214-9.jpg",
+   "img_from": "article"
+  },
+  {
+   "title": "Pöltl’s Big Night Ends in Defeat",
+   "gist": "Jakob Pöltl recorded 14 points and 13 rebounds, but Toronto still lost in Oklahoma City. It was his third double-double in four games.",
+   "summary": "Toronto lost 116–110 to the Oklahoma City Thunder in the NBA. Austrian center Jakob Pöltl scored 14 points and collected 13 rebounds. He played for just over 33 minutes. The performance gave him his third double-double in his last four games. Oklahoma City’s Shai Gilgeous-Alexander led all scorers with 32 points.",
+   "words": [
+    {
+     "en": "rebound",
+     "de": "Rebound"
+    },
+    {
+     "en": "double-double",
+     "de": "Double-Double"
+    },
+    {
+     "en": "defeat",
+     "de": "Niederlage"
+    }
+   ],
+   "shows": [],
+   "category": "fun",
+   "wiki": "Scotiabank Arena",
+   "source": {
+    "name": "ORF Sport",
+    "url": "https://sport.orf.at/stories/3166293/"
+   },
+   "host_open": "A strong personal performance could not turn the result around. Did Pöltl’s numbers surprise you?",
+   "img": "news_img/20261214-10.png",
+   "img_from": "article"
   }
  ]
 }
