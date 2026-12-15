@@ -1,60 +1,105 @@
 {
- "updated": "2026-12-14T15:34Z",
+ "updated": "2026-12-15T09:40Z",
  "items": [
   {
-   "show": "Late Night",
-   "host": "Seth Meyers",
-   "title": "Trump's Ballroom Comments, NVIDIA CEO Grilled by Congress: Late Night's News of the Week",
-   "id": "A8qaNcZnEBQ",
-   "published": "2026-12-11T16:48:00+00:00",
-   "desc": "All the news and jokes you missed from the week of December 7.\n\nLate Night with Seth Meyers. Stream now on Peacock:",
+   "show": "The Tonight Show",
+   "host": "Jimmy Fallon",
+   "title": "MrBeast Handcuffs Himself to Jimmy During His Monologue | The Tonight Show Starring Jimmy Fallon",
+   "id": "IHUL0Cbm6Gc",
+   "published": "2026-12-15T04:44:18+00:00",
+   "desc": "MrBeast handcuffs himself to Jimmy during his monologue and challenges him with trivia questions about the new season of Beast Games.\n\nThe Tonight Show Starring Jimmy Fallon. Stream now on Peacock:",
    "recap": {
     "topics": [
-     "Trump’s White House ballroom comments",
-     "NVIDIA CEO Jensen Huang’s congressional testimony",
-     "Trump’s appointments and public statements",
-     "Lighthearted stories about food, travel and pop culture"
+     "MrBeast handcuffing himself to Jimmy Fallon",
+     "Trivia about the new season of Beast Games"
     ],
-    "jokes": [
-     "Trump mentioning his planned ballroom at an Arizona chip plant prompted Seth to joke that Trump says “ballroom” more than Hodor says “Hodor.”",
-     "Seth joked that Huang’s repeated “I do not recall” answers were unfortunate because a device that stores memory already exists.",
-     "He imagined New Jersey getting a presidential ballroom, quipping it might become a Macaroni Grill.",
-     "A cat shipped nearly 600 miles in an Amazon return inspired the joke that even a dog wondered how it happened.",
-     "He compared Taco Bell’s Butter Chicken Chalupa to a Voltron-like combination destined to wreak havoc on toilets."
-    ],
+    "jokes": [],
     "questions": [
-     "What word did Seth compare Trump’s frequent use of to Hodor’s catchphrase?",
-     "What did Seth say would be a fitting addition to a New Jersey president’s White House?",
-     "What Taco Bell item did Seth describe as a combination that could defeat the world’s toilets?"
+     "Who handcuffed himself to Jimmy during the monologue?",
+     "What show did MrBeast quiz Jimmy about?",
+     "What did MrBeast challenge Jimmy with?"
     ]
    }
   },
   {
    "show": "Jimmy Kimmel Live!",
    "host": "Jimmy Kimmel",
-   "title": "Trump to Hire Foreign Workers, Gets Pretend Special Agent Award & Right Wing Outrage Over Frosty!",
-   "id": "4gQkXameTNQ",
-   "published": "2026-12-11T04:35:24+00:00",
-   "desc": "According to Forbes Magazine Trump is looking to hire 179 seasonal foreign workers at Mar-A-Lago and two of his other clubs, he might be the biggest fattest hypocrite in the history of planet earth, he is headed to Mar-A-Lago for 23 days, JD Vance is out there talking about Trump like he’s MAGA Teresa, Trump claims he hasn’t seen the Epstein Files bill that was passed by the Senate last week, they gave out the Nobel Prize for Peace to someone other than Donny, he was given a participation trophy by the FBI and named a special agent, Jensen Huang was back in Washington testifying in front of the House Intelligence Committee, Trump’s army of cable news parrots lost their minds about Frosty the",
+   "title": "Trump Forces World Leaders to Visit His Golf Course, Brags Nonstop & Marital Tension with Melania?",
+   "id": "ihtoO5-UbWg",
+   "published": "2026-12-15T04:35:30+00:00",
+   "desc": "Trump has flown south for the holidays and is hosting the G-20 Summit at his golf resort in Florida with many world leaders, he suggested Ivanka as Ambassador of the UN, he got a rare and sarcastic jab from Melania at the annual Christmas party, he can’t stop bragging about his new helipad at the White House, he did a flyover with Air Force One at the Army Navy game, he did not attend the Fox Nation Patriot Awards, and Yehya reviews Avengers: Doomsday.",
    "recap": {
     "topics": [
-     "Trump’s clubs seeking seasonal foreign workers",
-     "Trump’s Mar-a-Lago stay and JD Vance’s praise of him",
-     "Trump and the Epstein Files bill; Nobel Peace Prize snub",
-     "Trump receiving a mock FBI special-agent honor",
-     "Right-wing reactions to Frosty and Jensen Huang’s congressional testimony"
+     "Trump hosting the G20 at his Florida golf resort",
+     "Trump’s nonstop self-praise and White House helipad",
+     "Melania’s sarcastic Christmas-party remark and public tension",
+     "Ivanka floated as a possible UN ambassador",
+     "Air Force One flyover, Patriot Awards absence, and an Avengers: Doomsday review"
     ],
     "jokes": [
-     "Kimmel called Trump a hypocrite for seeking foreign workers while presenting himself as a champion of American workers.",
-     "He mocked Trump for heading to Mar-a-Lago for 23 days.",
-     "He compared JD Vance’s praise of Trump to devotion to “MAGA Teresa.”",
-     "He framed Trump’s FBI special-agent title as a participation trophy.",
-     "He made fun of cable-news personalities getting outraged over Frosty; the description cuts off before explaining the dispute."
+     "Kimmel said Melania’s “Would you like to hear some of my stories?” sounded like a pointed response to Trump talking about himself.",
+     "He joked that Melania had officially had enough of her husband’s long monologue.",
+     "After Trump called Melania difficult but brilliant, Kimmel quipped that her movie wasn’t a hit—unless she appeared in Spider-Man.",
+     "Kimmel teased Trump for bragging about his new White House helipad."
     ],
     "questions": [
-     "How many seasonal foreign workers did the description say Trump’s clubs were seeking?",
-     "What kind of award did Kimmel say Trump received from the FBI?",
-     "Which holiday character prompted right-wing outrage?"
+     "What sarcastic question did Melania ask at the Christmas party?",
+     "What new White House feature did Trump brag about?",
+     "Which movie did Kimmel mention while joking about Melania’s film?"
+    ]
+   }
+  },
+  {
+   "show": "The Tonight Show",
+   "host": "Jimmy Fallon",
+   "title": "MrBeast Interrupts Jimmy's Monologue, Trump Gifts World Leaders Personalized Golf Clubs",
+   "id": "ilomdVa056s",
+   "published": "2026-12-15T04:34:44+00:00",
+   "desc": "Jimmy addresses the latest news, like MrBeast interrupting his monologue, President Trump hosting world leaders for the G20 Summit at his golf club in Miami and Trump giving all the world leaders a set of golf clubs with his name and \"G20\" on them.\n\nThe Tonight Show Starring Jimmy Fallon. Stream now on Peacock:",
+   "recap": {
+    "topics": [
+     "MrBeast interrupting Jimmy’s monologue",
+     "Trump hosting the G20 at his Miami golf club",
+     "Trump’s personalized golf-club gifts to world leaders"
+    ],
+    "jokes": [
+     "The segment jokes about MrBeast interrupting Jimmy’s monologue.",
+     "It pokes fun at Trump hosting world leaders at his own golf club.",
+     "It riffs on golf clubs personalized with Trump’s name and “G20.”"
+    ],
+    "questions": [
+     "Who interrupted Jimmy’s monologue?",
+     "Where did Trump host the G20 leaders?",
+     "What was written on the golf clubs Trump gave the leaders?"
+    ]
+   }
+  },
+  {
+   "show": "Late Night",
+   "host": "Seth Meyers",
+   "title": "Trump & G20 Allies Clash Over Putin, Trump Insults Switzerland, Floats Melania for UN: A Closer Look",
+   "id": "s6A75ODkKnk",
+   "published": "2026-12-15T02:00:15+00:00",
+   "desc": "Seth takes a closer look at Trump hosting foreign leaders at his Florida golf course for the G20 Summit and outgoing Republican Speaker of the House Mike Johnson possibly leaving office early.\n\nLate Night with Seth Meyers. Stream now on Peacock:",
+   "recap": {
+    "topics": [
+     "Mike Johnson possibly leaving Congress early",
+     "Trump’s honorary FBI title",
+     "Melania floated for UN ambassador",
+     "Trump’s Switzerland remarks",
+     "G20 at Trump’s Florida golf course and the Ukraine war"
+    ],
+    "jokes": [
+     "Seth compared Republicans leaving after losing power with the New York Jets always showing up despite losing.",
+     "He said an honorary FBI badge doesn’t mean Trump gets to take over the controls—like a child visiting a cockpit.",
+     "He joked Trump’s UN-ambassador shortlist sounded like people he’d seen at Thanksgiving, then imagined Melania having to listen to him as her boss.",
+     "He riffed that Switzerland’s cheese has holes, so Trump might claim buyers are getting less cheese than they paid for.",
+     "He likened a proposed Ukraine deal dividing the country to kids fighting over Legos, with a parent threatening to take them all away."
+    ],
+    "questions": [
+     "Which Republican leader did Seth say might leave Congress before finishing his term?",
+     "What honorary title did Kash Patel give Trump?",
+     "What toy did Seth use to compare a deal dividing Ukraine?"
     ]
    }
   }
