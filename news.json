@@ -1,266 +1,295 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "items": [
   {
-   "title": "Austria adjusts police working hours",
-   "gist": "A new duty-time plan for police has won union support in Salzburg. The change could affect how officers organise their shifts.",
-   "summary": "Austria has agreed on a new framework for police working hours. A police union in Salzburg has welcomed the agreement. The plan sets out a route for changes to police service schedules. ORF reported that the union sees the agreement as a positive step. Details of how the rules will affect individual shifts were not clear in the report.",
+   "title": "Austria plans to export power again",
+   "gist": "The government has set out a new direction for the energy system. The plan aims to narrow the price gap with Germany and make Austria a net electricity exporter again.",
+   "summary": "Economy Minister Wolfgang Hattmannsdorfer presented the energy roadmap on Tuesday. It is based on work by 21 experts and several research institutions. The government wants to combine renewable power with storage, flexible demand and stronger electricity networks. It also proposes keeping gas plants available as backup and creating a strategic reserve of stored power. The power industry welcomed the direction but called for concrete action. The FPÖ said the plan lacks practical answers and called for more gas and domestic energy production.",
    "words": [
     {
-     "en": "duty hours",
-     "de": "Dienstzeiten"
+     "en": "power exporter",
+     "de": "Stromexporteur"
     },
     {
-     "en": "framework",
-     "de": "Rahmen"
+     "en": "energy storage",
+     "de": "Energiespeicherung"
     },
     {
-     "en": "police union",
-     "de": "Polizeigewerkschaft"
+     "en": "backup capacity",
+     "de": "Reservekapazität"
     }
    ],
    "shows": [],
    "category": "politics",
-   "wiki": "Salzburg",
-   "source": {
-    "name": "ORF Salzburg",
-    "url": "https://salzburg.orf.at/stories/3383697/"
-   },
-   "host_open": "Police shifts are getting a new framework. How do you feel about that?",
-   "img": "news_img/20261215-0.jpg",
-   "img_from": "article"
-  },
-  {
-   "title": "Austria faces Christmas trade talks",
-   "gist": "Retail employers and workers are returning to negotiations. The outcome matters to staff and shops during the busy Christmas season.",
-   "summary": "Talks on a collective agreement for Austria's retail sector are set to continue on Thursday. The negotiations involve employer and worker representatives. The timing is important because Christmas is a major trading period. ORF reported that the two sides are making another attempt to reach an agreement. The report did not state whether a deal had been reached.",
-   "words": [
-    {
-     "en": "collective agreement",
-     "de": "Kollektivvertrag"
-    },
-    {
-     "en": "retail sector",
-     "de": "Handelsbranche"
-    },
-    {
-     "en": "negotiations",
-     "de": "Verhandlungen"
-    }
-   ],
-   "shows": [],
-   "category": "economy",
    "wiki": "Austria",
    "source": {
     "name": "ORF",
-    "url": "https://orf.at/stories/3450989/"
+    "url": "https://orf.at/stories/3451115/"
    },
-   "host_open": "Even Christmas shopping has a negotiating timetable. How does that look from Austria?",
-   "img": "news_img/20261215-1.jpg",
+   "host_open": "Austria wants to send more power across its borders—an ambitious plan for an energy system. How does that look from your perspective?",
+   "img": "news_img/20261216-0.jpg",
    "img_from": "article"
   },
   {
-   "title": "Linz murder trial begins",
-   "gist": "A trial is under way after a knife attack in Linz. The case brings renewed attention to the consequences of serious violence.",
-   "summary": "A murder trial began in Linz after a knife attack, according to ORF Upper Austria. The case is being heard by a court in the region. The prosecution and defence will present their accounts of what happened. A trial allows the evidence to be examined in court. ORF's headline did not provide further details about the arguments or the people involved.",
+   "title": "Russia and Ukraine swap 500 prisoners",
+   "gist": "Hundreds of families have received news that relatives can come home. The exchange is a rare point of cooperation during the continuing war.",
+   "summary": "Russia and Ukraine exchanged 500 prisoners each in the first stage of a larger swap. The exchange took place in Belarus, which borders both countries. Ukrainian President Volodymyr Zelensky said 500 Ukrainian soldiers had returned. The arrangement followed discussions involving the United States and Russia. The exchange does not end the fighting or settle the wider conflict. Both governments have presented the return of prisoners as an important result.",
    "words": [
     {
-     "en": "murder trial",
-     "de": "Mordprozess"
+     "en": "prisoner exchange",
+     "de": "Gefangenenaustausch"
     },
     {
-     "en": "knife attack",
-     "de": "Messerattacke"
+     "en": "to return home",
+     "de": "nach Hause zurückkehren"
     },
     {
-     "en": "court hearing",
-     "de": "Gerichtsverhandlung"
-    }
-   ],
-   "shows": [],
-   "category": "politics",
-   "wiki": "Linz",
-   "source": {
-    "name": "ORF Upper Austria",
-    "url": "https://ooe.orf.at/stories/3383343/"
-   },
-   "host_open": "A courtroom will now examine the evidence. What questions does this case raise for you?",
-   "img": "news_img/20261215-2.jpg",
-   "img_from": "article"
-  },
-  {
-   "title": "Russian ceasefires announced for holidays",
-   "gist": "Moscow says it will observe several holiday pauses in fighting. The announcement comes as the war continues and civilians face another winter.",
-   "summary": "Russia announced three proposed ceasefires in Ukraine around holiday periods. Moscow said it would respond if Ukrainian forces continued fighting. The announcement does not by itself establish that both sides will observe a pause. The war remains active, and attacks have continued. Any ceasefire's impact would depend on compliance by both sides.",
-   "words": [
-    {
-     "en": "ceasefire",
-     "de": "Waffenruhe"
-    },
-    {
-     "en": "to observe a pause",
-     "de": "eine Pause einhalten"
-    },
-    {
-     "en": "compliance",
-     "de": "Einhaltung"
+     "en": "stage",
+     "de": "Phase"
     }
    ],
    "shows": [],
    "category": "world",
-   "wiki": "Russo-Ukrainian War",
+   "wiki": "Belarus",
    "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/cfb9b9cb8f9743284b4db78fe8a37f8f"
+    "name": "Le Monde",
+    "url": "https://www.lemonde.fr/en/international/article/2026/12/16/ukrainian-families-are-reunited-with-their-loved-ones-during-the-largest-prisoner-exchange-since-the-start-of-the-war-everything-is-shaking-around-me-i-have-even-forgotten-my-name_6804910_4.html"
    },
-   "host_open": "A ceasefire announcement brings cautious attention, not certainty. How do you feel about that?",
-   "img": "news_img/20261215-3.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "Quake kills dozens in northwest China",
-   "gist": "A powerful earthquake struck Gansu province, killing at least 62 people. Rescue work has taken place in freezing conditions.",
-   "summary": "An earthquake struck Gansu province in northwest China early Monday. It killed at least 62 people and injured more than 150, according to the latest report. The quake also damaged buildings in the region. Rescue teams searched affected areas as temperatures were low. Authorities were assessing the damage and helping people displaced from their homes.",
-   "words": [
-    {
-     "en": "earthquake",
-     "de": "Erdbeben"
-    },
-    {
-     "en": "rescue team",
-     "de": "Rettungsteam"
-    },
-    {
-     "en": "displaced",
-     "de": "vertrieben"
-    }
-   ],
-   "shows": [],
-   "category": "world",
-   "wiki": "Gansu",
-   "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/21c63b7b68ca0f2603ff6ba3c92d1c45"
-   },
-   "host_open": "Families are facing loss and cold after the quake. How are you feeling about this news?",
-   "img": "news_img/20261215-4.jpg",
-   "img_from": "wikipedia"
-  },
-  {
-   "title": "EU backs another Russia sanctions package",
-   "gist": "EU foreign ministers have politically endorsed a new round of sanctions. The package includes measures linked to sport, visas and financial activity.",
-   "summary": "EU foreign ministers endorsed the bloc's 22nd sanctions package against Russia on Monday. The measures target areas including cryptocurrency platforms, energy firms and banks. The package also includes restrictions affecting Russian sports teams and visa rules for former combatants. The EU says the aim is to maintain pressure over Russia's invasion of Ukraine. Denmark said the package fell short of its expectations.",
-   "words": [
-    {
-     "en": "sanctions package",
-     "de": "Sanktionspaket"
-    },
-    {
-     "en": "to endorse",
-     "de": "billigen"
-    },
-    {
-     "en": "to fall short",
-     "de": "hinter den Erwartungen zurückbleiben"
-    }
-   ],
-   "shows": [],
-   "category": "europe",
-   "wiki": "European Union",
-   "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/845fcb1f6c621563c5067bcbe033e3e7"
-   },
-   "host_open": "The EU has added another set of measures to its Russia policy. Did that surprise you?",
+   "host_open": "For some families, a long wait has ended with a reunion. What do you think makes prisoner exchanges possible during a war?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "UK blames Russia for energy cyberattack",
-   "gist": "Britain says a Russian intelligence unit was behind a cyberattack on its energy sector. London has announced sanctions and warned of more hybrid threats.",
-   "summary": "The British government said Russia was responsible for a cyberattack on the UK's energy sector in June. It attributed the operation to a unit linked to Russia's FSB security service. Britain announced sanctions in response. Moscow has not been reported as accepting the accusation. British officials also warned that cyber and other hybrid attacks could increase in Europe.",
+   "title": "G20 leaders clash over Ukraine",
+   "gist": "The war in Ukraine became a sharp point of disagreement at the G20 gathering in Miami. European leaders challenged Russia’s account of the conflict while peace efforts remain uncertain.",
+   "summary": "European leaders confronted Russian President Vladimir Putin over the war during the G20 summit. Putin addressed the meeting by video, while Ukrainian President Volodymyr Zelensky was not invited. European leaders said Russia could stop the fighting by ending its invasion. US President Donald Trump gave a different account of the prospects for a deal. The summit declaration did not explicitly mention the war. The disagreements underline how divided major powers remain over a path to peace.",
+   "words": [
+    {
+     "en": "summit",
+     "de": "Gipfeltreffen"
+    },
+    {
+     "en": "to confront",
+     "de": "zur Rede stellen"
+    },
+    {
+     "en": "declaration",
+     "de": "Erklärung"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "G20",
+   "source": {
+    "name": "Le Monde",
+    "url": "https://www.lemonde.fr/en/international/article/2026/12/15/europe-presents-united-front-against-putin-at-g20_6804416_4.html"
+   },
+   "host_open": "World leaders met, but their views on Ukraine remained far apart. How does that look from Austria?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "Gaza strikes raise fresh alarm",
+   "gist": "Reports of new deaths in Gaza have renewed concern about civilian safety. The claims come as international officials press for progress on a proposed peace plan.",
+   "summary": "Gaza’s civil defence agency said Israeli strikes killed seven people, including a child, in attacks reported earlier this week. The agency’s account has not been independently confirmed in the material available for this rundown. Israel has continued military operations in Gaza and says it is acting against Hamas. Palestinian officials and several regional governments have condemned the strikes. The United States has proposed a plan intended to reduce violence and address security concerns. Civilians in Gaza continue to face severe risks and humanitarian needs.",
+   "words": [
+    {
+     "en": "civil defence",
+     "de": "Zivilschutz"
+    },
+    {
+     "en": "strike",
+     "de": "Luftangriff"
+    },
+    {
+     "en": "humanitarian needs",
+     "de": "humanitäre Bedürfnisse"
+    }
+   ],
+   "shows": [],
+   "category": "world",
+   "wiki": "Gaza Strip",
+   "source": {
+    "name": "The Guardian",
+    "url": "https://www.theguardian.com/world/2026/dec/15"
+   },
+   "host_open": "Reports of civilian deaths in Gaza are painful to hear. How are you feeling about the latest developments?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "Europe backs its own spaceflight plan",
+   "gist": "European countries have agreed to prepare a human spaceflight programme of their own. The decision could change how the continent works with international partners in space.",
+   "summary": "The 23 member states of the European Space Agency voted to prepare a European human spaceflight programme. The decision came at a meeting in Rome on Tuesday. Europe has not previously developed an independent capability to send people into space. The programme is at the planning stage, and the vote does not mean flights will begin soon. Supporters say the move could strengthen Europe’s independence in space. The next steps will depend on the plans and resources agreed by member states.",
+   "words": [
+    {
+     "en": "spaceflight",
+     "de": "Raumfahrt"
+    },
+    {
+     "en": "member state",
+     "de": "Mitgliedstaat"
+    },
+    {
+     "en": "capability",
+     "de": "Fähigkeit"
+    }
+   ],
+   "shows": [],
+   "category": "europe",
+   "wiki": "European Space Agency",
+   "source": {
+    "name": "Le Monde",
+    "url": "https://www.lemonde.fr/en/science/article/2026/12/16/european-space-agency-charts-course-for-independent-human-spaceflight_6804943_10.html"
+   },
+   "host_open": "Europe is considering a bigger role beyond Earth. Did you expect the space agency to make this move?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "Britain blames Russia for cyberattack",
+   "gist": "The British government says a Russian intelligence unit targeted its energy sector. Officials say the attack happened in June, but public details about its effects remain limited.",
+   "summary": "The UK government attributed a June cyberattack on an energy-sector target to Russia’s FSB Centre 16. Britain said the unit almost certainly carried out the operation. The government imposed sanctions on the unit. Poland was also involved in the attribution, according to official documents. Russia has not accepted the British account in the reports cited here. The announcement raises concerns about cyber risks to essential infrastructure, including energy networks.",
    "words": [
     {
      "en": "cyberattack",
      "de": "Cyberangriff"
     },
     {
-     "en": "to attribute an attack",
-     "de": "einen Angriff zuschreiben"
+     "en": "to attribute",
+     "de": "zuschreiben"
     },
     {
-     "en": "hybrid threat",
-     "de": "hybride Bedrohung"
+     "en": "essential infrastructure",
+     "de": "kritische Infrastruktur"
     }
    ],
    "shows": [],
    "category": "europe",
-   "wiki": "United Kingdom",
+   "wiki": "16th Center (FSB)",
    "source": {
-    "name": "Associated Press",
-    "url": "https://apnews.com/article/a8646cad0806bb776a974cf14f9840ba"
+    "name": "UK Parliament",
+    "url": "https://committees.parliament.uk/publications/56403/standard/pdf/"
    },
-   "host_open": "Cybersecurity is becoming part of Europe's daily politics. How does that look from Austria?",
+   "host_open": "A cyberattack can target vital services without making headlines at first. How worried are you about attacks on energy systems?",
    "img": "",
    "img_from": ""
   },
   {
-   "title": "Austria warns about train surfing",
-   "gist": "Austrian authorities are drawing attention to a dangerous railway stunt. The warning is aimed especially at young people.",
-   "summary": "ORF Lower Austria reported on train surfing, in which people ride on the outside of trains. The practice can expose participants to falls, collisions and electrical hazards. The report frames the behaviour as a serious risk to young people. Railways and authorities warn against attempting it. The ORF headline does not give a new incident count or name an organisation behind the warning.",
+   "title": "Australia’s Woolworths hit by cyberattack",
+   "gist": "A cyberattack has disrupted online shopping and affected supermarket supplies. The incident also raises questions about the safety of customer information.",
+   "summary": "Australian supermarket group Woolworths said a cyberattack disrupted some of its systems. Online shopping was halted and some stores faced empty shelves. Reports said personal details, including names and contact information, were among data listed for sale online. The company has not been reported as confirming every detail of those claims. The incident also affected food supplier Inghams, which warned of a possible financial hit. The case highlights how a digital breach can affect both customers and physical supply chains.",
    "words": [
     {
-     "en": "train surfing",
-     "de": "Zugsurfen"
+     "en": "data breach",
+     "de": "Datenleck"
     },
     {
-     "en": "railway hazard",
-     "de": "Gefahr im Bahnverkehr"
+     "en": "supply chain",
+     "de": "Lieferkette"
     },
     {
-     "en": "to warn against",
-     "de": "vor etwas warnen"
+     "en": "to disrupt",
+     "de": "stören"
     }
    ],
    "shows": [],
-   "category": "fun",
-   "wiki": "Rail transport",
+   "category": "tech",
+   "wiki": "Woolworths Group",
    "source": {
-    "name": "ORF Lower Austria",
-    "url": "https://noe.orf.at/stories/3383685/"
+    "name": "AP News",
+    "url": "https://apnews.com/article/40cfabe0729ebd9aa6aef460ac64d43b"
    },
-   "host_open": "The name sounds like a sport, but the danger is real. Had you heard of train surfing?",
-   "img": "news_img/20261215-7.jpg",
-   "img_from": "article"
+   "host_open": "A supermarket outage can turn a phone problem into a dinner problem. Did this story surprise you?",
+   "img": "news_img/20261216-6.jpg",
+   "img_from": "wikipedia"
   },
   {
-   "title": "Literary figure Kerschbaumer dies",
-   "gist": "Austria is remembering a major figure from its literary world. Her work formed part of the country's cultural life.",
-   "summary": "ORF reported that Austrian literary figure Kerschbaumer has died. The report described her as an icon of Austrian literature. Her death has prompted attention to her cultural contribution. The available ORF programme listing did not include her age or further biographical details. No cause of death was stated in that listing.",
+   "title": "AI rules spark a fight in Congress",
+   "gist": "US lawmakers are debating which committee should shape artificial-intelligence policy. The argument reflects a wider struggle over how quickly government should respond to new technology.",
+   "summary": "Democrats in the US House are arguing over who should lead work on AI rules. The debate includes the role of the House Science, Space and Technology Committee. Lawmakers are also weighing how to oversee scientific research as AI tools become more capable. Different committees may claim authority over parts of the issue. The dispute is about both policy and influence inside Congress. No final agreement on the committee’s role was reported.",
    "words": [
     {
-     "en": "literary figure",
-     "de": "Literaturpersönlichkeit"
+     "en": "oversight",
+     "de": "Aufsicht"
     },
     {
-     "en": "cultural contribution",
-     "de": "kultureller Beitrag"
+     "en": "committee",
+     "de": "Ausschuss"
     },
     {
-     "en": "to pass away",
-     "de": "versterben"
+     "en": "to claim authority",
+     "de": "Zuständigkeit beanspruchen"
+    }
+   ],
+   "shows": [],
+   "category": "tech",
+   "wiki": "United States House of Representatives",
+   "source": {
+    "name": "Axios",
+    "url": "https://www.axios.com/2026/12/16/ai-house-democrats-select-committee-jeffries"
+   },
+   "host_open": "Even the lawmakers writing AI rules are still deciding who gets to write them. Did that surprise you?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "Storks and kingfishers for euro notes",
+   "gist": "Wildlife has won a design contest for future euro banknotes. The new look is expected to take several years to reach people’s wallets.",
+   "summary": "The European Central Bank contest selected wildlife themes for redesigned euro banknotes. Storks and kingfishers are among the birds chosen for the designs. The new notes are expected by 2031. The ECB has not yet put the redesigned notes into circulation. The project aims to update the appearance of the shared currency. People will continue using the current banknotes until the new ones are ready.",
+   "words": [
+    {
+     "en": "banknote",
+     "de": "Banknote"
+    },
+    {
+     "en": "redesign",
+     "de": "Neugestaltung"
+    },
+    {
+     "en": "in circulation",
+     "de": "im Umlauf"
     }
    ],
    "shows": [],
    "category": "fun",
-   "wiki": "",
+   "wiki": "Euro banknotes",
    "source": {
-    "name": "ORF",
-    "url": "https://on.orf.at/video/14351840/zib-1300-vom-14122026"
+    "name": "The Guardian",
+    "url": "https://www.theguardian.com/theguardian/2026/dec/15"
    },
-   "host_open": "Austria is remembering a voice from its literary world. What does literature mean to you?",
-   "img": "news_img/20261215-8.jpg",
-   "img_from": "article"
+   "host_open": "Birds may soon become part of the money in your wallet. Which bird would you choose for a banknote?",
+   "img": "",
+   "img_from": ""
+  },
+  {
+   "title": "A house floats on hundreds of balloons",
+   "gist": "A California stunt has turned a familiar animated-film image into a real-world spectacle. The floating house stayed aloft for hours as organisers tried for two records.",
+   "summary": "A house in Riverside County, California, was lifted by 609 helium-filled balloons. The stunt lasted about eight hours. Organisers said they aimed to set two world records. The scene recalled the floating house in the Pixar film Up. The report did not say whether the records were officially confirmed. The event drew attention as a light-hearted curiosity amid a busy news day.",
+   "words": [
+    {
+     "en": "helium balloon",
+     "de": "Heliumballon"
+    },
+    {
+     "en": "to float",
+     "de": "schweben"
+    },
+    {
+     "en": "record attempt",
+     "de": "Rekordversuch"
+    }
+   ],
+   "shows": [],
+   "category": "fun",
+   "wiki": "Up (2009 film)",
+   "source": {
+    "name": "The Guardian",
+    "url": "https://www.theguardian.com/theguardian/2026/dec/15"
+   },
+   "host_open": "Someone gave the classic housewarming a very literal lift. Would you have watched it float for eight hours?",
+   "img": "",
+   "img_from": ""
   }
  ]
 }
